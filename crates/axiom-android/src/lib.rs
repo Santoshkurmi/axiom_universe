@@ -29,7 +29,7 @@ fn resolve(save: &str, direction: Option<&str>) -> Value {
         }
     };
     match result {
-        Ok(view) => json!({"save":game, "view":view}),
+        Ok(view) => json!({"save":game, "view":view, "facts":view.observations()}),
         Err(e) => json!({"error":e}),
     }
 }

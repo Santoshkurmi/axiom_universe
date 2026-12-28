@@ -133,14 +133,21 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         if (!state.online) update { local.newPractice(game.book) }
     }
 
-    fun showRecord(save: Save) {
+    fun suggestions(enabled: Boolean) {
+        val state = current.value
+        val game = state.game ?: return
+        if (!state.online) update { local.suggestions(game, enabled) }
+    }
+
+    fun showRecord(save: Save, turn: Int = 0) {
         val before = current.value
         if (before.busy || before.online) return
         current.value = before.copy(busy = true)
         viewModelScope.launch {
             current.value = try {
                 val preview = withContext(Dispatchers.IO) { local.preview(save) }
-                before.copy(preview = preview, review = 0, selection = null, justMoved = false)
+                require(turn in preview.board.frames.indices)
+                before.copy(preview = preview, review = turn, selection = null, justMoved = false)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

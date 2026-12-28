@@ -9,6 +9,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
 
 @Composable
 internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) -> Unit,
@@ -35,6 +36,12 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                             "Stations" -> {
                                 Text(if (state.online) "Connected guest" else "On this device",
                                     Modifier.padding(vertical = 8.dp), color = Copper)
+                                if (!state.online) book.recommendation()?.let { next ->
+                                    Text(next.reason, color = Mist)
+                                    TextButton(enabled = !state.busy, onClick = { close(); model.launch(next.level) }) {
+                                        Text("Try ${next.level.stopName()}")
+                                    }
+                                }
                                 stops.forEach { (level, name) ->
                                     if (level == 9) {
                                         HorizontalDivider()
@@ -68,6 +75,7 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                             }
                             "Logbook" -> {
                                 if (book.passengerSaved) Text("Passenger rescued", color = Lamp)
+                                AtlasEntries(book, !state.busy) { save, turn -> close(); model.showRecord(save, turn) }
                                 val routes = book.savedRoutes()
                                 Text("Saved routes", Modifier.padding(vertical = 8.dp), color = Copper)
                                 if (routes.isEmpty()) Text("Finish a rescue or branch from a turn to keep its route here.")
@@ -80,13 +88,17 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                             "Options" -> {
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     Text("Reduce motion", Modifier.weight(1f))
-                                    Switch(checked = reduced, onCheckedChange = setReduced)
+                                    Switch(checked = reduced, onCheckedChange = setReduced, modifier = Modifier.testTag("motion"))
                                 }
                                 if (state.online) {
                                     Text("Changing routes starts a new online attempt. Local progress stays separate.")
                                     Button(onClick = { close(); model.resume() }, enabled = !state.busy) { Text("Play locally") }
                                     TextButton(onClick = delete, enabled = !state.busy) { Text("Delete online guest") }
                                 } else {
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Route suggestions", Modifier.weight(1f))
+                                        Switch(checked = book.suggest, enabled = !state.busy, onCheckedChange = model::suggestions)
+                                    }
                                     Text("Progress saves locally after every move. Choose a route to resume it.")
                                     if (BuildConfig.API_ORIGIN.isNotEmpty()) {
                                         HorizontalDivider(Modifier.padding(vertical = 12.dp))

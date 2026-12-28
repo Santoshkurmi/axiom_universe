@@ -10,6 +10,7 @@ pub const RESCUES: [u8; 12] = [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14];
 pub const PRACTICE: u8 = 7;
 pub const STUDIO: u8 = 8;
 const TUG: [Direction; 6] = [East, East, North, East, South, East];
+pub mod atlas;
 mod practice;
 pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
 

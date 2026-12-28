@@ -13,6 +13,8 @@ data class Logbook(
     val passengerRoute: Save? = null,
     val lastPractice: Save? = null,
     val echo: Save? = null,
+    val atlas: Atlas? = null,
+    val suggest: Boolean = true,
 )
 
 data class LocalGame(val book: Logbook, val board: Board)
@@ -28,6 +30,15 @@ class LocalPlay(
         require(book.selected in 1..14 && book.best.keys.all { it in stops })
         for (records in listOf(book.attempts, book.best)) {
             require(records.all { (level, save) -> level == save.level && level in 1..14 })
+        }
+        if (book.atlas == null) {
+            // Rebuild once from previously saved clears without changing the active crossing.
+            val examples = book.savedRoutes().map { it.second }.distinct()
+            val updated = book.copy(atlas = examples.fold(Atlas()) { atlas, save ->
+                atlas.observe(rules.resolve(save, null))
+            })
+            if (book.attempts.isNotEmpty()) storage.write(codec.encodeToString(updated))
+            return open(updated, updated.selected)
         }
         return open(book, book.selected)
     }
@@ -52,6 +63,12 @@ class LocalPlay(
         return commit(game.book, rules.resolve(save.copy(pontoon = cell), null))
     }
 
+    fun suggestions(game: LocalGame, enabled: Boolean): LocalGame {
+        val book = game.book.copy(suggest = enabled)
+        storage.write(codec.encodeToString(book))
+        return game.copy(book = book)
+    }
+
     fun newPractice(book: Logbook): LocalGame =
         commit(book, rules.resolve(Save(7, seed()), null))
 
@@ -72,6 +89,7 @@ class LocalPlay(
         val personalBest = won && save.level in stops && (previous == null || previous.moves.size > save.moves.size)
         val updated = book.copy(
             selected = save.level,
+            atlas = (book.atlas ?: Atlas()).observe(result),
             attempts = book.attempts + (save.level to save),
             best = if (personalBest) book.best + (save.level to save) else book.best,
             passengerSaved = book.passengerSaved || passengerWin,
