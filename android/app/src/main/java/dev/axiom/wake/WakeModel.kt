@@ -50,11 +50,56 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
     private val current = MutableStateFlow(PlayState())
     val state = current.asStateFlow()
 
+    private val rooms = MutableStateFlow<RoomSession?>(null)
+    internal val roomState = rooms.asStateFlow()
+
     init { resume() }
+
+    internal fun closeRooms() {
+        if (rooms.value?.busy != true) rooms.value = null
+    }
+
+    internal fun readRoom(query: RoomRead) {
+        val session = rooms.value
+        if (session == null && query != RoomRead.Index) return
+        if (session != null && !session.accepts(query)) return
+        inRoom { network.room(query) }
+    }
+
+    internal fun writeRoom(write: RoomWrite) {
+        if (rooms.value?.accepts(write) != true) return
+        inRoom { network.room(write) }
+    }
+
+    private fun inRoom(operation: () -> RoomPage) {
+        val guest = current.value
+        if (!guest.online || guest.remote == null || guest.busy || guest.error != null) return
+        val before = rooms.value ?: RoomSession()
+        if (before.busy) return
+        rooms.value = before.copy(busy = true, error = null)
+        viewModelScope.launch {
+            try {
+                val page = withContext(Dispatchers.IO) { operation() }
+                rooms.value = RoomSession(page = page)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val status = (e as? ServiceError)?.status
+                if (status == 401) {
+                    current.value = guest.copy(remote = null, selection = null, review = null,
+                        error = "Your guest session ended. Reconnect to start a new one.")
+                    rooms.value = null
+                } else {
+                    // Never keep an expired code or withdrawn replay on the screen.
+                    rooms.value = RoomSession(error = roomError(status))
+                }
+            }
+        }
+    }
 
     private fun update(move: Boolean = false, operation: () -> LocalGame) {
         val before = current.value
-        if (before.busy) return
+        if (before.busy || rooms.value != null) return
         current.value = before.copy(busy = true, error = null)
         viewModelScope.launch {
             try {
@@ -71,7 +116,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
 
     private fun connected(move: Boolean = false, operation: () -> OnlineGame?) {
         val before = current.value
-        if (before.busy) return
+        if (before.busy || rooms.value != null) return
         val pending = before.copy(preview = null, online = true, busy = true, selection = null, review = null, error = null)
         current.value = pending
         viewModelScope.launch {

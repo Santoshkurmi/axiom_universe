@@ -99,7 +99,7 @@ internal fun FriendlySeries(reduced: Boolean, close: () -> Unit, model: MirrorMo
 }
 
 @Composable
-private fun Scorecard(sheet: MatchSheet, boardSize: Modifier) {
+internal fun Scorecard(sheet: MatchSheet, boardSize: Modifier, onlineSeat: Int? = null) {
     val total = sheet.results.sumOf { it.firstHalves }
     Text(when {
         total == 3 -> "Series drawn"
@@ -107,7 +107,8 @@ private fun Scorecard(sheet: MatchSheet, boardSize: Modifier) {
         else -> "Player 2 wins"
     }, style = MaterialTheme.typography.headlineMedium)
     Text("Player 1   ${scoreText(total)}   —   ${scoreText(6 - total)}   Player 2", color = Mint)
-    Text("Friendly result · Saved on this phone", color = Mist)
+    Text(if (onlineSeat == null) "Friendly result · Saved on this phone"
+        else "You are Player $onlineSeat · Unranked", color = Mist)
     var round by rememberSaveable { mutableIntStateOf(0) }
     sheet.results.forEachIndexed { index, pair ->
         TextButton(onClick = { round = index }, modifier = Modifier.fillMaxWidth()) {

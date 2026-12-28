@@ -37,6 +37,10 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                                 Text(if (state.online) "Connected guest" else "On this device",
                                     Modifier.padding(vertical = 8.dp), color = Copper)
                                 state.remote?.let { remote ->
+                                    Button(enabled = !state.busy && state.error == null, onClick = {
+                                        close()
+                                        model.readRoom(RoomRead.Index)
+                                    }) { Text("Private rooms · 2 phones") }
                                     GuestWeeks(remote.harbor, !state.busy && state.error == null) {
                                         close()
                                         model.weekly(it)

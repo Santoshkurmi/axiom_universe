@@ -57,6 +57,11 @@ internal fun Wake(
     var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
     var reduced by rememberSaveable { mutableStateOf(initialReduced) }
     var mirror by rememberSaveable { mutableStateOf(false) }
+    val rooms by model.roomState.collectAsStateWithLifecycle()
+    rooms?.let {
+        RoomScreen(it, reduced, model::readRoom, model::writeRoom, model::closeRooms)
+        return
+    }
     if (mirror) {
         FriendlySeries(reduced = reduced, close = { mirror = false })
         return
@@ -173,7 +178,7 @@ internal fun Wake(
             onMotionPref(it)
         }, close, model, { close(); mirror = true }) { sheet = Sheet.DeleteGuest }
         Sheet.Pontoon -> if (board != null) Pontoon(board, close, model::place)
-        Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes your online attempts and progress. Local rescues stay on this phone.", close) {
+        Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes guest progress and shared rooms for both participants. Local rescues stay on this phone.", close) {
             model.deleteGuest()
         }
         Sheet.Chart -> if (board != null) Chart(board, board.frames[state.review ?: board.turn], close)
