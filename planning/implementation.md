@@ -16,6 +16,7 @@ The first deliverable is a playable Android rescue with two independent historie
 | 5 | Compose harbor, board, input, animation and accessible review | UI behavior, narrow displays, reduced motion and completion |
 | 6 | Opt-in online play from Android | Lost replies, resume and separation from local state |
 | 7 | Replay branches, additional practice and personal records | Deterministic generation, solvability and saved routes |
+| 7b | Offline studio recording with pre-launch pontoon placement | Echo order consumption, occupied cells, passenger ending and placement lock |
 | 8 | Build and review handoff | Compile production and test sources where available. Document outstanding checks |
 
 Use one commit per phase. Build serially with debug information reduced. No Rust or Kotlin test execution during this implementation pass. Compiling test sources does not verify their assertions. No device sessions, live database changes, publication or paid services. Record any unverified behavior. Human trials, social publication and competitive rankings remain separate product decisions.
@@ -36,3 +37,4 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 - Phase 5 compiled the Compose play surface, controls, chart, review and UI test sources. No emulator, visual inspection or runtime tests.
 - Phase 6 compiled the opt-in Android guest client and test sources. Debug defaults to loopback. No network session, test execution or deployment. A redundant Kotlin safe call remains for cleanup.
 - Phase 7 added local generated practice, saved branches, personal-best and passenger replays. Rust built and test sources type-checked. The Android changes and removal of the phase 6 warning await the next serial compile while the PC is under memory pressure. No tests run.
+- Phase 7b added the offline studio tug from the [first season](../design/first-season.md). No user recordings or social publishing. Rust and Android compilation deferred to phase 8 while another build uses the available RAM. No tests run.

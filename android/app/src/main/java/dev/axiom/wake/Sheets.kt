@@ -54,6 +54,9 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                             Text("Replace practice board")
                         }
                     }
+                    TextButton(onClick = { close(); model.launch(8) }, enabled = !state.busy) {
+                        Text("The echo tug • Studio recording")
+                    }
                     val routes = book.savedRoutes()
                     if (routes.isNotEmpty()) {
                         HorizontalDivider(Modifier.padding(vertical = 12.dp))
@@ -83,8 +86,11 @@ internal fun Chart(board: Board, frame: Frame, close: () -> Unit) {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(board.describe(frame))
                 Text("The triangle is your skiff. Steer with the arrows or swipe the water, then confirm. " +
-                    "The split ring is the sentinel. A wall can stop its move. " +
+                    "The split ring is the ${board.companionName}. An obstruction can stop its move. " +
                     "Sharing a cell or swapping places ends the rescue.")
+                if (board.recording != null) {
+                    Text("The tug follows six recorded orders, one per move. Place a pontoon before the first move to block one of them. Pick up the passenger at B4 for the full rescue.")
+                }
                 if (board.level == 5) Text("The ring turns either left or right for this crossing.")
                 if (board.level == 6) Text("The ring turns clockwise. The passenger is optional.")
                 for (row in 0..4) {
@@ -106,6 +112,33 @@ internal fun Confirm(title: String, detail: String, close: () -> Unit, accept: (
 internal fun Logbook.savedRoutes(): List<Pair<String, Save>> = buildList {
     lastBranch?.let { add("Before branching" to it) }
     passengerRoute?.let { add("Passenger" to it) }
+    echo?.let { add("Echo tug" to it) }
     lastPractice?.let { add("Practice" to it) }
     best.toSortedMap().forEach { (level, save) -> add(stops[level - 1] to save) }
+}
+
+@Composable
+internal fun Pontoon(board: Board, close: () -> Unit, place: (Int?) -> Unit) {
+    AlertDialog(onDismissRequest = close, title = { Text("Place one pontoon") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text("Choose an empty cell. Both boats stop at the pontoon. You can move it until the first turn.")
+                for (row in 0..4) {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (col in 0..4) {
+                            val cell = row * 5 + col
+                            val selected = cell == board.wall
+                            TextButton(enabled = board.canPlace(cell), onClick = { close(); place(cell) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                                Text(if (selected) "✓${cell.cell()}" else cell.cell())
+                            }
+                        }
+                    }
+                }
+                board.wall?.let {
+                    TextButton(onClick = { close(); place(null) }) { Text("Remove pontoon") }
+                }
+            }
+        }, confirmButton = { TextButton(onClick = close) { Text("Cancel") } })
 }

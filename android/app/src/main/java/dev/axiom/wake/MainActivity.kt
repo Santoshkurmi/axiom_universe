@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Sheet { Routes, Chart, Reset, Restart, DeleteGuest }
+private enum class Sheet { Routes, Chart, Reset, Restart, DeleteGuest, Pontoon }
 
 @Composable
 internal fun Wake(model: WakeModel = viewModel()) {
@@ -86,6 +86,15 @@ internal fun Wake(model: WakeModel = viewModel()) {
                         val frame = board.frames[turn]
                         Heading(board, turn, state.review != null, state.online, { sheet = Sheet.Routes }, { sheet = Sheet.Chart })
                         Objectives(board, frame)
+                        board.recording?.let { orders ->
+                            Text("Studio tug   " + orders.joinToString("  ") { it.symbol }, color = Lamp)
+                            Text(orders.joinToString(" · ") { it.label }, style = MaterialTheme.typography.labelMedium)
+                            if (state.review == null && turn == 0) {
+                                OutlinedButton(enabled = !state.busy, onClick = { sheet = Sheet.Pontoon }) {
+                                    Text(board.wall?.let { "Move pontoon from ${it.cell()}" } ?: "Place pontoon")
+                                }
+                            }
+                        }
                         if (!wide) map()
                         inspected?.let { cell ->
                             Text("${cell.cell()} · ${board.contents(cell, frame)}", color = Lamp)
@@ -127,6 +136,7 @@ internal fun Wake(model: WakeModel = viewModel()) {
     val close = { sheet = null }
     when (sheet) {
         Sheet.Routes -> Routes(state, reduced, { reduced = it }, close, model) { sheet = Sheet.DeleteGuest }
+        Sheet.Pontoon -> if (board != null) Pontoon(board, close, model::place)
         Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes your online attempts and progress. Local rescues stay on this phone.", close) {
             model.deleteGuest()
         }
@@ -146,7 +156,7 @@ internal fun Wake(model: WakeModel = viewModel()) {
 private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean, routes: () -> Unit, chart: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   ${if (board.level == 7) "PRACTICE" else "0${board.level}"}", color = Copper, letterSpacing = 1.2.sp,
+            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   ${when (board.level) { 7 -> "PRACTICE"; 8 -> "STUDIO"; else -> "0${board.level}" }}", color = Copper, letterSpacing = 1.2.sp,
                 style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
@@ -154,7 +164,7 @@ private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean
         TextButton(onClick = chart) { Text("Map") }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(if (reviewing) "Reviewing turn $turn of ${board.turn}" else "Dock while the sentinel holds the pad.",
+        Text(if (reviewing) "Reviewing turn $turn of ${board.turn}" else if (board.recording != null) "Dock with the tug on the pad on turn six." else "Dock while the sentinel holds the pad.",
             Modifier.weight(1f), color = if (reviewing) Lamp else Ivory)
         Text("$turn / ${board.limit}", color = Mint, fontWeight = FontWeight.Bold)
     }

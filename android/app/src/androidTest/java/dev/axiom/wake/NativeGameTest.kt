@@ -43,4 +43,33 @@ class NativeGameTest {
         assertEquals(initial.board.wall, moved.board.wall)
         assertEquals(initial.board.berth, moved.board.berth)
     }
+
+    @Test fun echoLocksPlacementAtLaunchAndKeepsPassengerSeparate() {
+        val store = object : Storage {
+            private var saved: String? = null
+            override fun read() = saved
+            override fun write(value: String) { saved = value }
+            override fun clear() { saved = null }
+        }
+        val play = LocalPlay(store)
+        val echo = play.open(Logbook(), 8)
+        assertEquals(6, echo.board.recording?.size)
+        assertFalse(echo.board.canPlace(16))
+        assertThrows(IllegalArgumentException::class.java) { play.place(echo, 10) }
+        var game = play.place(echo, 7)
+        assertEquals(7, game.board.wall)
+        assertEquals(game, play.resume())
+        for (order in listOf(Direction.East, Direction.North, Direction.East, Direction.South,
+                Direction.East, Direction.East)) {
+            game = play.play(game.book, order)
+            assertThrows(IllegalArgumentException::class.java) { play.place(game, null) }
+        }
+        assertTrue(game.board.current.pickedUp)
+        assertEquals(Outcome.Rescued, game.board.current.outcome)
+        assertEquals(7, game.book.echo?.pontoon)
+        assertFalse(game.book.passengerSaved)
+        assertTrue(game.book.best.isEmpty())
+        val fork = play.branch(game.book, 0)
+        assertNull(play.place(fork, null).board.wall)
+    }
 }

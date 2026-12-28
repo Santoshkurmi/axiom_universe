@@ -48,12 +48,18 @@ data class Board(
     val passenger: Int?,
     val frames: List<Frame>,
     val legal: List<Direction>,
+    val recording: List<Direction>? = null,
 ) {
     val turn get() = frames.lastIndex
     val current get() = frames.last()
+    val companionName get() = if (recording == null) "sentinel" else "tug"
+
+    fun canPlace(cell: Int): Boolean = recording != null && turn == 0 && cell in 0..24 &&
+        cell !in listOf(current.skiff, current.sentinel, berth, pad, passenger)
 
     fun validate(): Board = apply {
-        require(edition == 1 && level in 1..7 && limit in 1..7 && turn in 0..limit)
+        require(edition == 1 && level in 1..8 && limit in 1..7 && turn in 0..limit)
+        require(if (level == 8) recording?.size == limit else recording == null)
         require(listOfNotNull(berth, pad, wall, passenger).all { it in 0..24 })
         frames.forEachIndexed { i, f ->
             require(f.skiff in 0..24 && f.sentinel in 0..24)
@@ -70,6 +76,7 @@ data class Save(
     val seed: Long,
     val moves: List<Direction> = emptyList(),
     val edition: Int = 1,
+    val pontoon: Int? = null,
 )
 
 @Serializable

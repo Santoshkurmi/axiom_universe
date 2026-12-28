@@ -12,6 +12,7 @@ data class Logbook(
     val lastBranch: Save? = null,
     val passengerRoute: Save? = null,
     val lastPractice: Save? = null,
+    val echo: Save? = null,
 )
 
 data class LocalGame(val book: Logbook, val board: Board)
@@ -24,9 +25,9 @@ class LocalPlay(
 ) {
     fun resume(): LocalGame {
         val book = storage.read()?.let { codec.decodeFromString<Logbook>(it) } ?: Logbook()
-        require(book.selected in 1..7 && book.best.keys.all { it in 1..6 })
+        require(book.selected in 1..8 && book.best.keys.all { it in 1..6 })
         for (records in listOf(book.attempts, book.best)) {
-            require(records.all { (level, save) -> level == save.level && level in 1..7 })
+            require(records.all { (level, save) -> level == save.level && level in 1..8 })
         }
         return open(book, book.selected)
     }
@@ -44,6 +45,13 @@ class LocalPlay(
     fun play(book: Logbook, direction: Direction): LocalGame =
         commit(book, rules.resolve(book.attempts.getValue(book.selected), direction))
 
+    fun place(game: LocalGame, cell: Int?): LocalGame {
+        require(game.board.level == 8 && game.board.turn == 0 && game.book.selected == 8)
+        require(cell == null || game.board.canPlace(cell))
+        val save = game.book.attempts.getValue(8)
+        return commit(game.book, rules.resolve(save.copy(pontoon = cell), null))
+    }
+
     fun newPractice(book: Logbook): LocalGame =
         commit(book, rules.resolve(Save(7, seed()), null))
 
@@ -60,14 +68,16 @@ class LocalPlay(
         val won = board.current.outcome == Outcome.Rescued
         val previous = book.best[save.level]
         val displaced = book.attempts[save.level]
+        val passengerWin = won && save.level == 6 && board.current.pickedUp
         val personalBest = won && save.level in 1..6 && (previous == null || previous.moves.size > save.moves.size)
         val updated = book.copy(
             selected = save.level,
             attempts = book.attempts + (save.level to save),
             best = if (personalBest) book.best + (save.level to save) else book.best,
-            passengerSaved = book.passengerSaved || (won && board.current.pickedUp),
+            passengerSaved = book.passengerSaved || passengerWin,
             lastBranch = if (preserve && displaced != null && displaced.moves.isNotEmpty()) displaced else book.lastBranch,
-            passengerRoute = if (won && board.current.pickedUp) save else book.passengerRoute,
+            passengerRoute = if (passengerWin) save else book.passengerRoute,
+            echo = if (won && save.level == 8 && (book.echo == null || board.current.pickedUp)) save else book.echo,
             lastPractice = if (won && save.level == 7) save else book.lastPractice,
         )
         if (updated != book) storage.write(codec.encodeToString(updated))

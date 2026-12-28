@@ -8,6 +8,8 @@ pub const EDITION: u16 = 1;
 pub const RESCUES: u8 = 6;
 /// Separate device-only practice catalog. Never count it as a seventh station.
 pub const PRACTICE: u8 = 7;
+pub const STUDIO: u8 = 8;
+const TUG: [Direction; 6] = [East, East, North, East, South, East];
 mod practice;
 pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
 
@@ -53,6 +55,7 @@ pub enum Invalid {
     Blocked,
     Finished,
     TooLong,
+    Pontoon,
 }
 
 /// Local save or server-private history. Never accept this type as a network command.
@@ -63,6 +66,8 @@ pub struct Record {
     pub level: u8,
     pub seed: u32,
     pub moves: Vec<Direction>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pontoon: Option<u8>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -89,6 +94,8 @@ pub struct View {
     pub passenger: Option<u8>,
     pub frames: Vec<Frame>,
     pub legal: Vec<Direction>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recording: Option<&'static [Direction]>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -142,7 +149,10 @@ impl View {
         let Positions { skiff, sentinel } = after;
         let outcome = if before.collided(after) {
             Collision
-        } else if skiff == self.berth && sentinel == self.pad {
+        } else if skiff == self.berth
+            && sentinel == self.pad
+            && (self.level != STUDIO || self.frames.len() == usize::from(self.limit))
+        {
             Rescued
         } else if self.frames.len() >= usize::from(self.limit) {
             Exhausted
@@ -171,13 +181,17 @@ impl Record {
             level,
             seed,
             moves: vec![],
+            pontoon: None,
         };
         game.view()?;
         Ok(game)
     }
 
-    fn response(&self, order: Direction) -> Direction {
-        order.rotate(self.level != 5 || self.seed & 1 == 0)
+    fn response(&self, turn: usize, order: Direction) -> Result<Direction, Invalid> {
+        if self.level == STUDIO {
+            return TUG.get(turn).copied().ok_or(Invalid::Finished);
+        }
+        Ok(order.rotate(self.level != 5 || self.seed & 1 == 0))
     }
 
     pub fn view(&self) -> Result<View, Invalid> {
@@ -205,8 +219,17 @@ impl Record {
                     None,
                 )
             }
+            STUDIO => ("The echo tug", 6, 20, 10, 24, 19, self.pontoon, Some(16)),
             _ => return Err(Invalid::Level),
         };
+        if let Some(cell) = self.pontoon
+            && (self.level != STUDIO
+                || cell >= 25
+                || [skiff, sentinel, berth, pad].contains(&cell)
+                || passenger == Some(cell))
+        {
+            return Err(Invalid::Pontoon);
+        }
         if self.moves.len() > usize::from(limit) {
             return Err(Invalid::TooLong);
         }
@@ -230,10 +253,11 @@ impl Record {
             passenger,
             frames: vec![initial],
             legal: vec![],
+            recording: (self.level == STUDIO).then_some(&TUG),
         };
         view.update_legal();
-        for &order in &self.moves {
-            view.advance(order, self.response(order))?;
+        for (turn, &order) in self.moves.iter().enumerate() {
+            view.advance(order, self.response(turn, order)?)?;
         }
         Ok(view)
     }
@@ -241,7 +265,7 @@ impl Record {
     /// Mutate only after validation, even when replaying a damaged save.
     pub fn play(&mut self, order: Direction) -> Result<View, Invalid> {
         let mut view = self.view()?;
-        view.advance(order, self.response(order))?;
+        view.advance(order, self.response(self.moves.len(), order)?)?;
         self.moves.push(order);
         Ok(view)
     }

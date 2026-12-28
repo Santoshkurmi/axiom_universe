@@ -120,6 +120,12 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         else if (!state.online) update { local.play(game.book, selection) }
     }
 
+    fun place(cell: Int?) {
+        val state = current.value
+        val game = state.game ?: return
+        if (state.canChoose && !state.online) update { local.place(game, cell) }
+    }
+
     fun newPractice() {
         val state = current.value
         val game = state.game ?: return

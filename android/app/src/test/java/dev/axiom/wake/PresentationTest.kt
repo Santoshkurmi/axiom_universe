@@ -41,4 +41,15 @@ class PresentationTest {
         assertEquals("wall", b.contents(5, b.current))
         assertEquals("pad", b.contents(12, b.current))
     }
+
+    @Test fun chartNamesTugAndOnlyOffersEmptyCells() {
+        val b = board(Save(8, 0)).copy(
+            recording = List(6) { Direction.East }, passenger = 16, wall = 7)
+        b.validate()
+        assertTrue(b.describe(b.current).contains("Tug"))
+        assertEquals("pontoon", b.contents(7, b.current))
+        assertTrue(b.canPlace(7))
+        for (cell in listOf(-1, 0, 8, 12, 16, 20, 25)) assertFalse(b.canPlace(cell))
+        assertFalse(board(Save(1, 0)).canPlace(7))
+    }
 }
