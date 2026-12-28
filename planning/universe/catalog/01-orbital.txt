@@ -1,0 +1,100 @@
+#Intercepts|launch ports, travel beats, target motion|Check the first shared time and position. Reject a lane that wins at every launch time.
+Catch the Dawn|Choose a launch rail and a beat to catch a moving capsule.|Reverse the capsule after a beacon.
+Split Horizon|Separate two pods midflight to collect both drifting crates.|Change how the split divides momentum.
+Last Burn|Spend one sideways impulse to cross the rescue arc.|Move the impulse window behind a moon.
+Shadow Rendezvous|Reach a station only while both craft are in shade.|Make two moons cast overlapping shadows.
+Needle Thread|Aim through rotating gaps without clipping the gate.|Let the inner gap run backwards.
+Orbit Exchange|Trade paths between passing satellites to return each to its flag.|Allow swaps only on alternate crossings.
+Ahead of Winter|Plant supply caches where the slow convoy will need them.|Give the convoy a fork after launch.
+Quiet Approach|Bleed speed in a dust band before touching a fragile buoy.|Shift the band as its dust clears.
+Return to Sender|Throw a loop that tags debris and comes back to your own port.|Move the port during the loop.
+#Gravity gardens|attractor positions, pull ranges, forbidden regions|Recompute complete discrete trajectories. Verify that at least one deflection changes the endpoint.
+Slingshot Orchard|Place a moon to bend a comet into a collector.|Make heavy moons scarce.
+Twin Wells|Balance opposing pulls to park a probe between stars.|Let one star pulse.
+Falling Stair|Remove support planets in order to drop cargo down a gravity ladder.|Protect an occupied ledge.
+Comet Shepherd|Sweep a moving field to bunch scattered stones into one orbit.|Add a stone that resists the field.
+Polarity Turn|Flip one field between push and pull to thread a winding canyon.|Delay the flip by one beat.
+Petal Orbit|Tune a starting velocity to trace all petals of a target curve.|Close one petal after its first visit.
+Moon Auction|Buy just enough gravitational assistance to deliver the heaviest load.|Make unused assists recoverable.
+Unstable Crown|Grow a central sun by feeding small rocks without swallowing its satellites.|Shift the safe orbit after every meal.
+Anchor Star|Tie a rover to a pivot and release it toward a distant ledge.|Offer a shorter second tether.
+#Dockyard|rotor angles, clearances, connection order|Check swept shapes and orientation throughout approach, including exit access.
+Latchkey|Spin a mismatched collar to fit a turning socket.|Lock one tooth after each turn.
+Cargo Waltz|Rotate a loaded arm around a dock without striking service cranes.|Extend the load as it unfolds.
+Vacuum Valet|Park a fleet in bays that leave every departure lane usable.|Publish a new departure order.
+Magnetic Kiss|Choose which clamps attract to draw two hulls flush.|Make neighboring clamps repel.
+Borrowed Spin|Pass angular momentum between modules to still a habitat.|Add a module that must keep spinning.
+Blind Berth|Reconstruct the docking angle from two partial camera views.|Move the second camera off axis.
+Three Point Lock|Close a triangular docking frame by telescoping its arms.|Limit how far one arm can retract.
+Stack Release|Undock nested rings so the inner craft leaves first.|Make supports load-bearing in pairs.
+Soft Capture|Stretch a net to stop a pod without bouncing it back out.|Give one edge a weaker spring.
+#Spacewalks|attachment points, reach limits, moving platforms|Require a continuous chain of safe holds and a legal way home.
+Hand Over Hand|Alternate handholds to cross a rotating hull without losing both grips.|Make one grip slide.
+Umbilical|Wrap a lifeline around posts to reach a leak without snagging.|Move the airlock after repairs.
+Push Off|Choose wall contacts to propel a drifting mechanic to a hatch.|Make the final wall absorb rebounds.
+Helmet Lamp|Aim a limited light cone to find reflective trail markers.|Leave a decoy reflection on polished metal.
+Hand Freight|Pass a heavy panel between anchored workers without free-floating it.|Give each worker a different reach.
+Safety Chain|Assign buddies so every worker has an independent return tether.|Close an anchor after the first crossing.
+Cold Fingers|Alternate warm and cold tools to complete repairs before grips freeze.|Place heat pads on exposed edges.
+Outside In|Find an exterior path whose handholds align with the rotating interior hatch.|Reverse the interior alone.
+Suit Rack|Swap suit attachments between trips to reach incompatible work sites.|Cut the number of locker visits.
+#Satellite arrays|view cones, power windows, orbit heights|Check coverage on every required beat and distinguish remote stations.
+Blue Marble|Tilt camera strips to photograph a whole rotating globe.|Require a second view of the far pole.
+Crosslink|Orient narrow dishes so a message reaches a moving receiver.|Let one relay drift out of sight.
+Dead Air|Find where a relay failed from gaps in delivery timestamps.|Introduce a scheduled silent interval.
+Sun Budget|Schedule picture bursts between battery charging passes.|Give long exposures an extra reward.
+Orbit Choir|Phase a ring of satellites to produce one moving spot of light.|Change the desired spot speed.
+Relay Race|Choose which craft physically carries a message across a radio blackout.|Reverse the order of close passes.
+Sky Stitch|Fit overlapping satellite photos into a single cloud-free mosaic.|Give the photos different capture dates.
+Borrowed Band|Assign frequencies to neighboring beams without creating interference.|Reserve a channel for emergencies.
+Unseen Side|Infer an object's shape by combining its changing silhouettes.|Restrict the last viewing angle.
+#Salvage contracts|object integrity, tow capacity, recovery priorities|A claimed haul must survive transit. Check that greed can cost a valuable recovery.
+Cut Line|Sever struts to free a valuable module without splitting its casing.|Reveal a loaded support before cutting.
+Scrap Bloom|Unfold a wreck into separable petals before the reclaimers arrive.|Make one hinge turn two petals.
+Tug of Mass|Position towing drones to move an uneven wreck without twisting it.|Shift the load as debris falls.
+Black Box|Trace a trail of fragments backwards to recover a flight recorder.|Mix fragments from two breakups.
+Scrapyard Scale|Identify the hollow salvage crate with limited balance comparisons.|Allow one reference weight to move.
+Ghost Invoice|Choose contracts whose combined penalties fit a single cargo hold.|Add a bonus for complete sets.
+Delicate Freight|Arrange cushioning layers so incompatible relics can travel together.|Require the center crate to stay upright.
+Sieve Run|Tune a spinning separator to sort mixed debris into useful streams.|Make two materials overlap in size.
+Reactor Ferry|Detach heat sinks one at a time while keeping a salvage core cool.|Give some sinks delayed release.
+#Lunar terrain|slopes, landing zones, traction, travel costs|Verify traction and clearance along the entire path. Require a meaningful landing choice.
+Dust Skates|Lock and release rover wheels to slide around crater rims.|Add a soft patch that catches locked wheels.
+Crater Leap|Compress a lander spring to clear a ravine and land level.|Tilt the receiving shelf.
+Regolith Road|Grade lunar soil to create a slope a loaded rover can climb.|Conserve the excavated soil.
+Rim Runner|Traverse both walls of a crater using limited climbing spikes.|Remove a spike on the return.
+Seismic Knock|Tap the surface and use echo delays to locate a hidden void.|Introduce a thin surface layer.
+Lander Legs|Extend separate feet to stabilize a telescope across uneven terrain.|Require the mast to face a specific star.
+Rover Ruts|Lay tracks that a second heavier vehicle can follow without sinking.|Let crossing tracks compress the ground.
+Horizon Flag|Plant markers so a stranded crew can see the next one from every stop.|Raise a ridge during moonrise.
+Tunnel of Light|Drive a solar rover through shade using reflected sunlight from its trailer.|Let the trailer swivel at corners.
+#Star charts|observation times, sky rotations, missing stars|Test distinct sky interpretations against every clue before accepting a unique answer.
+Parallax Post|Move one observation post to separate a nearby star from a distant pair.|Limit the baseline with cloud cover.
+Lost Meridian|Rotate a star globe until three horizon sightings identify your latitude.|Hide one horizon behind a ridge.
+Constellation Draft|Connect points into requested shapes without sharing a star twice.|Allow one star to migrate.
+Blink Atlas|Distinguish a wandering planet from background stars by alternating dates.|Shift the camera between exposures.
+Star Census|Estimate a cluster total by selecting representative sky patches.|Make density vary across the field.
+Transit Detective|Locate an unseen moon from dips in a brightness strip.|Overlap two transit signatures.
+Chart Thief|Spot a forged sector using the geometry of its neighboring constellations.|Let the whole chart rotate.
+Sky Dial|Read a shadow cast by a binary star to recover the missing observation time.|Move one sun below the horizon.
+Dust Window|Slide a telescope across gaps in dust clouds to reveal one continuous trail.|Change the relative depth of the layers.
+#Fleet command|formation slots, signal latency, fuel sharing|Simulate every craft together and count resources once, including transfers.
+Silent Squadron|Program one shared instruction strip that brings different pilots into formation.|Give a pilot mirrored controls.
+Reserve Captain|Choose a standby craft that can replace any single failed specialist.|Require two distant repairs simultaneously.
+Signal Delay|Issue commands early enough for remote craft to react together.|Change lag with orbital separation.
+Broken Arrowhead|Reassign formation slots after a leader drops out without crossing trails.|Keep two neighbors together.
+Fuel Bridge|Stage transfers between passing couriers to extend the final craft's range.|Charge for carrying spare fuel.
+Paint the Sky|Assign exhaust colors and flight paths to draw a requested emblem.|Forbid repeated crossings of hot trails.
+Comet Escort|Rotate a shield carrier around a convoy to intercept incoming dust.|Alternate the direction of dust waves.
+Remote Hands|Delegate repair routines to drones with different partial toolkits.|Allow one drone to lend a tool.
+Fleet Vote|Set an emergency decision rule that keeps an autonomous fleet together.|Change which pilots can hear one another.
+#Deep space survival|arrival forecasts, consumables, component wear|Check nonnegative stores and a successful recovery policy for every advertised emergency.
+Long Sleep|Choose a wake schedule that keeps critical stations staffed for a voyage.|Require two specialists during a storm.
+Leak Ledger|Isolate venting rooms by comparing pressure changes after closing doors.|Introduce a slow secondary leak.
+Flare Shelter|Move crew into overlapping shield shadows before a predicted flare.|Limit how many people a module holds.
+Thermal Roll|Rotate the ship to warm frozen equipment without overheating the cabin.|Expose two adjacent faces at once.
+Stowaway Watt|Trace unexplained battery drain by temporarily disabling circuits.|Give a device a delayed startup.
+One Spare|Repurpose a component to restore two failing systems in sequence.|Make a removal irreversible.
+Oxygen Orchard|Balance greenhouse lighting against cabin air demand over a long night.|Vary daylight length at each stop.
+Little Lifeboats|Divide a stranded crew among pods so every landing has a complete skill set.|Make a pod land separately.
+Homeward Signal|Spend the last transmitter charge choosing when and where to broadcast a rescue request.|Offset the patrol's listening schedule.

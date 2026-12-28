@@ -1,0 +1,100 @@
+#Signal boxes|timetables, passing loops, train lengths|Prove every arrival meets its window without double occupation of a block.
+The Empty Platform|Hold a tempting local train so the express can clear a shared track.|Reverse the two deadlines.
+Green Wave|Offset signal phases so a long train never has to brake.|A slower service joins halfway.
+Last Switch|Set points from the rear forward before a runaway reaches the junction.|Switches share a lever.
+Long Tail|Release crossings only when the last carriage has cleared them.|The tail splits at a depot.
+Fog Token|Pass a physical staff between drivers to authorize a single-track crossing.|Return the staff by maintenance cart.
+Relief Road|Open one emergency siding to release a circular queue.|Only a short train fits.
+Platform Waltz|Exchange two arriving trains between facing platforms without reversing either.|A middle track closes temporarily.
+Whistle Order|Choose precedence rules at crossings to honor a priority procession.|One district requests an exception.
+Blackout Box|Reconstruct missing signal states from wheel counters and safe interlocks.|One counter reports late.
+#Marshalling yards|wagon order, siding depth, coupling rules|Replay every shunt and check that no siding overflows.
+Midnight Sort|Shunt a mixed consist into departure order using short sidings.|Give one wagon a fixed neighbor.
+Slip Coach|Detach rolling coaches so they coast to their own platforms.|A slope changes rolling distance.
+Turntable Tango|Rotate track sectors to turn locomotives without turning their loads.|A sector loses an exit.
+Magnet Yard|Reverse coupler polarity to pick up one car from a packed line.|Two cars have linked switches.
+Double Header|Coordinate front and rear engines to separate a train on a gradient.|A middle coupling sticks under tension.
+Quiet Shunt|Reorder wagons while crossing the sleeping district as few times as possible.|The quiet zone expands each hour.
+Carriage Domino|Set brake releases to propagate a controlled chain of gentle couplings.|One empty car rolls faster.
+Blind Coupling|Identify hidden wagon order using only the sounds of allowed test pulls and visual traces.|A heavy wagon muffles its neighbor.
+Hook Ladder|Use an overhead hook to lift and reverse contiguous wagon groups.|Lift capacity depends on combined length.
+#Timetables|service frequencies, dwell times, passenger windows|Check end-to-end itineraries and the last feasible transfer.
+Minute Hand|Slide departure bands until passengers can make every named connection.|One platform needs a long walk.
+Clockface Town|Design a repeating timetable that returns all vehicles to their original stops.|One circuit takes an odd duration.
+Split Shift|Combine short crew duties so every train has a rested operator.|One crew must finish at home.
+Night Owl|Choose which stops to skip while keeping the last trip home possible.|A school event shifts demand later.
+Late Excuse|Issue a limited set of holds to absorb a delay before it spreads.|A timed connection cannot be held.
+First Light|Build a morning service backwards from factory opening bells.|An early train has to deliver its own crew.
+Festival Pulse|Add temporary shuttle loops to clear sudden passenger bursts.|Crowds disperse toward two exits.
+Clock Repair|Find the station clock that makes a published schedule appear impossible.|A train crosses a time-zone boundary.
+Demand Dial|Tune headways from queue growth without exceeding the fleet cap.|Demand peaks drift in opposite directions.
+#Freight handling|package outlines, axle loads, unloading order|Run both packing and unloading. Reject loads that cannot be extracted.
+Crate Ballet|Nest irregular parcels so the first delivery comes out unobstructed.|One crate must stay upright.
+Axle Balance|Redistribute cargo to keep each axle inside its load band.|The heaviest package exits first.
+Cold Chain|Group temperature-sensitive fictional parcels in a shrinking cooled section.|Doors leak cold during unloading.
+Parcel Cascade|Angle sorting chutes to direct a continuous stream into outbound bags.|A full bag diverts its chute.
+Hanging Load|Damp a swinging crane hook to land cargo in a moving wagon.|The hook shortens midway.
+Seal Inspector|Identify a missing parcel by comparing weight slips along its journey.|Two stations use different tare weights.
+Backhaul|Find return loads that pay for otherwise empty journeys.|A return contract requires a clean wagon.
+Fragile Stack|Choose the sequence of lifts that never crushes a lower parcel.|Supports are removed during delivery.
+Border Exchange|Transfer crates between incompatible track gauges using one rotating platform.|Incoming pallets use two standards.
+#Rail construction|elevation bands, land exclusions, reusable parts|Validate grade, curve continuity and the construction access path.
+Contour Line|Trace a railroad across contours under a maximum slope.|Switchbacks consume protected land.
+Bridge Budget|Spend short and long spans to cross a shifting marsh.|Only some banks can take supports.
+Tunnel Meeting|Guide two tunneling teams to meet underground at the same depth.|Hard rock deflects the drill.
+Loop Builder|Lay a turning loop inside an occupied depot without demolishing workshops.|A depot wall becomes usable track.
+Track Weave|Interlace routes at separate heights with limited ramps.|Long trains cannot climb short ramps.
+Floating Station|Place a terminus where a wandering settlement can reach it all year.|Winter access comes from another valley.
+Reuse Rail|Lift track behind a work train and relay it ahead to cross a desert.|A return crew follows late.
+Gauge Changer|Choose conversion points so incompatible fleets share a corridor.|A depot can convert only empty trains.
+Last Bolt|Sequence track assembly so a crane can reach every remaining joint.|Finished rails block the crane's wheels.
+#Dispatch crises|closure sequences, spare equipment, weather|A fallback must remain possible at the first public disruption.
+Snowplow Pact|Assign plows so cleared tracks stay open for returning crews.|Wind refills exposed cuts.
+Lost Locomotive|Locate a stalled train by sending inspection carts from selected junctions.|One tunnel hides return signals.
+Signal Fireflies|Deploy portable lamps to rebuild a broken line of sight.|Passing trains briefly mask lamps.
+Ration Run|Divide limited relief supplies among isolated stations before their shelves empty.|One district can share surpluses.
+Washout|Move a repair base ahead of a retreating flood line.|Tools must arrive before workers.
+Frozen Points|Heat switches selectively to preserve a connected winter route.|Heat spreads to nearby switches.
+No Turning Back|Evacuate a collapsing rail network as used segments disappear.|One segment survives a second use.
+Clockwork Rescue|Tow a disabled train with successive engines of different traction.|Each coupling costs time.
+Detour Desk|Rewrite a passenger itinerary with the fewest changed bookings after a closure.|Family groups stay together.
+#Passenger behavior|walking paths, signs, crowd preferences|Simulate individual decisions with visible priorities and bound every queue.
+Platform Painter|Draw waiting zones that keep boarding and exiting streams clear.|Move a train door.
+Follow the Signs|Choose sign locations so first-time visitors can find a hidden concourse.|Visitors read from different heights.
+Seat Shuffle|Arrange reservations so overlapping journeys share the same scarce seats.|One party needs adjacent seats.
+Ticket Mosaic|Cut zone boundaries to minimize the number of fares changed by a new stop.|A river crossing costs extra.
+Umbrella Exchange|Circulate umbrellas between entrances so walkers stay dry during transfers.|Weather follows the crowd.
+Stair Split|Set escalator directions to empty a concourse without trapping arrivals.|Reversal takes one empty beat.
+Lost and Found|Return belongings by matching travel histories to discovery locations.|Two travelers swapped trains.
+Quiet Car|Place social groups so conversation never reaches the sleeper cabins.|An open door carries sound.
+Last Fare|Offer voluntary reroute incentives until an overcrowded train can depart.|Different travelers value different stops.
+#Locomotive craft|fuel curves, component wear, gradients|Verify the whole trip including energy spent starting and stopping.
+Steam Keeper|Meter steam between climbing power and reserve pressure.|A tunnel closes the intake.
+Brake Artist|Begin braking on marked slopes to stop exactly beside a short platform.|Wet rails alter stopping distance.
+Flywheel|Store downhill momentum for a later climb without overspeeding.|Storage leaks during long stops.
+Copper Web|Switch overhead grid sections between locomotives to avoid overload.|Descending trains feed power back.
+Wheel Doctor|Read vibration tracks to replace the correct worn wheel.|Two wheel sizes create similar patterns.
+Cabin Heat|Redirect waste heat among cabins while preserving uphill traction.|The rear cabin loses insulation.
+Ash Collector|Schedule cleaning stops before soot reduces pulling power.|A clean engine earns a shortcut.
+Sand Hopper|Spend grip sand by distance to pull a train over slippery track.|Sand must last for a second hill.
+Driver School|Record throttle changes that remain comfortable over a bumpy route.|Add a fragile instrument car.
+#Rail enterprise|contract clauses, price curves, competitors|Keep the books reproducible and test whether one bid wins regardless of context.
+Concession Race|Bid for rights that form a profitable connected route.|A rival values overlapping towns.
+Empty Promise|Sell seat guarantees while keeping room for unexpected transfers.|Change the cancellation terms.
+Station Landlord|Lease storefronts that increase revenue without obstructing passenger flow.|Tenants attract competing queues.
+Fuel Futures|Lock in portions of future fuel deliveries to survive a price swing.|Storage capacity falls.
+Subsidy Line|Cross-fund a rural service from profitable freight under a fare ceiling.|A new stop adds minimum service.
+Depot Shares|Pool capital with a rival while retaining control of a key platform.|Voting rules follow usage.
+Parcel Broker|Bundle partial orders into full trains before contracts expire.|A buyer accepts split delivery.
+Fare Ladder|Set prices that spread riders across departures without leaving anyone stranded.|Publish a discount window.
+Rolling Sale|Time the retirement of old stock to finance a new fleet.|Secondhand demand depends on reliability.
+#Traveling town|moving facilities, changing neighbor needs, journey stages|At each stop verify service reach and continuity inside the train.
+Library Express|Rearrange rolling shelves so books circulate between towns with complementary requests.|A town returns books late.
+Traveling Stage|Transform connecting cars into a theater with unobstructed sightlines.|The audience boards from both ends.
+Mobile Workshop|Move workbenches along a train to repair successive stations in place.|A tool needs a powered car.
+Kitchen Line|Prepare and pass meal trays through narrow cars before individual stops.|A service door closes early.
+Hotel on Rails|Convert seats to berths while keeping an aisle to every occupied room.|A cabin changes group size.
+Postmark Tour|Design stamp exchanges that carry one postcard through every district.|One stamp expires on arrival.
+Orchard Express|Turn sun-facing wagons into a greenhouse without shadowing younger plants.|The train reverses orientation.
+Clinic Caravan|Schedule fictional service appointments that finish before passengers disembark.|One specialist boards halfway.
+Final Parade|Arrange illuminated carriages into a moving picture visible from several platforms.|Different platforms see opposite sides.

@@ -1,0 +1,100 @@
+#Herdcraft|shade footprints, herd preferences, crossing windows|Replay animal choices from visible cues. A route must protect every required crossing.
+Living Bridge|Slide a canopy so glassbacks gather into a bridge for a child.|A smaller animal needs deeper shade.
+Split the Herd|Plant paired fruit lures to divide a crowd evenly between pastures.|Siblings refuse to separate.
+Follow the Elder|Choose which elder leads to steer a procession around a fragile floor.|Leadership changes at water holes.
+Quiet Corridor|Place sound screens to keep skittish animals on a winding trail.|Wind carries noise around one screen.
+Nursery Circle|Turn protective adults into a moving perimeter around slower calves.|Leave gaps for returning scouts.
+Moon Molt|Schedule rest stops where shedding shells build a staircase.|Shells dissolve after rain.
+Grazing Spiral|Rotate access to grass patches before a herd eats its exit.|Grazed cells regrow in pairs.
+Scent Painter|Brush fading scent lines that guide different creatures to their dens.|Crossing scents cancel.
+Waterhole Truce|Time access between distrustful herds without exhausting either journey budget.|One group arrives thirsty.
+#Canopy|branch angles, sun arcs, leaf sizes|Compare visible shade and stored sunlight across a full day.
+Sun Ladder|Prune overlapping leaves so sunlight reaches each forest layer.|Lower leaves need brief shade.
+Vine Weaver|Grow tendrils between moving boughs to support hanging nests.|A branch bends under each nest.
+Branch Acrobat|Shift a climbing animal's weight to bend the next branch within reach.|The old perch springs back.
+Fruit Drop|Shake selected limbs to roll fruit into separate baskets.|Ripe fruit falls on the second shake.
+Hollow Home|Carve interconnected chambers without cutting the trunk's support rings.|Give a resident a private entrance.
+Sky Orchard|Space trees whose future crowns must meet without shading seedlings.|One tree leans toward light.
+Windbreak|Lay out tall plants to shelter flowers while keeping seed corridors breezy.|The storm changes quarter.
+Rain Cups|Tilt overlapping leaves to fill a nest cup at every height.|Heavy cups spill onto lower levels.
+Leaf Sail|Change leaf area to glide a seed past moving branches.|Drop a section to accelerate.
+#River sculpture|basin depths, soil weights, flood pulses|Conserve water between steps and verify both peak and dry-season conditions.
+Bend the River|Scoop a channel to bring water to a dry oxbow.|Reuse the excavated bank.
+Terrace Keeper|Set overflow lips so a cascade fills terraces in order.|Some ponds leak into neighbors.
+Delta Fan|Split a sediment plume to build land beneath three future nests.|Deep water requires extra silt.
+Beaver Architect|Position porous dams to slow a flood without draining fish pools.|A dam traps floating leaves.
+Pebble Choir|Place stones to form a chain of alternating eddies.|A heavy stone splits the current.
+Spring Search|Read damp patches to dig one well above a moving spring.|Rain leaves false patches.
+Reed Filter|Arrange reed beds to clear cloudy water before it reaches a mirror pool.|Beds need recovery between pulses.
+Water Table|Set extraction limits to keep distant wetlands connected underground.|A dry month cuts recharge.
+Shore Painter|Plant roots along an eroding bank to preserve a chosen silhouette.|A side channel accelerates erosion.
+#Pollinator dances|flower windows, visitor reach, garden paths|Track visits and remaining flower resources. Check the full opening sequence.
+Dusk Bloom|Choose when flowers open so returning lantern moths find a continuous meal.|Moonlight postpones some blooms.
+Petal Code|Arrange petal patterns that invite the right fictional visitor to each patch.|One visitor reads outlines only.
+Hive Compass|Rotate a dance platform to send scouts toward the richest visible meadow.|A drifting hive changes bearings.
+Nectar Budget|Adjust sweetness to spread attention across neglected flowers.|Frequent visits deplete a patch.
+Brushwing|Paint a flight stroke that gathers several colors in the requested order.|Passing through dew clears the brush.
+Lantern Garden|Place glowing blooms so patrol routes illuminate every nest at least once.|Moths avoid overlapping halos.
+Pollen Parcel|Deliver color tokens between compatible flowers without mixing fragile loads.|A carrier can clean itself once.
+Bumble Rest|Choose landing pads that let a tired flyer cross a windy gap.|Resting folds a pad shut.
+Flower Clock|Infer a missing hour from the changing arrangement of open petals.|Cloud cover delays one flower family.
+#Symbiosis|fictional needs, offered services, proximity|Each required creature must receive its service from a reachable active neighbor.
+Shelter Swap|Pair shell cleaners and shade makers so both benefit at dusk.|A cleaner serves two small shells.
+Coral Tenants|Assign residents to a reef whose colors respond to neighbors.|A tenant moves after dark.
+Garden Orchestra|Trigger creature calls in an order that wakes the entire valley.|One echo sends a listener back to sleep.
+Pebble Post|Move nutrient tokens through a barter chain without leaving a partner empty.|One partner can store a surplus.
+Lichen Lamps|Place light eaters beside stone lanterns to keep brightness within a safe range.|Some lanterns brighten when touched.
+Cradle Duty|Rotate nest guardians so each can feed before the chicks call.|One guardian can watch adjacent nests.
+Ridge Riders|Match riders to wandering giants whose backs change which paths are reachable.|A giant kneels only on soft ground.
+Fur Garden|Plant tiny habitats on moving hosts to keep the constellation of neighbors intact.|Two hosts separate at dawn.
+Moss Mortgage|Borrow climbing moss now or let it spread into a permanent crossing later.|Repay with shade instead of water.
+#Seasons|weather cards, growth thresholds, dormancy|Prove required seasonal transitions can occur before their resources disappear.
+Frost Calendar|Delay thaw on selected pools to preserve a winter path into spring.|A warm wind crosses the map diagonally.
+Migration Almanac|Assemble a yearly route whose food sources peak at arrival.|Snow shortens the last stop.
+Winter Pantry|Cache food where future snowdrifts will reveal it in sequence.|Two caches attract curious visitors.
+Rain Maker|Merge small clouds until one can rain over the entire grove.|Large clouds drift more slowly.
+Autumn Quilt|Choose which leaves fall to insulate hibernating animals evenly.|Wet leaves carry less warmth.
+Season Borrower|Spend a summer day in winter to restart a frozen windmill.|The missing summer day affects harvest.
+Thaw Lines|Crack a frozen sheet into safe floating refuges before the melt.|Refuges shrink from their edges.
+Daylength Dial|Move a valley through artificial seasons to coax successive flowering waves.|The valley remembers the previous season.
+Monsoon Shelter|Raise temporary walkways before alternating rains isolate the colony.|Salvage planks during dry gaps.
+#Species trails|track shapes, evidence age, obscured segments|Require one observable explanation or explicitly allow every consistent identification.
+Mud Prints|Separate overlapping tracks to reunite a lost calf with its family.|A heavy step erases smaller prints.
+Feather Fall|Infer a hidden roost by reversing several windblown feather paths.|Wind changes at treetop height.
+Night Camera|Position a limited set of cameras to distinguish nocturnal routines.|Two animals share a burrow.
+Echo Footsteps|Match mirrored ripples to the animal that crossed a pond.|A falling fruit adds a decoy ripple.
+Broken Reeds|Order bent stems to reconstruct a chase through tall grass.|Reeds straighten at different rates.
+Burrow Census|Count residents by blocking one tunnel and watching exits elsewhere.|A resident can circle twice.
+Nest Detective|Reassemble scattered nesting materials into their original homes using wear marks.|Neighbors borrowed one another's tools.
+Hidden Herd|Estimate how many glassbacks hide behind reeds from shifting light gaps.|Nested shells obscure each other.
+Trace of Summer|Compare habitat sketches to locate a missing migration stop.|Older sketches omit seasonal islands.
+#Landscape recovery|damage patterns, recovery times, restoration tools|Require a recoverable ecosystem after the tools are withdrawn.
+Root Stitch|Thread roots through a slope to stabilize loose soil after rain.|Roots must leave room for springs.
+Return of Color|Restore a faded valley by meeting dependencies between colored habitats.|Restoring one color shades another.
+Stranded Shoal|Cut temporary pools where a shoal can wait for the next tide.|Water evaporates between tides.
+Forest Mosaic|Break a single sprawling grove into patches that survive independent storms.|Keep a corridor for walkers.
+Quiet Hours|Schedule noisy repairs around resident sleep cycles.|Repairing a tower changes future noise coverage.
+Dune Stitcher|Weave grass belts to redirect sand away from an orchard.|Preserve one sandbank for nesting.
+Old Growth|Choose which ancient trunks to leave standing as new trees reclaim ruins.|Fallen trees create temporary nurseries.
+Glassback Hospice|Allocate resting alcoves by shell size and travel distance.|Recovering guests need different exits.
+Island Reunion|Arrange stepping habitats to reconnect separated families without merging rival territories.|A low island disappears seasonally.
+#Tiny builders|materials, builder instincts, decay rules|Simulate autonomous building to completion. Reject irrecoverable jams before the first decision.
+Ant Avenue|Set one-way trail signs so two streams of builders stop colliding.|A heavy leaf occupies two spaces.
+Nest Knots|Interlock flexible twigs into a nest that tightens under load.|Short twigs cannot span the widest gap.
+Silk Surveyor|Cast threads between branches to catch falling seeds without trapping leaves.|Wind bows long strands.
+Shell Exchange|Arrange a chain of vacant shells so every crab can move up a size.|A shy crab moves only when hidden.
+Burrow Vent|Open chimney shafts to cool deep dens without exposing the nursery.|A surface breeze reverses airflow.
+Mound Maker|Direct workers to pile grains into a printable ridge profile.|Unstable slopes avalanche sideways.
+Mirror Beetles|Turn reflective shells as a group to flash a signal up the canopy.|Only neighboring beetles copy a turn.
+Mud Mason|Press wet blocks into a wall before the sun hardens them.|Dry blocks become permanent supports.
+Raft Roots|Link drifting plant mats into a walkable shape that survives separation.|Only living joints bend.
+#Wild boundaries|territory claims, movement costs, protected spaces|Check coexistence across multiple cycles and test for a single dominant policy.
+Shared Meadow|Draw a boundary giving both herds access to shelter and food.|One herd needs more grazing frontage.
+Singing Borders|Place calls to keep a flock inside its safe zone without trapping strays.|Calls echo around rock faces.
+Den Lottery|Draft den sites before rivals claim the adjoining hunting grounds.|Some sites attract neighbors.
+Peaceable Paths|Route predators and prey through a preserve in separate time windows.|One path must remain open all night.
+Bramble Bargain|Exchange thicket tiles to enlarge two habitats while preserving common edges.|One edge is sacred to both.
+Understory|Win canopy space by growing from gaps beneath competing crowns.|Tall growth costs underground territory.
+Flock Parliament|Choose the shared heading rule that avoids splitting the flock around obstacles.|Scouts disagree at crossroads.
+Herd Memory|Lead a herd through a rehearsal so it repeats a safe route unaided.|Remove one familiar landmark.
+Last Water|Set a drought sharing rule that keeps every refuge viable.|One spring fails without warning after a public forecast.
