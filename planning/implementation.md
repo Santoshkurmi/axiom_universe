@@ -137,3 +137,20 @@ First-screen feedback on 28 December 2026 showed that the symbols, coordinates a
 - Phase 26 packaged the 0.2.0 debug update with version code 2. Its package and signing certificate match the 0.1.0 debug APK. Signature verification and 16 KiB ZIP alignment passed. Both native architectures are present. The update retains the original logbook format. The standalone [four-move guide](two-lights.html) was checked separately at phone size.
 
 The current tree has 57 Rust, 59 JVM and 15 Android device test functions. The sources were compiled or type-checked with a single worker. No Rust or Kotlin tests ran, and the APK has not been installed or launched by the developer. An actual in-place upgrade, native rendering and the learning flow still require device verification.
+
+## Continuation · Departure
+
+The expansion uses the [three launch designs](universe/plan.md#three-launch-prototypes). Keep all original Wake content available, give each new world its own offline progression and keep its choices out of guest grants, rooms and rankings. No Rust, Kotlin or Android tests will be executed in this pass.
+
+| Phase | Deliverable | Checks to write |
+|---|---|---|
+| 27 | Preserve Wake's public identity and establish an independent save boundary | Existing station, journey and guest state unaffected by opening the map |
+| 28 | Illustrated universe selector, list alternative, direct return to Wake | Navigation, visual controls, motion preference, narrow screens and restored focus |
+| 29–31 | Native game logic and interaction for Orbital Salvage, Glassback Delta and Night Freight | Worked pairs, legal choices, consequences, retry, replay, resumption and independent progress |
+| 32 | Compile and package the installable update | Build debug and test sources, compare signing identity and inspect packaged resources. Human validation remains outstanding |
+
+### Phase 27 · Compatibility baseline
+
+The previous debug build is version 0.2.0, code 2, at commit 2690c24. Its saved APK remains in the ignored build/deliveries folder. Keep package dev.axiom.wake, MainActivity, Android API 26 minimum, arm64-v8a and x86_64. Do not renumber Wake's stations, rewrite its JSON, open the network on launch or import a Wake route into another game. The prior release remains the rollback reference. No downgrade or device installation is performed.
+
+The map may read only the title of the active local crossing from logbook.json. The rest of the Wake screen retains its own model. The guest file, pending room operations, friendly.json and display preferences stay with their current owners. A corrupt logbook cannot prevent another world opening. New worlds receive independent, versioned files. No APK contains placeholder destinations for the 1,077 other design candidates.
