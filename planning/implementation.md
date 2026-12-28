@@ -95,3 +95,4 @@ The next engineering pass brings the friendly series to two guest devices. A pla
 | 19 | Review and compile handoff | Serial, low-priority build without test execution or service startup |
 
 - Phase 15 added independent seat progression to the shared engine and kept pass-and-play ordering separate. Rust compilation, all-target checks, Clippy and both Android native builds passed. No tests run.
+- Phase 16 added private guest rooms, code admission, expiry, withdrawal, one active room per participant and independent transactional receipts. Server and test sources compiled and Clippy passed. Migration 0004 and the database tests were not run.

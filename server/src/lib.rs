@@ -1,5 +1,6 @@
 //! Connected guest play. There is no route for uploading a save or a result.
 mod harbor;
+mod rooms;
 use actix_web::{HttpRequest, HttpResponse, ResponseError, http::StatusCode, web};
 use axiom_core::{Direction, Invalid, Outcome, RESCUES, Record, View};
 use serde::Deserialize;
@@ -48,6 +49,7 @@ pub fn api(config: &mut web::ServiceConfig) {
         )
         .service(
             web::scope("/v1")
+                .configure(rooms::routes)
                 .route("/guests", web::post().to(create_guest))
                 .route("/guest", web::delete().to(forget_guest))
                 .route("/harbor", web::get().to(harbor::index))

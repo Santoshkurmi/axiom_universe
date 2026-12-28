@@ -1,36 +1,12 @@
 //! Requires an isolated PostgreSQL test cluster and create-database privileges.
-use actix_web::{App, http::Method, test, web};
+use actix_web::http::Method;
 use serde_json::{Value, json};
 use sqlx::PgPool;
 use uuid::Uuid;
 
-async fn request(
-    pool: &PgPool,
-    token: &str,
-    method: Method,
-    path: &str,
-    body: Value,
-) -> (u16, Value) {
-    let app = test::init_service(
-        App::new()
-            .app_data(web::Data::new(pool.clone()))
-            .configure(axiom_server::api),
-    )
-    .await;
-    let req = test::TestRequest::default()
-        .method(method)
-        .uri(path)
-        .insert_header(("Authorization", format!("Bearer {token}")))
-        .set_json(body)
-        .to_request();
-    let reply = test::call_service(&app, req).await;
-    (reply.status().as_u16(), test::read_body_json(reply).await)
-}
-async fn guest(pool: &PgPool) -> String {
-    let (status, body) = request(pool, "", Method::POST, "/v1/guests", Value::Null).await;
-    assert_eq!(status, 200);
-    body["token"].as_str().unwrap().to_string()
-}
+mod common;
+use common::{guest, request};
+
 async fn start(pool: &PgPool, token: &str, level: u8) -> String {
     let id = Uuid::new_v4();
     let data = json!({"request_id":id,"level":level});

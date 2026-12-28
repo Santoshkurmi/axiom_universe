@@ -1,6 +1,6 @@
 # Connected guest service
 
-The service is a private development build. It issues the twelve teaching rescues and weekly features only. There are no ranked boards, account linking or public sharing endpoints.
+The private development service offers twelve teaching rescues, weekly features and unranked invitation rooms. There are no ranked boards, account linking or public sharing endpoints.
 
 ## Setup
 
@@ -53,3 +53,27 @@ Selecting local play after an interruption preserves the pending online action. 
 The database selects a Monday in UTC and a station from a twelve-week editorial rotation. Use the exact `featured.week_of` date and level from `GET /v1/harbor` in a new featured attempt. Sending only a level always starts a regular rescue. Regular and weekly attempts use separate resume slots. The weekly challenge has the same opening law for every participant that week. It is public practice with no ranking.
 
 Existing weekly attempts retain their date, seed and edition even after rollover. A new start with an obsolete date returns 409. An identical retry of a start that already committed returns the original receipt. The week history lists the latest try per week and remembers any successful completion, including after a restart. The station itself still lights only once. A guest can revisit their own history until expiry or deletion.
+
+## Private friendly rooms
+
+These two-guest matches use public teaching material. Only the service can accept a move. No leaderboard or solo grant is involved. The app does not discover or contact anyone. A host can tell one trusted person the invitation code. Whoever redeems the code first occupies the second seat. There is no identity verification beyond guest possession. Either participant may withdraw at any time.
+
+| Request | Body | Result |
+|---|---|---|
+| GET /v1/rooms | Empty | Active room and up to eight recent completed rooms, newest first in each group |
+| POST /v1/rooms | request_id (new UUID) | Waiting room and a twelve-character hexadecimal invite |
+| POST /v1/rooms/join | invite | Own seat only. An accepted visitor can retry a lost join |
+| GET /v1/rooms/{id} | Empty | Most recent state scoped to this guest |
+| POST /v1/rooms/{id}/moves | action_id (new UUID), revision, direction | Same saved receipt on identical retry |
+| DELETE /v1/rooms/{id} | Empty | A member removes the match and its replays for both participants. Repeated deletion is safe |
+
+Every room has an ID, seat number, status, UTC deadline and the caller's revision. That revision counts the seat's accepted moves across all three boards. Each board also has its own zero-based turn index. Use the room revision for submissions. Neither seat can submit the other's moves. GET the room after any stale response or uncertain retry. The other seat's actions never increment your revision.
+
+- **inviting** reveals the invite to the host for up to 30 minutes. Neither side receives a board before admission.
+- **playing** includes the caller's current board. Players can advance independently for up to 24 hours from joining. Both receive the same challenges in the same order.
+- **submitted** contains no board, score or rival progress. Refresh after the other player finishes.
+- **complete** includes a shared three-round scorecard and both replays for up to seven days. Points are integer half-points. No wall-clock tiebreak applies.
+
+Guest expiry can shorten all windows. After expiry a room cannot be opened. New admissions prune expired rooms. Guest deletion cascades to shared rooms. Expired or withdrawn room creation IDs remain unavailable until their host expires. Configure cleanup for inactive deployments before any public rollout. A guest may be in one unfinished room, create up to twelve rooms per 24 hours and make ten join requests per minute. Do not log invitation bodies, bearer tokens or private game records. Guest-only limits do not replace edge admission controls.
+
+GET and DELETE require a participant token. Unrecognized GETs and join codes return 404. DELETE returns the same acknowledgment for inaccessible IDs without modifying another player's data. A 409 signals a stale revision, conflicting request, already submitted seat or another active room. A blocked skiff returns 422. Attempts and actions are serialized by guest and room row locks and persisted within one transaction. These expectations still require the deferred PostgreSQL tests.
