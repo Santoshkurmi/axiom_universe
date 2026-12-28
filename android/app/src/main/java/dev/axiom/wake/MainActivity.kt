@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Sheet { Routes, Chart, Reset, Restart }
+private enum class Sheet { Routes, Chart, Reset, Restart, DeleteGuest }
 
 @Composable
 internal fun Wake(model: WakeModel = viewModel()) {
@@ -58,10 +58,14 @@ internal fun Wake(model: WakeModel = viewModel()) {
         ) {
             if (board == null) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(state.error ?: "Opening the harbor…")
+                    Text(state.error ?: if (state.online) "Connecting to the harbor…" else "Opening the harbor…")
                     if (state.error != null) {
-                        Button(onClick = model::resume) { Text("Retry") }
-                        TextButton(onClick = { sheet = Sheet.Reset }) { Text("Reset local save") }
+                        if (state.online) {
+                            Reconnect(model, state.busy)
+                        } else {
+                            Button(onClick = model::resume) { Text("Retry") }
+                            TextButton(onClick = { sheet = Sheet.Reset }) { Text("Reset local save") }
+                        }
                     }
                 }
             } else {
@@ -80,19 +84,24 @@ internal fun Wake(model: WakeModel = viewModel()) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val frame = board.frames[turn]
-                        Heading(board, turn, state.review != null, { sheet = Sheet.Routes }, { sheet = Sheet.Chart })
+                        Heading(board, turn, state.review != null, state.online, { sheet = Sheet.Routes }, { sheet = Sheet.Chart })
                         Objectives(board, frame)
                         if (!wide) map()
                         inspected?.let { cell ->
                             Text("${cell.cell()} · ${board.contents(cell, frame)}", color = Lamp)
                         }
-                        Text(state.error ?: board.event(turn),
+                        val event = state.error ?: when {
+                            state.online && state.busy -> "Waiting for the service. Showing the last confirmed turn."
+                            else -> board.event(turn)
+                        }
+                        Text(event,
                             Modifier.fillMaxWidth().heightIn(min = 42.dp).semantics { liveRegion = LiveRegionMode.Polite },
                             color = if (state.error == null) Mist else Copper, style = MaterialTheme.typography.bodyMedium)
                         if (state.error != null) {
-                            Button(onClick = model::resume, enabled = !state.busy) { Text("Reload save") }
+                            if (state.online) Reconnect(model, state.busy)
+                            else Button(onClick = model::resume, enabled = !state.busy) { Text("Reload save") }
                         } else if (state.review != null) {
-                            Review(board, turn, model, state.busy)
+                            Review(board, turn, model, state.busy, state.online)
                         } else {
                             if (frame.outcome == Outcome.Active) {
                                 Helm(state, model)
@@ -116,13 +125,16 @@ internal fun Wake(model: WakeModel = viewModel()) {
 
     val close = { sheet = null }
     when (sheet) {
-        Sheet.Routes -> Routes(state, reduced, { reduced = it }, close, model)
+        Sheet.Routes -> Routes(state, reduced, { reduced = it }, close, model) { sheet = Sheet.DeleteGuest }
+        Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes your online attempts and progress. Local rescues stay on this phone.", close) {
+            model.deleteGuest()
+        }
         Sheet.Chart -> if (board != null) Chart(board, board.frames[state.review ?: board.turn], close)
         Sheet.Reset -> Confirm("Erase local progress?", "All local rescues and records on this device will be erased.", close) {
             model.reset()
         }
         Sheet.Restart -> if (board != null) Confirm("Restart this crossing?",
-            "The current route will be replaced. Your personal best stays saved.", close) {
+            if (state.online) "Begin a new online attempt? Your completed rescues stay saved." else "The current route will be replaced. Your personal best stays saved.", close) {
             model.launch(board.level, fresh = true)
         }
         null -> Unit
@@ -130,10 +142,10 @@ internal fun Wake(model: WakeModel = viewModel()) {
 }
 
 @Composable
-private fun Heading(board: Board, turn: Int, reviewing: Boolean, routes: () -> Unit, chart: () -> Unit) {
+private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean, routes: () -> Unit, chart: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("WAKE   /   LOCAL   •   0${board.level}", color = Copper, letterSpacing = 1.2.sp,
+            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   0${board.level}", color = Copper, letterSpacing = 1.2.sp,
                 style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
@@ -184,7 +196,7 @@ private fun Helm(state: PlayState, model: WakeModel) {
         Button(onClick = model::commit, enabled = state.canChoose && chosen != null,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
             Text(when {
-                state.busy -> "Saving…"
+                state.busy -> if (state.online) "Confirming…" else "Saving…"
                 chosen == null -> "Choose a direction"
                 else -> "Confirm ${chosen.wire}"
             })
@@ -193,12 +205,12 @@ private fun Helm(state: PlayState, model: WakeModel) {
 }
 
 @Composable
-private fun Review(board: Board, turn: Int, model: WakeModel, busy: Boolean) {
+private fun Review(board: Board, turn: Int, model: WakeModel, busy: Boolean, online: Boolean) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(enabled = turn > 0 && !busy, onClick = { model.inspect(turn - 1) }) { Text("Previous") }
         OutlinedButton(enabled = turn < board.turn && !busy, onClick = { model.inspect(turn + 1) }) { Text("Next") }
     }
-    if (turn < board.turn) {
+    if (turn < board.turn && !online) {
         Button(onClick = model::branch, enabled = !busy) { Text("Try from here") }
     }
     TextButton(onClick = { model.inspect(null) }, enabled = !busy) { Text("Return to live turn") }
@@ -223,4 +235,10 @@ private fun Ending(board: Board, model: WakeModel, busy: Boolean, routes: () -> 
     }, enabled = !busy) {
         Text(when { !won -> "Review last turn"; board.level < 6 -> "Next rescue"; else -> "View routes" })
     }
+}
+
+@Composable
+private fun Reconnect(model: WakeModel, busy: Boolean) {
+    Button(enabled = !busy, onClick = model::connect) { Text("Reconnect") }
+    TextButton(enabled = !busy, onClick = model::resume) { Text("Play locally") }
 }

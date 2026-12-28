@@ -14,29 +14,45 @@ private val stops = listOf("Two lights", "The other berth", "The meeting", "Brea
 
 @Composable
 internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) -> Unit,
-    close: () -> Unit, model: WakeModel) {
+    close: () -> Unit, model: WakeModel, delete: () -> Unit) {
     val book = state.game?.book ?: return
+    val completed = if (state.online) state.remote?.completed.orEmpty() else book.best.keys
     AlertDialog(onDismissRequest = close,
-        title = { Text("Harbor   •   ${book.best.size}/6 lit") },
+        title = { Text("Harbor   •   ${completed.size}/6 lit") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text("On this device", color = Copper)
+                Text(if (state.online) "Connected guest" else "On this device", color = Copper)
                 stops.forEachIndexed { i, name ->
                     val level = i + 1
-                    val best = book.best[level]
-                    TextButton(onClick = { close(); model.launch(level) }, enabled = !state.busy,
+                    val best = if (state.online) null else book.best[level]
+                    TextButton(onClick = {
+                        close()
+                        if (!state.online || state.board?.level != level) model.launch(level)
+                    }, enabled = !state.busy && state.error == null,
                         modifier = Modifier.fillMaxWidth()) {
                         Text("0$level    $name", Modifier.weight(1f), color = Ivory)
-                        if (best != null) Text("✓ ${best.moves.size}", color = Mint)
+                        if (level in completed) Text(if (best == null) "✓" else "✓ ${best.moves.size}", color = Mint)
                     }
                 }
-                if (book.passengerSaved) Text("Passenger rescued", color = Lamp)
+                if (!state.online && book.passengerSaved) Text("Passenger rescued", color = Lamp)
                 HorizontalDivider()
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("Reduce motion", Modifier.weight(1f))
                     Switch(checked = reduced, onCheckedChange = setReduced)
                 }
-                Text("Progress saves locally after every move. Choose a route to resume it.")
+                if (state.online) {
+                    Text("Changing routes starts a new online attempt. Local progress stays separate.")
+                    Button(onClick = { close(); model.resume() }, enabled = !state.busy) { Text("Play locally") }
+                    TextButton(onClick = delete, enabled = !state.busy) { Text("Delete online guest") }
+                } else {
+                    Text("Progress saves locally after every move. Choose a route to resume it.")
+                    if (BuildConfig.API_ORIGIN.isNotEmpty()) {
+                        HorizontalDivider(Modifier.padding(vertical = 12.dp))
+                        Text("Optional online guest", color = Copper)
+                        Text("Connect to start or resume a separate 30-day guest session. Only online moves go to the server.")
+                        Button(enabled = !state.busy, onClick = { close(); model.connect() }) { Text("Connect as guest") }
+                    }
+                }
             }
         },
         confirmButton = { TextButton(onClick = close) { Text("Back to water") } })

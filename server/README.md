@@ -37,3 +37,11 @@ Save each pending command before sending. Repeat identical requests with the sam
 ## Deferred verification
 
 The SQLx integration suite creates fresh databases. Use only an isolated test PostgreSQL instance with permission to create databases for it. `cargo check --locked -j1 -p axiom-server --tests` type-checks the suite without connecting. It does not validate SQL execution, timing or concurrency. Run the scenarios in [the integrity matrix](../operations/integrity-tests.md) before relying on this service for player progress.
+
+## Android guest connection
+
+Android starts locally and performs no network requests until the player selects **Routes → Connect as guest**. The debug build targets the phone's loopback on port 8080. For a private development session with a trusted USB device or emulator, use `adb reverse tcp:8080 tcp:8080` while the local service is running, then remove the mapping with `adb reverse --remove tcp:8080` when finished. This is a development configuration only.
+
+A custom build can set `-PwakeApi=https://your-host.example` to an HTTPS origin without a path, query, fragment or trailing slash. Release builds omit the guest option unless configured. Guest credentials and pending requests are bound to one origin. Delete the development guest before switching servers. Changing build origins requires separate guest storage.
+
+Selecting local play after an interruption preserves the pending online action. Returning to connected play retries the saved request ID before fetching the latest attempt. Only the latest guest attempt is resumable from this UI. Selecting a different connected route replaces that pointer. Local saves keep separate progress per route.

@@ -13,13 +13,15 @@ import kotlinx.coroutines.withContext
 
 data class PlayState(
     val game: LocalGame? = null,
+    val remote: OnlineGame? = null,
+    val online: Boolean = false,
     val selection: Direction? = null,
     val review: Int? = null,
     val busy: Boolean = false,
     val error: String? = null,
 ) {
-    val board get() = game?.board
-    val canChoose get() = !busy && review == null && board?.current?.outcome == Outcome.Active
+    val board get() = if (online) remote?.receipt?.view else game?.board
+    val canChoose get() = error == null && !busy && review == null && board?.current?.outcome == Outcome.Active
 
     fun select(order: Direction?): PlayState {
         val visible = board ?: return this
@@ -37,6 +39,12 @@ data class PlayState(
 class WakeModel(application: Application, private val local: LocalPlay) : AndroidViewModel(application) {
     constructor(application: Application) : this(application,
         LocalPlay(DeviceFile(File(application.noBackupFilesDir, "logbook.json"))))
+    private val network by lazy {
+        OnlinePlay(
+            DeviceFile(File(application.noBackupFilesDir, "guest.json")),
+            HttpGuestApi(BuildConfig.API_ORIGIN, BuildConfig.DEBUG),
+        )
+    }
     private val current = MutableStateFlow(PlayState())
     val state = current.asStateFlow()
 
@@ -59,13 +67,45 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         }
     }
 
+    private fun connected(operation: () -> OnlineGame?) {
+        val before = current.value
+        if (before.busy) return
+        val pending = before.copy(online = true, busy = true, selection = null, review = null, error = null)
+        current.value = pending
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { operation() }
+                current.value = PlayState(game = before.game, online = result != null, remote = result)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val error = when ((e as? ServiceError)?.status) {
+                    401 -> "This guest session has ended. Reconnect to start a new one."
+                    429 -> "The guest limit has been reached. Local play is available."
+                    else -> "Connection interrupted. Reconnect to check the last confirmed turn."
+                }
+                current.value = pending.copy(busy = false, error = error,
+                    remote = if ((e as? ServiceError)?.status == 401) null else pending.remote)
+            }
+        }
+    }
+
+    fun connect() = connected { network.connect() }
+    fun deleteGuest() = connected { network.delete(); null }
+
     fun resume() = update { local.resume() }
     fun reset() = update { local.reset() }
     fun select(direction: Direction?) { current.value = current.value.select(direction) }
     fun inspect(turn: Int?) { current.value = current.value.inspect(turn) }
 
     fun launch(level: Int, fresh: Boolean = false) {
-        val book = current.value.game?.book ?: return
+        val state = current.value
+        if (state.online) {
+            val remote = state.remote ?: return
+            if (state.error == null) connected { network.start(remote, level) }
+            return
+        }
+        val book = state.game?.book ?: return
         update { local.open(book, level, fresh) }
     }
 
@@ -73,11 +113,15 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         val state = current.value
         val selection = state.selection ?: return
         val game = state.game ?: return
-        if (state.canChoose) update { local.play(game.book, selection) }
+        if (!state.canChoose) return
+        val remote = state.remote
+        if (state.online && remote != null) connected { network.play(remote, selection) }
+        else if (!state.online) update { local.play(game.book, selection) }
     }
 
     fun branch() {
         val state = current.value
+        if (state.online) return
         val turn = state.review ?: return
         val game = state.game ?: return
         update { local.branch(game.book, turn) }
