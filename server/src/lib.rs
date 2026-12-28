@@ -1,4 +1,5 @@
 //! Connected guest play. There is no route for uploading a save or a result.
+mod harbor;
 use actix_web::{HttpRequest, HttpResponse, ResponseError, http::StatusCode, web};
 use axiom_core::{Direction, Invalid, Outcome, RESCUES, Record, View};
 use serde::Deserialize;
@@ -49,6 +50,7 @@ pub fn api(config: &mut web::ServiceConfig) {
             web::scope("/v1")
                 .route("/guests", web::post().to(create_guest))
                 .route("/guest", web::delete().to(forget_guest))
+                .route("/harbor", web::get().to(harbor::index))
                 .route("/progress", web::get().to(progress))
                 .route("/attempts", web::post().to(start))
                 .route("/attempts/{id}", web::get().to(resume))
@@ -127,10 +129,15 @@ async fn progress(pool: web::Data<PgPool>, req: HttpRequest) -> Reply {
 struct Start {
     request_id: Uuid,
     level: u8,
+    week_of: Option<String>,
 }
 
-fn receipt(id: Uuid, view: &View) -> Value {
-    json!({"attempt_id":id,"revision":view.frames.len()-1,"view":view})
+fn receipt(id: Uuid, view: &View, week: Option<&str>) -> Value {
+    let mut result = json!({"attempt_id":id,"revision":view.frames.len()-1,"view":view});
+    if let Some(monday) = week {
+        result["week_of"] = json!(monday);
+    }
+    result
 }
 
 async fn start(pool: web::Data<PgPool>, req: HttpRequest, body: web::Json<Start>) -> Reply {
@@ -146,7 +153,9 @@ async fn start(pool: web::Data<PgPool>, req: HttpRequest, body: web::Json<Start>
     .fetch_optional(&mut *db)
     .await?;
     if let Some(prior) = prior {
-        if prior["view"]["level"] != body.level {
+        if prior["view"]["level"] != body.level
+            || prior["week_of"].as_str() != body.week_of.as_deref()
+        {
             return Err(CONFLICT);
         }
         db.commit().await?;
@@ -160,17 +169,37 @@ async fn start(pool: web::Data<PgPool>, req: HttpRequest, body: web::Json<Start>
         return Err(FULL);
     }
     let id = Uuid::new_v4();
-    let game = Record::new(body.level, Uuid::new_v4().as_u128() as u32).map_err(|_| CORRUPT)?;
-    let initial = receipt(id, &game.view().map_err(|_| CORRUPT)?);
-    sqlx::query("INSERT INTO attempts(id,owner_id,request_id,history,initial_receipt) VALUES($1,$2,$3,$4,$5)")
-        .bind(id).bind(owner).bind(body.request_id).bind(Json(game)).bind(&initial).execute(&mut *db).await?;
+    let week = body.week_of.as_deref();
+    let seed = if let Some(requested) = week {
+        let current = harbor::feature(&mut db).await?;
+        if current.monday != requested || current.level != body.level {
+            return Err(Fault(StatusCode::CONFLICT, "feature_changed"));
+        }
+        current.seed
+    } else {
+        Uuid::new_v4().as_u128() as u32
+    };
+    let game = Record::new(body.level, seed).map_err(|_| CORRUPT)?;
+    let initial = receipt(id, &game.view().map_err(|_| CORRUPT)?, week);
+    sqlx::query(
+        "INSERT INTO attempts(id,owner_id,request_id,history,initial_receipt,week_of)
+        VALUES($1,$2,$3,$4,$5,$6::text::date)",
+    )
+    .bind(id)
+    .bind(owner)
+    .bind(body.request_id)
+    .bind(Json(game))
+    .bind(&initial)
+    .bind(week)
+    .execute(&mut *db)
+    .await?;
     db.commit().await?;
     Ok(web::Json(initial))
 }
 
-async fn load(db: &mut Db<'_>, owner: Uuid, id: Uuid) -> Result<Record, Fault> {
-    let (Json(record), revision): (Json<Record>, i16) = sqlx::query_as(
-        "SELECT history,revision FROM attempts WHERE owner_id=$1 AND id=$2 FOR UPDATE",
+async fn load(db: &mut Db<'_>, owner: Uuid, id: Uuid) -> Result<(Record, Option<String>), Fault> {
+    let (Json(record), revision, week): (Json<Record>, i16, Option<String>) = sqlx::query_as(
+        "SELECT history,revision,to_char(week_of, 'YYYY-MM-DD') FROM attempts WHERE owner_id=$1 AND id=$2 FOR UPDATE",
     )
     .bind(owner)
     .bind(id)
@@ -180,13 +209,13 @@ async fn load(db: &mut Db<'_>, owner: Uuid, id: Uuid) -> Result<Record, Fault> {
     if record.moves.len() != revision as usize {
         return Err(CORRUPT);
     }
-    Ok(record)
+    Ok((record, week))
 }
 
 async fn resume(pool: web::Data<PgPool>, req: HttpRequest, path: web::Path<Uuid>) -> Reply {
     let (mut db, owner) = guest(&pool, &req).await?;
-    let game = load(&mut db, owner, *path).await?;
-    let current = receipt(*path, &game.view().map_err(|_| CORRUPT)?);
+    let (game, week) = load(&mut db, owner, *path).await?;
+    let current = receipt(*path, &game.view().map_err(|_| CORRUPT)?, week.as_deref());
     db.commit().await?;
     Ok(web::Json(current))
 }
@@ -207,7 +236,7 @@ async fn play(
 ) -> Reply {
     let id = *path;
     let (mut db, owner) = guest(&pool, &req).await?;
-    let mut game = load(&mut db, owner, id).await?;
+    let (mut game, week) = load(&mut db, owner, id).await?;
     let direction = serde_json::to_value(body.direction).map_err(|_| CORRUPT)?;
     let previous: Option<(i16, String, Value)> = sqlx::query_as(
         "SELECT revision,direction,receipt FROM actions WHERE attempt_id=$1 AND action_id=$2",
@@ -232,7 +261,7 @@ async fn play(
         Invalid::Blocked => Fault(StatusCode::UNPROCESSABLE_ENTITY, "blocked"),
         _ => CORRUPT,
     })?;
-    let next = receipt(id, &view);
+    let next = receipt(id, &view, week.as_deref());
     sqlx::query("UPDATE attempts SET history=$2, revision=revision+1 WHERE id=$1")
         .bind(id)
         .bind(Json(&game))

@@ -344,3 +344,80 @@ async fn delayed_rescue_resumes_at_queued_move_and_settles(pool: PgPool) {
         json!({"completed":[12]})
     );
 }
+
+#[sqlx::test]
+async fn harbor_separates_latest_routes_and_guests(pool: PgPool) {
+    let token = guest(&pool).await;
+    let other = guest(&pool).await;
+    let first = start(&pool, &token, 1).await;
+    start(&pool, &token, 3).await;
+    let url = start(&pool, &token, 1).await;
+    request(
+        &pool,
+        &token,
+        Method::POST,
+        &format!("{url}/moves"),
+        order(0, "north"),
+    )
+    .await;
+    let (code, index) = request(&pool, &token, Method::GET, "/v1/harbor", Value::Null).await;
+    assert_eq!(code, 200);
+    assert_eq!(index["routes"].as_array().unwrap().len(), 2);
+    let route = &index["routes"][0];
+    assert_eq!(route["level"], 1);
+    assert_eq!(route["revision"], 1);
+    assert_eq!(route["attempt_id"], url.rsplit('/').next().unwrap());
+    assert_eq!(
+        request(&pool, &token, Method::GET, &first, Value::Null)
+            .await
+            .1["revision"],
+        0
+    );
+    let (_, second) = request(&pool, &other, Method::GET, "/v1/harbor", Value::Null).await;
+    assert_eq!(second["routes"], json!([]));
+    assert_eq!(second["featured"], index["featured"]);
+    assert!(!index.to_string().contains("seed"));
+}
+
+#[sqlx::test]
+async fn weekly_assignment_is_pinned_and_never_overwrites_regular_routes(pool: PgPool) {
+    let token = guest(&pool).await;
+    let (_, index) = request(&pool, &token, Method::GET, "/v1/harbor", Value::Null).await;
+    let level = index["featured"]["level"].as_u64().unwrap() as u8;
+    let week = &index["featured"]["week_of"];
+    let mut data = json!({"request_id":Uuid::new_v4(),"level":level,"week_of":"1970-01-05"});
+    assert_eq!(
+        request(&pool, &token, Method::POST, "/v1/attempts", data.clone())
+            .await
+            .0,
+        409
+    );
+    data["week_of"] = week.clone();
+    let (code, initial) = request(&pool, &token, Method::POST, "/v1/attempts", data.clone()).await;
+    assert_eq!(code, 200);
+    assert_eq!(&initial["week_of"], week);
+    assert_eq!(
+        request(&pool, &token, Method::POST, "/v1/attempts", data.clone())
+            .await
+            .1,
+        initial
+    );
+    data["week_of"] = Value::Null;
+    assert_eq!(
+        request(&pool, &token, Method::POST, "/v1/attempts", data)
+            .await
+            .0,
+        409
+    );
+    let (_, after) = request(&pool, &token, Method::GET, "/v1/harbor", Value::Null).await;
+    assert_eq!(after["routes"], json!([]));
+    assert_eq!(after["weeks"][0]["attempt_id"], initial["attempt_id"]);
+    assert_eq!(after["weeks"][0]["cleared"], false);
+    let url = format!("/v1/attempts/{}", initial["attempt_id"].as_str().unwrap());
+    assert_eq!(
+        request(&pool, &token, Method::GET, &url, Value::Null)
+            .await
+            .1,
+        initial
+    );
+}

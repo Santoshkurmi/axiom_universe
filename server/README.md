@@ -15,9 +15,10 @@ All bodies use JSON. Send `Authorization: Bearer <token>` after creating a guest
 | Method and route | Request | Response |
 |---|---|---|
 | POST /v1/guests | Empty | token |
-| POST /v1/attempts | request_id (fresh UUID), level (1–6 or 9–14) | Initial receipt |
+| POST /v1/attempts | request_id (fresh UUID), level (1–6 or 9–14), optional week_of | Initial receipt |
 | GET /v1/attempts/{id} | Empty | Latest receipt |
 | POST /v1/attempts/{id}/moves | action_id (fresh UUID), revision (last confirmed turn), direction (north/east/south/west) | Accepted receipt |
+| GET /v1/harbor | Empty | Latest regular attempt for each station, current feature, recent weekly routes and completed levels |
 | GET /v1/progress | Empty | completed level numbers |
 | DELETE /v1/guest | Empty | deleted flag |
 
@@ -44,4 +45,11 @@ Android starts locally and performs no network requests until the player selects
 
 A custom build can set `-PwakeApi=https://your-host.example` to an HTTPS origin without a path, query, fragment or trailing slash. Release builds omit the guest option unless configured. Guest credentials and pending requests are bound to one origin. Delete the development guest before switching servers. Changing build origins requires separate guest storage.
 
-Selecting local play after an interruption preserves the pending online action. Returning to connected play retries the saved request ID before fetching the latest attempt. Only the latest guest attempt is resumable from this UI. Selecting a different connected route replaces that pointer. Local saves keep separate progress per route.
+Selecting local play after an interruption preserves the pending online action. Returning to connected play retries the saved request ID before fetching the latest attempt. The harbor index exposes the latest regular attempt per station and a separate list of weeks for this guest only. Local saves keep separate progress per route.
+
+
+## Weekly rescue
+
+The database selects a Monday in UTC and a station from a twelve-week editorial rotation. Use the exact `featured.week_of` date and level from `GET /v1/harbor` in a new featured attempt. Sending only a level always starts a regular rescue. Regular and weekly attempts use separate resume slots. The weekly challenge has the same opening law for every participant that week. It is public practice with no ranking.
+
+Existing weekly attempts retain their date, seed and edition even after rollover. A new start with an obsolete date returns 409. An identical retry of a start that already committed returns the original receipt. The week history lists the latest try per week and remembers any successful completion, including after a restart. The station itself still lights only once. A guest can revisit their own history until expiry or deletion.
