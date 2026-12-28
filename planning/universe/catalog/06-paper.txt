@@ -1,0 +1,100 @@
+#Mountain folds|crease axes, layer order, exposed landmarks|Simulate every crease with front and back faces. Reject overlaps that hide the required clue.
+Postcard Peak|Fold a paper mountain until its summit meets a printed star.|One crease is permanent.
+Pocket Road|Fold a long road into a continuous pocket-sized route.|A bridge must stay on top.
+Hidden Color|Expose one symbol while covering all others with corner folds.|Colored backs can betray a fold.
+Valley Ladder|Alternate upward and downward folds to form level steps.|Some risers have fixed height.
+Two Sided Town|Fold a street to bring residents on opposite faces together.|A window only opens from one side.
+Crane Wing|Match two wing outlines using asymmetric creases.|Preserve a printed feather.
+Accordion Train|Collapse a strip until its letters form a wordless picture.|A glued segment cannot reverse.
+Flag in Wind|Fold a banner that reveals different badges when viewed from either side.|One badge must stay centered.
+Final Unfold|Choose which crease to undo to rescue a trapped paper figure.|Other figures must stay enclosed.
+#Cutwork|cut budgets, fold stacks, connected offcuts|Unfold virtually. Count holes and connected components on the finished sheet.
+Snowflake Stamp|Cut a folded wedge to make a requested symmetry pattern.|Change the number of sectors.
+One Cut City|Fold a page so a straight cut frees a complex skyline.|Protect the background.
+Lace Bridge|Punch openings while keeping a continuous strong border.|Increase the minimum hole area.
+Ribbon Harvest|Cut the longest unbroken strip out of a perforated page.|The width must never narrow.
+Stencil Twins|Create two useful images from the cutout and its negative.|A frame fixes their relative scale.
+Popout Door|Choose three cuts that let a drawn doorway swing clear.|Its hinge must face the alley.
+Patch Surgeon|Remove damaged paper while preserving every relationship on a map.|Rejoin only matching edges.
+Window Stack|Punch through selected layers to open a sightline to a hidden character.|A foil layer stops the punch.
+Scissor Sprint|Guide two cutters toward a shared endpoint without severing either work path.|One cutter turns only left.
+#Nets and solids|face adjacency, seam labels, hinge order|Check folded volume, orientation and face contact, including intermediate collisions.
+Cube Courier|Roll a marked cube so its parcel face touches each doorstep.|Ink transfers on contact.
+Impossible Carton|Choose a flat net that closes around an irregular gift.|One face must remain a lid.
+Paint the Inside|Decorate a flat box so only interior surfaces carry paint after folding.|A flap turns inside out.
+Dodeca Trail|Walk a path across a polyhedron while its net opens beneath you.|Edge names rotate with the face.
+Hinged Planet|Turn a closed globe into a flat travel guide without breaking printed routes.|Save one line of latitude.
+Folded Aquarium|Seal all leaking seams with a limited length of tape.|Tape cannot bend around corners.
+Secret Compartment|Build nested paper volumes with a removable internal divider.|Both objects need independent access.
+Roof Puzzle|Connect triangular roof panels so runoff exits at marked corners.|One section must remain flat.
+Parcel Chute|Choose a fold order that traps a rolling bead in the final pocket.|Gravity changes after each fold.
+#Perspective architecture|viewing planes, impossible joins, surface normals|Verify connectivity exactly at permitted views and distinguish visual from physical edges.
+Vanishing Avenue|Rotate a district until two apparent paths connect for a walker.|The walker locks the occupied tower.
+Ceiling Town|Change which wall serves as the floor to traverse a room.|Loose props fall too.
+Stacked Staircase|Swap stair flights to build a climb that returns above its starting point.|One stair is traversable only downhill.
+Cutaway|Slice a building with a viewing plane to expose a connected interior route.|The plane can turn once.
+Hidden Courtyard|Arrange walls so an unseen courtyard opens only from a balcony.|A window reflects a second view.
+Painted Portal|Paint two matching outlines that link surfaces with different scales.|The traveler must fit on return.
+Flatland Escape|Flatten a room to carry a large object through a narrow doorway.|Overlapping furniture merges.
+Roof Walker|Swap between front and side elevations to reach a rooftop.|Shared columns constrain both views.
+Long Shadow Lane|Use a moving shadow as the only staircase between floors.|A balcony temporarily breaks the shadow.
+#Tessellation|tile inventory, matching edges, boundary shape|Confirm exact coverage and reject solutions obtained by repeating one tile.
+Mosaic Market|Draft tiles to fill a public plaza while completing private motifs.|An adjoining player takes leftovers.
+Penrose Picnic|Extend an irregular patch using marked edge matches without trapping a hole.|A centerpiece fixes orientation.
+Repair the Floor|Replace the fewest tiles needed to restore a repeating design.|Swapped tiles must stay adjacent.
+Growing Border|Add border tiles that increase enclosed area without increasing perimeter.|Concave corners count twice.
+Self Portrait|Build a large copy of a tile out of smaller copies of itself.|One piece can be reflected.
+Sliding Carpet|Shift entire rows so a continuous pattern spans a room.|Rows wrap at different offsets.
+Twin Quilt|Split one inventory into two different exact mosaics.|Both must use equal seam length.
+Untile|Find an order to slide every tile out through the same boundary gap.|Only one tile rotates.
+Tile Grammar|Infer the next allowed neighborhood and complete a broken periodic wall.|Introduce one announced exception.
+#Ink trails|brush footprints, drying time, allowed crossings|Validate every stroke and its wet neighbors before accepting a finished image.
+Ink Pilgrim|Paint every square while avoiding your own wet trail.|Paper types dry at different rates.
+Twin Nibs|Drag paired nibs to draw two related figures simultaneously.|Adjust their separation once.
+Bleed Control|Place blotters to contain spreading ink within a silhouette.|Ink travels quickly along fibers.
+Brush Exchange|Pass a colored brush between painters to finish a mural in order.|Brushes retain the previous color.
+Stroke Economy|Trace every line of a network with minimal pen lifts.|Some strokes require a direction.
+Living Signature|Sketch a path whose moving endpoints chase each other without touching.|A tail continues growing.
+Eraser Garden|Erase unwanted branches while preserving a connected calligraphic tree.|Rubbing widens the erased band.
+Ink Tide|Tilt a sheet to roll a droplet through printed checkpoints.|Dry sand consumes part of the drop.
+Seal Collector|Stamp a path whose overlapping marks produce a target texture.|Ink runs out per stamp.
+#Bookbinding|page sizes, signature order, gutter margins|Turn every completed page and check spreads in reading order.
+Lost Chapter|Reorder mixed pages by matching torn fibers along their edges.|Two fragments belong to the same page.
+Book Within|Interleave two stories readable from opposite ends.|They share a central scene.
+Pop Up Opera|Attach paper tabs so opening a spread lifts actors into position.|One actor bows as another rises.
+Spine Weaver|Stitch page bundles using a continuous thread through numbered holes.|Alternate inside and outside stitches.
+Flipbook|Insert missing poses to smooth an illustrated jump.|An object must remain stationary.
+Foldout Map|Place folds so a reader can reveal each district without unfolding the whole map.|The cover anchors one panel.
+Margin Escape|Guide a character through adjacent page margins as pages turn.|The character can bookmark one page.
+Layered Tale|Stack translucent illustrations so each page turn transforms the scene.|A silhouette must survive every turn.
+Pocket Index|Place thumb tabs that minimize the worst search through a manual.|Sections vary in length.
+#Knots and ribbons|crossing order, free ends, anchor layout|Respect over-under order. Disallow passing one solid strand through another.
+Unbraid|Exchange neighboring strands to untangle a colored braid.|Pairs are tied at fixed intervals.
+Lasso|Throw a closed ribbon around selected pegs while excluding the rest.|One peg moves after tightening.
+Gift Wrap|Wrap a cuboid so the ribbon crosses each required face once.|The bow must finish on a corner.
+Loop Exchange|Move a ring between linked cords without opening a clasp.|Only one knot can slide.
+Woven Picture|Pick over-under crossings to reproduce a pixel motif.|The back must show a second motif.
+Ribbon Relay|Stretch a message strip through slots so every observer reads their part.|Slots reverse the strip.
+Tug Knot|Pull selected ends to tighten a chosen loop without shortening its neighbors.|Shared sections slip.
+Paper Chain|Cut and reconnect the fewest links to form one long chain.|Some links are already open.
+Loom Lift|Group warp threads under pedals to weave a pattern with few controls.|A pedal must operate two groups.
+#Map surgery|seams, chart orientation, movable landmarks|Check every edited adjacency in both travel directions.
+Coastline Match|Align coast fragments using bays and mirrored landmarks.|A map was drawn from below.
+Road Transplant|Move a printed road segment so two disconnected towns can trade.|A third town must remain isolated.
+Atlas Accordion|Fold neighboring map panels to create a shortcut and preserve a return.|The shortcut lasts one crossing.
+District Jigsaw|Swap land parcels to give every region a single capital.|Regions must have equal frontage.
+Moving Legend|Reassign terrain symbols to make a recorded expedition possible.|A witness fixes one symbol.
+Contour Reader|Reconstruct stacked elevation layers from concentric outlines.|A crater looks like a peak.
+Scale Error|Rescale a district until journeys match recorded distances.|Only one axis stretches.
+Mapmaker's Promise|Draw the shortest border that respects every village agreement.|A road cannot be divided.
+Paper Fault|Shift a strip along a fault to reconnect severed rivers.|Preserve the coastline at both ends.
+#Origami characters|folded capabilities, movement surfaces, transformation cost|Every form needs a useful action and a reversible path to its next form.
+Crane to Fox|Refold a figure to alternate flying gaps and crawling tunnels.|Creases wear with use.
+Flat Friend|Flatten a companion into a bridge then rescue it from the far side.|A gust can lift the bridge.
+Paper Appetite|Eat spare shapes to grow limbs needed for a climb.|Extra limbs catch on narrow gaps.
+Umbrella Spirit|Open and close a folding canopy to ride rising air.|Rain weighs it down.
+Hat Parade|Exchange paper hats to inherit the movement of different performers.|A hat folds after one use.
+Growing Tail|Unroll a tail to climb back across earlier footprints.|Each unroll shortens your reach.
+Mask Refuge|Turn a mask inside out to blend into alternating stage backgrounds.|Only reflections reveal your current face.
+Crease Memory|Teach a blank sheet a sequence of poses it can repeat alone.|One pose depends on a supporting prop.
+Paper Lantern|Unfold a glowing figure to project its silhouette through multiple windows.|Opening one side dims another.

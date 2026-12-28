@@ -1,0 +1,100 @@
+#Gear trains|tooth counts, shaft positions, output speeds|Resolve every gear ratio and reject locked loops unless a clutch can release them.
+Mountain Clock|Mesh gears so two hands meet at noon.|One shaft must reverse.
+Missing Teeth|Cut gaps into a gear to produce intermittent movement.|A second mechanism needs continuous drive.
+Traveling Pinion|Slide a live gear between shafts to shift a lift under load.|Idle shafts slowly unwind.
+Differential|Split one motor between wheels taking unequal paths.|The inner track changes length.
+Gated Cogs|Open clutches in sequence to move a marked tooth through a lock.|A spring closes the last clutch.
+Gear Sculptor|Shape a noncircular gear to match a speed curve.|A slow segment must line up with a load.
+Hidden Shaft|Identify a concealed transmission by turning exposed handles.|One output has a ratchet.
+Rack Climber|Alternate pinion contacts to climb a vertical toothed wall.|Missing sections require stored momentum.
+Balance Spring|Tune a clock by changing spring tension and oscillating mass.|The clock travels to a warmer chamber.
+#Load paths|support points, load order, material budgets|Model fictional stress bands and reject impossible spans before presentation.
+Cable Valley|String supports to carry a moving car over a gap.|The tower tops must stay level.
+Arch Builder|Place wedge stones that stand when scaffolding is removed.|Support removal order matters.
+Counterfort|Lean braces against a wall to survive changing lateral pushes.|Braces share a foundation.
+Traveling Weight|Move temporary supports beneath a crossing giant.|Only unloaded supports can move.
+Tensegrity|Tension a floating sculpture until all rods separate.|A cable serves two corners.
+Folding Pier|Deploy linked triangles to extend a stable observation deck.|The deck must retract afterward.
+Thin Ice Express|Distribute weight with removable plates to cross a brittle floor.|Footsteps weaken neighboring tiles.
+Crush Zone|Layer soft supports to absorb an impact without exceeding travel limits.|The second impact comes sideways.
+Hanging City|Suspend districts from cliff hooks under uneven weight.|People relocate after opening.
+#Linkages|pivots, rod lengths, forbidden arcs|Check reach and interference through a full cycle.
+Walking Machine|Connect cranks so a mechanical bird steps over a curb.|One leg must always touch ground.
+Drawing Engine|Set nested arm lengths to trace a flower without lifting the pen.|A petal must pass through a ring.
+Cam Cutter|Carve a cam profile that lifts gates in a required pattern.|A follower cannot descend quickly.
+Parallel Jaw|Build a gripper that stays level while lifting unequal objects.|The object expands.
+Scissor Tower|Adjust the opening angles of linked lifts to reach staggered balconies.|Lock one tier.
+Crank Choir|Phase connected hammers to strike a moving row of bells.|A hammer rebounds twice.
+Needle Shuttle|Guide a sliding eye through moving loops without breaking thread.|Loops exchange heights.
+One Handle|Combine incompatible lever throws into one shared control stroke.|One output needs a dead zone.
+Compass Spider|Plant pivot feet to let a rotating body crawl inside a pipe.|The pipe narrows.
+#Pneumatic puzzles|chamber volumes, one-way gates, pressure bands|Check token conservation, return flow and safe bounds through every state.
+Bellows Run|Pump bellows in alternating strokes to keep a toy kite aloft.|An intake stalls periodically.
+Piston Ladder|Send air between cylinders to lift a platform in level steps.|One cylinder has twice the area.
+Whistle Works|Set relief valves to sound warnings in increasing order.|A valve sticks open.
+Air Mail|Switch pressure zones to deliver capsules through a tube network.|Two capsules cannot pass.
+Soft Robot|Inflate segments of a flexible crawler to squeeze through gaps.|Some segments share air.
+Cloud Press|Compress glowing vapor to fill identical glass measures.|Each compression heats the chamber.
+Bubble Sortie|Change bubble size to make tagged beads rise at different rates.|A bubble bursts near a grate.
+Vacuum Tiles|Release suction pads in groups so a ceiling machine crosses a seam.|A pump powers only two pads.
+Pressure Memory|Store a pressure pattern in sealed chambers and read it back intact.|Reading drains a small amount.
+#Assembly order|tool access, fastener dependencies, reversible steps|Prove a build and service sequence without passing parts through solid walls.
+Last Screw|Assemble a case while leaving every unfinished screw reachable.|A hinged panel closes under gravity.
+Nested Toolbox|Pack tools so each becomes available exactly when required.|Two tools share a handle.
+Service Hatch|Choose removable panels that expose every maintenance point.|Open panels block one another.
+Snap Fit|Push flexible tabs into place without locking the wrong edge.|Each tab can bend only twice.
+Assembly Echo|Replay an arm's earlier motion to hold a part during fastening.|The earlier grip has a short duration.
+Factory Carousel|Place workstations around a spinning table so parts receive ordered operations.|One part requires a second lap.
+Box of Extras|Choose the fewest standard components that assemble into several requested machines.|One component cannot be reused.
+Escape Spring|Disassemble a winding toy while releasing stored tension safely.|A locked joint holds a second spring.
+Borrowed Clamp|Transfer clamps along glued seams while joints cure.|A seam needs two simultaneous clamps.
+#Factory flow|processing recipes, buffers, machine speeds|Check throughput after warm-up and detect stalls over a full repeat.
+Clockmaker's Belt|Route parts onto a moving belt in assembly order.|A feeder skips every third item.
+Buffer Mountain|Place small storage bays to absorb production bursts.|Stored parts change shape.
+Stamp Mill|Align presses with traveling blanks to punch a specified pattern.|A tool stamps on the return.
+Scrap Return|Build a waste loop that feeds usable offcuts back into production.|Offcuts shrink each pass.
+Bottleneck Hunt|Upgrade one machine to meet a target shipment rate.|Speeding it heats its neighbor.
+Shift Manager|Assign crews to machines with overlapping setup requirements.|Skills improve through consecutive jobs.
+Tray Exchange|Trade full trays for empties without losing track of container inventory.|One tray needs washing.
+Mixer Line|Control ingredient release to satisfy a moving mixture ratio.|One ingredient takes longer to arrive.
+Inspection Trap|Position quality checks where faults can still be repaired.|Testing briefly stops a line.
+#Momentum toys|mass order, restitution, surface slopes|Use repeatable toy physics and validate distinct stable landing zones.
+Marble Cascade|Place bumpers to send falling marbles into marked pockets.|A bumper wears down.
+Desk Pendulum|Release hanging weights so one chosen ball swings furthest.|Replace a center ball with a softer link.
+Pinwheel Duel|Launch two spinning disks to eject a rival from a ring.|Weight shifts as disks slow.
+Balloon Car|Aim vents to propel a toy car around a curved course.|The balloon shrinks during turns.
+Jumping Jack|Wind springs to chain consecutive jumps without touching hot tiles.|Landing winds the next spring.
+Tip the Tower|Remove weights so a tower falls onto a designated cushion.|A joint folds before impact.
+Rolling Drum|Move a weight inside a drum to climb a ramp.|The weight slides freely on descent.
+Ricochet Table|Bank a puck off moving walls to hit targets in sequence.|A hit swaps wall speeds.
+Spin Painter|Drop paint onto a spinning plate to create a radial stencil.|Viscosity changes the spread.
+#Inventor's clinic|symptom combinations, probe costs, spare tools|Require a distinguishing observation before a costly repair.
+Knock Test|Locate a loose fastener from vibrations across a chassis.|A panel dampens distant knocks.
+Reverse Engineer|Choose the internal linkage that reproduces a mystery toy's motion.|A second input exposes ambiguity.
+Ghost Switch|Trace intermittent faults by logging which components run together.|A scheduled burst mimics a fault.
+Service Lottery|Pick a repair order that works across several possible diagnoses.|A failed repair reveals new evidence.
+Heat Signature|Arrange cooling plates to expose a hidden friction source.|A belt carries heat away.
+Spare Parts|Salvage one broken machine to restore the greatest number of others.|Some parts must remain matched.
+Wear Lines|Infer which part ran backwards from marks on its surfaces.|A component was replaced halfway through.
+Remote Fix|Write a repair sequence for an arm with no live feedback.|Require a safe stop on unexpected contact.
+Proof of Life|Choose the smallest demonstration proving every subsystem works.|A working part can mask a failed partner.
+#Mountain lifts|cable length, counterweights, passing bays|Verify cable travel, cabin capacity and return journeys.
+Gravity Shuttle|Pair descending cargo with ascending passengers to minimize motor use.|Riders leave at intermediate floors.
+Cable Braid|String cabins through pulleys so crossings occur at passing bays.|One pulley changes diameter.
+Peak Transfer|Coordinate overlapping gondolas for a midair cargo exchange.|A package needs a slow transfer.
+Winding House|Wind several lift cables onto drums without overlap.|Cables have unequal thickness.
+Mountain Rescue|Lower a basket around overhangs using two independently controlled ropes.|A crosswind shifts the load.
+Stop Request|Group floor calls to minimize the longest wait on a vertical line.|Cabins cannot pass.
+Slack Line|Move a tensioner to keep a long cable above cliff edges.|A loaded cabin creates a traveling dip.
+Cable Cat|Balance a walking automaton on a swaying wire by shifting its pole.|Wind gusts alternate.
+Falls Engine|Route waterfall buckets to power lifts with different return periods.|An empty bucket catches spray.
+#Mechanical performances|mechanical cues, shared motors, winding limits|Check all cue points and allow the performance to be inspected as stills.
+Automaton Ballet|Punch a control ribbon to reproduce a sequence of poses.|One limb has an extra delay.
+Mechanical Garden|Wind artificial flowers so a hidden pattern opens together.|Each bloom takes a different time.
+Shadow Clock|Place moving clock hands to cast a requested shadow at dusk.|The dial tilts.
+Rolling Theater|Roll scenery between acts without revealing the backstage area.|A prop must appear in two acts.
+Crank Portrait|Choose reversal points in a drawing machine to fill a silhouette.|Reversing leaves a thicker line.
+String Master|Attach puppet strings so one hand movement produces a bow.|An extra string couples two joints.
+Marching Band|Align mechanical footsteps so a bridge never receives simultaneous stomps.|Drummers change pace midway.
+Firefly Sign|Program shutters on a rotating sign to spell a path of light.|A shutter can only alternate.
+Curtain Call|Allocate remaining clockwork energy to keep performers moving through the finale.|The audience requests an encore.

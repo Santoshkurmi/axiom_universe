@@ -1,0 +1,100 @@
+#Mirror halls|reflectors, light sources, receiver angles|Trace every reflection and rule out infinite loops or unreachable switches.
+Borrowed Sun|Tilt a mirror to light a lantern around a corner.|A second lantern needs the reflected spill.
+Periscope|Stack moving mirrors to see past an opaque partition.|The viewer changes height.
+Hall of Copies|Walk among reflections to touch the real statue.|Some mirrors rotate with you.
+Glass Thief|Carry a mirror across patrol beams without lighting an alarm.|A moving guard supplies useful light.
+Twin Reflection|Find one angle that lets two observers see each other.|One observer sits behind a slit.
+Mirror Domino|Trigger cascading mirror flips that leave a continuous beam.|One flip is temporary.
+Bent Compass|Steer a cursor using only its image in angled mirrors.|A panel reverses midway.
+Mirror Maze Maker|Place reflective walls to maximize distinct rooms visited by one ray.|A repeated room ends the ray.
+Pocket Heliostat|Program a tracking mount to hold sunlight on a fixed mark.|Its motor sticks at one angle.
+#Spectral mixing|source bands, filters, absorption budgets|Use labeled channels and verify each output under all required illuminations.
+Sixth Color|Mix named light bands to open a painted lock.|One source fades after use.
+Prism Harvest|Split a beam and collect each band in its own vessel.|Only one band can cross glass.
+Paint Detective|Reveal an erased mural by switching illumination sources.|Some pigments look alike under two lamps.
+Filter Stack|Layer subtractive sheets to leave a requested pattern visible.|Sheets have limited overlap.
+Chameleon Courier|Sample surrounding colors to cross a changing background undetected.|The cloak remembers two samples.
+Lantern Economy|Trade portions of one light band for scarce illumination elsewhere.|Conversion loses a fraction.
+Crystal Dial|Tune overlapping spectral peaks to distinguish two stars.|A narrow filter reduces brightness.
+Pigment Market|Draft paints whose mixtures complete the most requested swatches.|A rival can reserve one pigment.
+Chromatic Drift|Compensate for separated color edges to focus an image.|Each lens moves two bands.
+#Shadow theater|light direction, object depth, silhouette targets|Rasterize silhouettes with generous tolerance and reject accidental full occlusion.
+Moon Rabbit|Pose jointed figures to cast a recognizable shadow.|One joint stays fixed.
+Double Portrait|Build one object whose shadows form two different emblems.|Change the angle between lamps.
+Shade Runner|Cross a courtyard by staying within moving shadows.|Two shadows briefly merge.
+Umbra Bridge|Make a continuous walkable shadow across disconnected ledges.|Light sources alternate.
+Shadow Surgery|Cut a silhouette to remove only the unwanted shadow region.|Project off a tilted screen.
+Puppet Parade|Choreograph figures so their shadows exchange identities behind a screen.|A silhouette cannot disappear.
+False Noon|Recover hidden tower heights by moving a sundial lamp.|The ground slopes.
+Negative Space|Place objects so the gap between shadows outlines a key.|A beam can split a gap.
+Light Tax|Illuminate the most floor while protecting a sleeping creature's shadow.|Lamps have unequal reach.
+#Lenses|focus distances, apertures, viewpoint slots|Confirm a discernible focus range rather than one exact pixel.
+Crystal Reader|Slide a lens until two depth layers reveal a complete wordless sign.|One layer moves with focus.
+Pinhole Parade|Position pinholes to project a parade onto scattered panels.|Images invert at different heights.
+Telescope Builder|Choose lenses to magnify a tiny target without losing the horizon.|Shorten the housing.
+Burning Glass|Spread focused sunlight evenly across a fictional kiln surface.|A moving shade limits exposure.
+Depth Ladder|Order translucent images by observing which sharpens first.|Two images occupy equal depth.
+Lens Train|Route an enlarged image through apertures without clipping its edges.|An aperture gradually closes.
+Wide Angle|Choose a camera position that fits a group without distorting marked objects.|Move a subject closer.
+Hidden Scratch|Distinguish a lens flaw from a scene detail by changing focus.|A second flaw follows the sensor.
+Bifocal|Guide two travelers using near and far views that cannot both stay sharp.|One traveler stops between views.
+#Refraction|interfaces, bend rules, object depths|Show a calibration ray. Require a meaningful difference between apparent and actual position.
+Sunken Key|Aim a grabber below an object's apparent position in glass.|Add a second transparent layer.
+Bending Road|Shape the borders between materials to steer a light path.|A border slides when heated.
+Crystal Quarry|Identify blocks by comparing how a common beam bends.|Two materials share one measurement.
+Rainbow Stair|Use dispersion to project colored steps at different heights.|An upper step must stay clear.
+Light Pipe|Curve a transparent tube so its internal reflections reach the end.|Impose a minimum bend radius.
+Mirage Race|Follow true markers through a field of displaced images.|Heat haze moves along a ridge.
+Glass Lake|Set liquid levels to redirect a submerged beacon toward shore.|Connected basins equalize.
+Prismatic Wheel|Spin mixed glass wedges to create a repeating output sweep.|One wedge can be reversed.
+Bent Ruler|Correct a distorted map by dragging calibration points to known landmarks.|Some reference marks lie beyond glass.
+#Light logic|input pulses, gate wiring, output sequences|Exercise the entire stated input set and reject circuits that only solve the example.
+One Bright Door|Wire lamps so exactly one door opens for each visitor.|Two visitors arrive together.
+Pulse Catcher|Set a latch to remember a flash until the gate arrives.|A false flash occurs earlier.
+Cascade Switch|Press lamps that toggle their neighbors to restore a target constellation.|Wrap the board edges.
+Missing Gate|Infer a hidden device by choosing a small set of test inputs.|An observation costs stored light.
+Truth Loom|Weave signal ribbons into a repeating output pattern.|Crossing ribbons exchange signals.
+Spark Counter|Build a machine that lights on every third passing spark.|Reverse the count on blue sparks.
+Loop Breaker|Remove the smallest set of links that stops every light cycle.|Protect links that power doors.
+Beacon Grammar|Arrange token rules that accept allowed signal strings and reject impostors.|A repeated symbol changes meaning.
+Dark Reserve|Schedule mutually exclusive lamps to guarantee one protected circuit stays dark.|A required lamp shares its wire.
+#Crystal craft|fracture planes, inclusion shapes, tool limits|Verify the resulting connected solids and the extraction path.
+Facet Master|Cut a gem to maximize sparkle from one balcony.|Protect a marked inclusion.
+Cleavage|Split a stone along natural planes into a matching pair.|A flaw redirects the crack.
+Glassblower|Pulse air into a cooling shape to fit a mold.|Corners cool faster.
+Crystal Colony|Seed growth fronts to fill a cavity without trapping bubbles.|Two fronts fuse on contact.
+Stained Glass|Allocate irregular shards to windows under a seam-length budget.|One shard must span two colors.
+Stress Lines|Place braces where a glass floor would fracture under a parade.|The parade divides.
+Etcher|Guide an etching tip to outline every panel without retracing.|Permit one lift.
+Gem Sorter|Rank uncertain gems by value using a limited set of inspections.|Beauty and clarity trade places.
+Bottle Garden|Fit a sculpture through a small opening and assemble it inside.|One part unfolds automatically.
+#Viewing angles|camera positions, occluders, landmark relations|Verify each sightline geometrically and offer equivalent descriptions.
+Perfect Alignment|Move until offset fragments appear to form a single bridge.|Fix the camera height.
+Silent Gallery|Hang paintings visible from designated benches but hidden from others.|A sculpture rotates between views.
+Stage Magician|Move props while the audience's sightlines are blocked.|One audience member changes seats.
+Tower Survey|Triangulate a distant spire from two measured bearings.|Choose a third sighting if uncertain.
+Blind Corner|Place corner reflectors to remove every unseen patch of a square.|Pedestrians cast temporary blind spots.
+Framed Escape|Resize a viewfinder to select only the objects that can move.|Outside objects freeze.
+Witness Window|Reconstruct a scene consistent with conflicting cropped photographs.|One photograph was taken earlier.
+Painted Perspective|Scale props to create a believable giant from a given viewpoint.|Preserve the illusion from a second seat.
+Crystal Parade|Choose a sequence of viewing platforms revealing a hidden animation.|Some platforms show reversed frames.
+#Afterglow|exposure time, fading paths, light storage|Check persistence on each frame and provide a static timing strip.
+Light Graffiti|Draw with a fading brush so every stroke peaks together.|Wide strokes fade slowly.
+Lantern Relay|Transfer brightness between crystals before each one goes dark.|A transfer costs one beat.
+Ghost Path|Memorize a briefly revealed route and walk it from the opposite end.|One landmark changes position.
+Exposure Stack|Combine short exposures into one image without washing out bright features.|A subject moves between frames.
+Sunprint|Arrange masks in sequence to bake a target shade gradient.|The surface darkens twice as fast at edges.
+Flash Vault|Capture a moving silhouette at the instant it fills a stencil.|Two shutters fire at a fixed interval.
+Fading Steps|Time your crossing over tiles that exist only while glowing.|Footprints rekindle nearby tiles.
+Glow Debt|Borrow light from future turns to power an early door.|Future demand rises with each loan.
+Revealing Ink|Rub selected regions to expose a drawing before they cool.|Adjacent marks disappear when touched.
+#Aurora works|wave layers, phase slips, responsive barriers|Compare spatial patterns and time traces without relying on hue alone.
+Wave Cancel|Offset a second wave to flatten a storm at one protected point.|Move the protected point.
+Ripple Walls|Place barriers to focus ripples through narrow openings.|The wavelength doubles.
+Laser Harp|Pluck light strings to form the requested moving knot.|One string is coupled to its neighbor.
+Moiré Gate|Slide overlapping lattices to enlarge a hidden passage.|A layer rotates while sliding.
+Polar Garden|Turn filters to let one wave orientation reach each flower.|Filters also rotate incoming waves.
+Aurora Tailor|Pull control points to align luminous ribbons with moving frames.|A ribbon must remain unbroken.
+Fringe Survey|Infer a slit spacing from the spacing of bright fringes.|Move the projection screen.
+Mirror Tide|Choose reflection boundaries that trap a standing wave in one chamber.|The opposite wall absorbs alternate pulses.
+Hologram Hunt|Collect different wave fragments to reconstruct a missing viewpoint.|One fragment contains redundant information.
