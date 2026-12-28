@@ -128,7 +128,7 @@ internal fun Wake(
                         }
                         if (!wide) map()
                         inspected?.let { cell ->
-                            Text("${cell.cell()} · ${board.contents(cell, frame)}", color = Lamp)
+                            Text(board.explainCell(cell, frame), color = Lamp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                         }
                         val event = state.error ?: when {
                             state.online && state.busy -> "Waiting for the service. Showing the last confirmed turn."
@@ -186,7 +186,7 @@ internal fun Wake(
         Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes guest progress and shared rooms for both participants. Local rescues stay on this phone.", close) {
             model.deleteGuest()
         }
-        Sheet.Chart -> if (board != null) Chart(board, board.frames[state.review ?: board.turn], close)
+        Sheet.Chart -> if (board != null) Chart(board, board.frames[state.review ?: board.turn], close = close)
         Sheet.Reset -> Confirm("Erase local progress?", "All local rescues and records on this device will be erased.", close) {
             model.reset()
         }
@@ -207,24 +207,13 @@ private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean
             Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
         TextButton(onClick = routes) { Text("Routes") }
-        TextButton(onClick = chart) { Text("Map") }
+        TextButton(onClick = chart) { Text("How to play") }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(if (reviewing) "Reviewing turn $turn of ${board.turn}" else if (board.recording != null) "Dock with the tug on the pad on turn six." else "Dock while the sentinel holds the pad.",
-            Modifier.weight(1f), color = if (reviewing) Lamp else Ivory)
-        Text("$turn / ${board.limit}", color = Mint, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-internal fun Objectives(board: Board, frame: Frame) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        val landed = frame.skiff == board.berth
-        val held = frame.sentinel == board.pad
-        Text("▲ ${frame.skiff.cell()}  →  □ ${board.berth.cell()}" + if (landed) " ✓" else "",
-            color = if (landed) Mint else Ivory, fontWeight = FontWeight.Medium)
-        Text("◌ ${frame.sentinel.cell()}  →  ○ ${board.pad.cell()}" + if (held) " ✓" else "",
-            color = if (held) Mint else Copper, fontWeight = FontWeight.Medium)
+        Text(if (reviewing) "Reviewing turn $turn of ${board.turn}" else board.goal(),
+            Modifier.weight(1f).padding(end = 8.dp), color = if (reviewing) Lamp else Ivory)
+        Text(if (board.current.outcome == Outcome.Active && !reviewing) board.movesLeft(turn) else "$turn / ${board.limit}",
+            color = Mint, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -291,6 +280,7 @@ private fun Ending(board: Board, model: WakeModel, busy: Boolean, routes: () -> 
         Outcome.Exhausted -> "Out of turns"
         else -> return
     }, style = MaterialTheme.typography.titleMedium, color = if (won) Mint else Copper)
+    if (!won || board.level == 1) Text(board.outcomeReason(frame), color = Mist)
     Button(onClick = {
         when {
             !won -> model.inspect(board.turn - 1)

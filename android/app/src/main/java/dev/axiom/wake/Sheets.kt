@@ -138,27 +138,39 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
 }
 
 @Composable
-internal fun Chart(board: Board, frame: Frame, close: () -> Unit) {
-    AlertDialog(onDismissRequest = close, title = { Text("Station map") },
+internal fun Chart(
+    board: Board, frame: Frame, guide: (() -> Unit)? = null, close: () -> Unit,
+) {
+    var coordinates by rememberSaveable { mutableStateOf(false) }
+    AlertDialog(onDismissRequest = close, title = { Text(if (coordinates) "Station map" else "How to play") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(board.describe(frame))
-                Text("The triangle is your skiff. Steer with the arrows or swipe the water, then confirm. " +
-                    "The split ring is the ${board.companionName}. An obstruction can stop its move. " +
-                    "Sharing a cell or swapping places ends the rescue.")
-                if (board.recording != null) {
-                    Text("The tug follows ${board.limit} recorded orders, one per move. Place a pontoon before the first move to block one of them. Dock while the tug holds the pad on the final move.")
-                    if (board.passenger != null) Text("Pick up the passenger at B4 for the full rescue.")
+                if (coordinates) {
+                    Text(board.describe(frame))
+                    for (row in 0..4) {
+                        Text("Row ${row + 1}", color = Lamp)
+                        Text((row * 5..row * 5 + 4).joinToString("\n") { "${it.cell()}   ${board.contents(it, frame)}" })
+                    }
+                } else {
+                    Text("Light both signals", color = Lamp, style = MaterialTheme.typography.titleMedium)
+                    Objectives(board, frame)
+                    Text("Move the white boat into the white square. Get the orange ${board.companionName} into the orange circle at the same time.")
+                    Text("One arrow moves both", color = Lamp, style = MaterialTheme.typography.titleMedium)
+                    Text("Tap an arrow or swipe on the water. The boat follows that direction when you confirm.")
+                    Text(board.steeringRule())
+                    if (board.recording != null) {
+                        Text("Place a pontoon before the first move. Match both targets on move ${board.limit}.")
+                    }
+                    if (board.passenger != null) Text("Pick up the passenger at ${board.passenger.cell()} by crossing that cell.")
+                    Text("A wall or the edge can stop the ${board.companionName}. Keep the pieces apart. Meeting or swapping places ends the attempt.")
+                    board.notice(board.frames.indexOf(frame))?.let { Text(it) }
+                    if (guide != null) Button(onClick = guide) { Text("Guide me on this board") }
                 }
-                if (board.level == 5 || board.level == 9) Text("The ring turns either left or right for this crossing.")
-                board.notice(board.frames.indexOf(frame))?.let { Text(it) }
-                if (board.level == 6) Text("The ring turns clockwise. The passenger is optional.")
-                for (row in 0..4) {
-                    Text("Row ${row + 1}", color = Lamp)
-                    Text((row * 5..row * 5 + 4).joinToString("\n") { "${it.cell()}   ${board.contents(it, frame)}" })
+                TextButton(onClick = { coordinates = !coordinates }) {
+                    Text(if (coordinates) "Back to rules" else "Show station map")
                 }
             }
-        }, confirmButton = { TextButton(onClick = close) { Text("Close map") } })
+        }, confirmButton = { TextButton(onClick = close) { Text("Back to game") } })
 }
 
 @Composable

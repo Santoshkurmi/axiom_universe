@@ -170,7 +170,7 @@ private fun Lobby(
             modifier = Modifier.fillMaxWidth())
         if (tug) {
             Text("Tug handoff", color = Lamp)
-            Text("Their recorded orders steer the tug. You place a pontoon and steer your skiff. Both of you can see your finished route, including a miss.")
+            Text("Their recorded orders steer the tug. You place a pontoon and steer your boat. Both of you can see your finished route, including a miss.")
         }
         OutlinedButton(enabled = enabled && inviteFormat.matches(code),
             onClick = { write(RoomWrite.Join(code)) }) { Text(if (tug) "Accept tug handoff" else "Join private match") }
@@ -268,14 +268,14 @@ private fun PlayRoom(room: Room, side: Dp, reduced: Boolean, enabled: Boolean, w
             Text("Player ${seat.player}   ·   Crossing ${seat.round} of 3", color = Mint)
             Text(board.name, style = MaterialTheme.typography.titleLarge)
         }
-        TextButton(onClick = { chart = true }) { Text("Map") }
+        TextButton(onClick = { chart = true }) { Text("Help") }
     }
-    Text("Dock and hold the pad   ·   ${board.turn} / ${board.limit}")
+    Text("Match both pairs   ·   ${board.turn} / ${board.limit}")
     Objectives(board, board.current)
     board.notice(board.turn)?.let { Text(it, color = Lamp) }
     Harbor(board, board.turn, !reduced && board.turn > openedAt, chosen,
         { if (enabled && it in board.legal) chosen = it }, { cell = it }, Modifier.width(side))
-    cell?.let { Text("${it.cell()} · ${board.contents(it, board.current)}", color = Lamp) }
+    cell?.let { Text(board.explainCell(it, board.current), color = Lamp) }
     Text(if (enabled) board.event(board.turn) else "Waiting for the service. Showing the last accepted turn.",
         Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = Mist)
     Directions(board, chosen, enabled, !enabled, true, { chosen = it }, {

@@ -11,17 +11,17 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class Idea(val title: String, val detail: String) {
     @SerialName("pier_stop")
-    Pier("Hold at the pier", "An obstruction held the other craft while the skiff continued."),
+    Pier("Hold at the wall", "An obstruction held the other craft while the boat continued."),
     @SerialName("vacated_cell")
-    Follow("Follow through", "The skiff entered the cell the sentinel or tug just left."),
+    Follow("Follow through", "The boat entered the cell the ring or tug just left."),
     @SerialName("passenger")
     Passenger("Bring someone along", "A detour brought a passenger aboard before docking."),
     @SerialName("second_arrival")
-    Return("Leave the berth", "The skiff left the berth and returned later with the pad powered."),
+    Return("Leave the square", "The boat left the square and returned when the ring reached its circle."),
     @SerialName("delayed_order")
-    Delay("One move behind", "The sentinel responded to the previous order while the skiff changed direction."),
+    Delay("One move behind", "The ring responded to the previous order while the boat changed direction."),
     @SerialName("switch")
-    Switch("Change of course", "The third order turned the sentinel left after two clockwise responses."),
+    Switch("Change of course", "The third order turned the ring left after two clockwise responses."),
 }
 
 @Serializable
@@ -59,8 +59,8 @@ internal data class Suggestion(val level: Int, val reason: String)
 internal fun Logbook.recommendation(): Suggestion? {
     if (!suggest || best.isEmpty()) return null
     // Keep this explainable. Nothing about the suggestion changes an existing board.
-    if (2 in best && 4 !in best) return Suggestion(4, "Try the pier from another side.")
-    if (5 in best && 9 !in best) return Suggestion(9, "Read a new machine behind a pier.")
+    if (2 in best && 4 !in best) return Suggestion(4, "Try the wall from another side.")
+    if (5 in best && 9 !in best) return Suggestion(9, "Read a new machine behind a wall.")
     if (3 in best && 10 !in best) return Suggestion(10, "Move through a cell as it clears.")
     if (12 in best && 14 !in best) return Suggestion(14, "Watch the timing of a rule change.")
     val next = stops.keys.firstOrNull { it !in best } ?: return null

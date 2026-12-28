@@ -53,19 +53,19 @@ internal fun TugPlay(
     var inspected by remember(room.revision, placement) { mutableStateOf<Int?>(null) }
     val ready = enabled && board.wall != null
     Text("A borrowed wake", style = MaterialTheme.typography.headlineSmall)
-    Text("Dock on the last beat with the tug on the pad. A blocked tug order is spent.")
+    Text("Get the boat into the square and the tug into the circle on the last move. A blocked tug order is spent.")
     TugStrip(board, board.turn)
     Objectives(board, board.current)
     Harbor(board, board.turn, !reduced && board.turn > openedAt, choice,
         { if (ready && it in board.legal) choice = it }, { inspected = it }, Modifier.width(side))
-    inspected?.let { Text("${it.cell()} · ${board.contents(it, board.current)}", color = Lamp) }
+    inspected?.let { Text(board.explainCell(it, board.current), color = Lamp) }
     if (board.turn == 0) {
         Button(onClick = { chooser = true }, enabled = enabled) {
             Text(placement?.let { "Move pontoon from ${it.cell()}" } ?: "Place pontoon")
         }
         Text("The pontoon locks when you confirm your first direction.", color = Mist)
     }
-    TextButton(onClick = { chart = true }) { Text("Map") }
+    TextButton(onClick = { chart = true }) { Text("Help") }
     if (!enabled || board.turn > 0) Text(if (enabled) board.event(board.turn) else "Waiting for confirmation…",
         Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     Directions(board, choice, ready, !enabled, true, { choice = it }) {
@@ -94,7 +94,7 @@ internal fun TugReview(board: Board, side: Dp) {
     Text(if (index == 0) "Pontoon at ${board.wall?.cell()}." else board.event(index), color = Mist)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(enabled = index > 0, onClick = { index-- }) { Text("Previous") }
-        OutlinedButton(onClick = { map = true }) { Text("Map") }
+        OutlinedButton(onClick = { map = true }) { Text("Help") }
         TextButton(enabled = index < board.turn, onClick = { index++ }) { Text("Next") }
     }
     if (map) Chart(board, frame) { map = false }

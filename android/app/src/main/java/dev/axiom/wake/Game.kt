@@ -55,7 +55,7 @@ data class Board(
 ) {
     val turn get() = frames.lastIndex
     val current get() = frames.last()
-    val companionName get() = if (recording == null) "sentinel" else "tug"
+    val companionName get() = if (recording == null) "ring" else "tug"
 
     fun canPlace(cell: Int): Boolean = recording != null && turn == 0 && cell in 0..24 &&
         cell !in listOf(current.skiff, current.sentinel, berth, pad, passenger)

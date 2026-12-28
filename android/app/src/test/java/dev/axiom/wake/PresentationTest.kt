@@ -34,13 +34,13 @@ class PresentationTest {
         val b = board(Save(1, 0, listOf(Direction.North)))
         assertEquals("A1", 0.cell())
         assertEquals("E5", 24.cell())
-        assertEquals("skiff", b.contents(0, b.frames.first()))
+        assertEquals("boat", b.contents(0, b.frames.first()))
         assertEquals("water", b.contents(0, b.current))
-        assertTrue(b.describe(b.current).contains("Skiff B1"))
-        assertTrue(b.event(1).contains("north"))
+        assertTrue(b.describe(b.current).contains("boat B1"))
+        assertTrue(b.event(1).contains("up"))
         assertFalse(b.event(0).contains("north"))
         assertEquals("wall", b.contents(5, b.current))
-        assertEquals("pad", b.contents(12, b.current))
+        assertEquals("circle", b.contents(12, b.current))
     }
 
     @Test fun chartNamesTugAndOnlyOffersEmptyCells() {

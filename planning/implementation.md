@@ -121,3 +121,15 @@ A private cooperative handoff should let a confirmed guest rescue steer a tug on
 The compile-only pass used one worker and a 384 MiB Java heap. D8 needed more heap for packaging, so the separate one-worker debug assembly used 640 MiB. The debug APK at `android/app/build/outputs/apk/debug/app-debug.apk` has a verified APK v2 signature, a launcher activity and both expected architectures. ZIP alignment and all six packaged native libraries' load alignments were checked at 16 KiB. The packager reported a JNA stripping warning. Both included JNA binaries were already stripped. Generated artifacts are ignored by Git.
 
 This is a development artifact, with guest requests targeting the local development endpoint by default. There is no deployed server. Migrations 0004 and 0005 and all older migrations still need isolated PostgreSQL verification. No app, database, live invitation, contact, test suite or emulator ran during this pass. Online room, handoff and replay behavior still needs the [deferred checks](verification.md).
+
+## Continuation · Learning to play
+
+First-screen feedback on 28 December 2026 showed that the symbols, coordinates and steering rule were unclear. The first local rescue should teach the goal and how to act without requiring a separate rules document. Existing local saves must keep their positions.
+
+| Phase | Change | Checks to write |
+|---|---|---|
+| 24 | Plain-language objectives, matching visual key, tap explanations and contextual help | Targets, overlap, move count, blocked moves and undisclosed steering |
+| 25 | Skippable guided first crossing with board cues, selection previews and recovery | Actual move sequence, cancellation, off-route recovery, resume, help and mode isolation |
+| 26 | Package a compatible Android update | Compile all Kotlin sources, inspect APK contents and compare signing identity without launching or running tests |
+
+- Phase 24 replaced coordinate shorthand with matched boat, square, ring and circle icons, plain-language tap descriptions and a rule-aware How to play view. Coordinates remain in the map. Main and test Kotlin sources compiled with one worker. No tests executed.

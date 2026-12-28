@@ -22,7 +22,7 @@ internal fun nextStation(id: Int): Int? {
 
 internal fun Board.notice(turn: Int): String? = when (level) {
     in journeyStops -> trainNotice(turn)
-    11 -> "Diamond · projected track    /    Ring · active sentinel"
+    11 -> "Diamond · projected track    /    Ring · active ring"
     12 -> if (turn == 0) "One turn late · Queue empty" else {
         val order = frames[turn].queued
         if (frames[turn].outcome == Outcome.Active) "Queued ${order?.symbol} ${order?.label} · Rotates clockwise"

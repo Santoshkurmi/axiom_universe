@@ -124,23 +124,9 @@ internal fun Harbor(
                 }
             }
         }
-        val skiff = Path().apply {
-            moveTo(boat.x, boat.y - .29f * unit)
-            lineTo(boat.x + .21f * unit, boat.y + .22f * unit)
-            lineTo(boat.x, boat.y + .14f * unit)
-            lineTo(boat.x - .21f * unit, boat.y + .22f * unit)
-            close()
-        }
-        drawPath(skiff, Ink, style = Stroke(unit * .07f))
-        drawPath(skiff, Ivory)
+        boatMark(boat, unit)
         if (lit.pickedUp) drawCircle(Lamp, unit * .055f, boat + Offset(0f, unit * .27f))
-        val r = unit * (.185f + if (frame.blocked) .03f * sin(t * Math.PI).toFloat() else 0f)
-        for (angle in listOf(18f, 198f)) {
-            for ((color, width) in listOf(Ink to .155f, Copper to .085f)) {
-                drawArc(color, angle, 144f, false, ring - Offset(r, r), Size(r * 2, r * 2),
-                    style = Stroke(width * unit, cap = StrokeCap.Round))
-            }
-        }
+        ringMark(ring, unit, if (frame.blocked) sin(t * Math.PI).toFloat() else 0f)
         choice?.let {
             val p = boat + Offset(it.dx.toFloat(), it.dy.toFloat()) * (unit * .37f)
             drawCircle(Mint, unit * .054f, p, style = Stroke(unit * .03f))
@@ -160,7 +146,7 @@ private fun DrawScope.pier(p: Offset, unit: Float) {
     drawLine(Lamp, corner, corner + Offset(.84f, 0f) * unit, unit * .04f)
 }
 
-private fun DrawScope.target(p: Offset, unit: Float, round: Boolean, powered: Boolean) {
+internal fun DrawScope.target(p: Offset, unit: Float, round: Boolean, powered: Boolean) {
     val color = if (powered) Mint else if (round) Copper else Ivory
     val r = .36f * unit
     val stroke = Stroke(unit * .044f)
@@ -172,6 +158,28 @@ private fun DrawScope.target(p: Offset, unit: Float, round: Boolean, powered: Bo
         drawRect(color, p - Offset(r, r), Size(2 * r, 2 * r), style = stroke)
         for (side in listOf(-1f, 1f)) {
             drawCircle(color, unit * .05f, p + Offset(.36f * side, 0f) * unit)
+        }
+    }
+}
+
+internal fun DrawScope.boatMark(boat: Offset, unit: Float) {
+    val skiff = Path().apply {
+        moveTo(boat.x, boat.y - .29f * unit)
+        lineTo(boat.x + .21f * unit, boat.y + .22f * unit)
+        lineTo(boat.x, boat.y + .14f * unit)
+        lineTo(boat.x - .21f * unit, boat.y + .22f * unit)
+        close()
+    }
+    drawPath(skiff, Ink, style = Stroke(unit * .07f))
+    drawPath(skiff, Ivory)
+}
+
+internal fun DrawScope.ringMark(ring: Offset, unit: Float, bump: Float = 0f) {
+    val r = unit * (.185f + .03f * bump)
+    for (angle in listOf(18f, 198f)) {
+        for ((color, width) in listOf(Ink to .155f, Copper to .085f)) {
+            drawArc(color, angle, 144f, false, ring - Offset(r, r), Size(r * 2, r * 2),
+                style = Stroke(width * unit, cap = StrokeCap.Round))
         }
     }
 }

@@ -70,16 +70,16 @@ internal fun FriendlySeries(reduced: Boolean, close: () -> Unit, model: MirrorMo
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Text("P${seat.player} · ${board.name}", Modifier.weight(1f),
                                     style = MaterialTheme.typography.titleMedium)
-                                TextButton(onClick = { chart = true }) { Text("Map") }
+                                TextButton(onClick = { chart = true }) { Text("Help") }
                                 TextButton(onClick = { revealed = false }) { Text("Cover") }
                             }
-                            Text("Dock and power the pad   ·   ${board.turn} / ${board.limit}")
+                            Text("Match both pairs   ·   ${board.turn} / ${board.limit}")
                             Objectives(board, board.current)
                             board.notice(board.turn)?.let { Text(it, color = Lamp) }
                             Harbor(board, board.turn, !reduced && board.turn > openedAt, choice,
                                 { if (!state.busy && it in board.legal) choice = it },
                                 { cell = it }, Modifier.width(side))
-                            cell?.let { Text("${it.cell()} · ${board.contents(it, board.current)}", color = Lamp) }
+                            cell?.let { Text(board.explainCell(it, board.current), color = Lamp) }
                             Text(board.event(board.turn), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                                 color = Mist)
                             Directions(board, choice, !state.busy, state.busy, false,

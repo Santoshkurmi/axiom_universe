@@ -17,7 +17,7 @@ class SecondLineTest {
         val b = board(Save(12, 0, listOf(Direction.North)))
         val frame = b.current.copy(response = null, queued = Direction.North)
         val view = b.copy(frames = listOf(b.frames.first(), frame)).validate()
-        assertTrue(view.event(1).contains("waiting"))
+        assertTrue(view.event(1).contains("waited"))
         assertTrue(view.notice(1)!!.contains("North"))
         assertFalse(view.describe(view.frames.first()).contains("queued"))
         assertThrows(IllegalArgumentException::class.java) { b.validate() }
