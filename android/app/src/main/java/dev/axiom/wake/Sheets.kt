@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.testTag
 
 @Composable
 internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) -> Unit,
-    close: () -> Unit, model: WakeModel, delete: () -> Unit) {
+    close: () -> Unit, model: WakeModel, mirror: () -> Unit, delete: () -> Unit) {
     val book = state.game?.book ?: return
     val completed = if (state.online) state.remote?.completed.orEmpty() else book.best.keys
     var tab by rememberSaveable { mutableStateOf("Stations") }
@@ -41,6 +41,9 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                                         close()
                                         model.weekly(it)
                                     }
+                                }
+                                if (!state.online) OutlinedButton(onClick = mirror, enabled = !state.busy) {
+                                    Text("Friendly series · 2 players")
                                 }
                                 if (!state.online) TrainEntry(book, !state.busy) {
                                     close()

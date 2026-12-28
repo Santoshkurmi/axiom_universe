@@ -56,6 +56,11 @@ internal fun Wake(
     val board = state.board
     var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
     var reduced by rememberSaveable { mutableStateOf(initialReduced) }
+    var mirror by rememberSaveable { mutableStateOf(false) }
+    if (mirror) {
+        FriendlySeries(reduced = reduced, close = { mirror = false })
+        return
+    }
     var inspected by remember(board?.level, board?.turn, state.review) { mutableStateOf<Int?>(null) }
     BackHandler(enabled = sheet == null && (state.review != null || state.selection != null)) {
         if (state.review != null) model.inspect(null) else model.select(null)
@@ -166,7 +171,7 @@ internal fun Wake(
         Sheet.Routes -> Routes(state, reduced, {
             reduced = it
             onMotionPref(it)
-        }, close, model) { sheet = Sheet.DeleteGuest }
+        }, close, model, { close(); mirror = true }) { sheet = Sheet.DeleteGuest }
         Sheet.Pontoon -> if (board != null) Pontoon(board, close, model::place)
         Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes your online attempts and progress. Local rescues stay on this phone.", close) {
             model.deleteGuest()
@@ -202,7 +207,7 @@ private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean
 }
 
 @Composable
-private fun Objectives(board: Board, frame: Frame) {
+internal fun Objectives(board: Board, frame: Frame) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         val landed = frame.skiff == board.berth
         val held = frame.sentinel == board.pad
@@ -216,12 +221,19 @@ private fun Objectives(board: Board, frame: Frame) {
 @Composable
 private fun Helm(state: PlayState, model: WakeModel) {
     val board = state.board ?: return
-    val chosen = state.selection
+    Directions(board, state.selection, state.canChoose, state.busy, state.online, model::select, model::commit)
+}
+
+@Composable
+internal fun Directions(
+    board: Board, chosen: Direction?, canChoose: Boolean, busy: Boolean, online: Boolean,
+    select: (Direction?) -> Unit, confirm: () -> Unit,
+) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (dir in Direction.entries) {
-            val enabled = state.canChoose && dir in board.legal
+            val enabled = canChoose && dir in board.legal
             val selected = chosen == dir
-            Surface(onClick = { model.select(dir) }, enabled = enabled, shape = MaterialTheme.shapes.medium,
+            Surface(onClick = { select(dir) }, enabled = enabled, shape = MaterialTheme.shapes.medium,
                 color = when { selected -> Mint; enabled -> Water; else -> Water.copy(alpha = .3f) },
                 contentColor = when { selected -> Ink; enabled -> Ivory; else -> Mist.copy(alpha = .55f) },
                 modifier = Modifier.weight(1f).heightIn(min = 60.dp)) {
@@ -233,12 +245,12 @@ private fun Helm(state: PlayState, model: WakeModel) {
         }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { model.select(null) }, enabled = !state.busy && chosen != null,
+        OutlinedButton(onClick = { select(null) }, enabled = !busy && chosen != null,
             modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancel") }
-        Button(onClick = model::commit, enabled = state.canChoose && chosen != null,
+        Button(onClick = confirm, enabled = canChoose && chosen != null,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
             Text(when {
-                state.busy -> if (state.online) "Confirming…" else "Saving…"
+                busy -> if (online) "Confirming…" else "Saving…"
                 chosen == null -> "Choose a direction"
                 else -> "Confirm ${chosen.wire}"
             })

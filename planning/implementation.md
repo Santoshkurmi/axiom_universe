@@ -71,3 +71,4 @@ These are engineering phases for private builds. They do not certify the human v
 - Phase 13a compiled the Last Train rules, both surge timings, the long surface route and branch test sources. Both Android libraries rebuilt. No tests run.
 - Phase 13b connected expedition choices, saved endings and route replay on Android. Kotlin app and test sources compiled. No emulator or tests run.
 - Phase 13c compiled the same-device friendly match engine and native bridge. Scorecards use half-points and only appear after both sets of three rescues. Clippy passed, no tests executed.
+- Phase 13d added the Android pass-and-play cover, separate local save, scorecard and replay comparison. Compiling the Android changes is deferred to the serial review while another build uses memory. No tests run.
