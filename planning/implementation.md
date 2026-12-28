@@ -30,3 +30,4 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 
 - Phase 0 recorded. All software and behavior untested.
 - Phase 1 compiled the Rust engine with one worker. Test sources type-checked. No tests run.
+- Phase 2 compiled the native library for arm64-v8a and x86_64 and generated Kotlin bindings. Host tests type-checked, no tests run.

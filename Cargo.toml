@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/axiom-core"]
+members = ["crates/axiom-core", "crates/axiom-android"]
 
 [workspace.package]
 edition = "2024"
