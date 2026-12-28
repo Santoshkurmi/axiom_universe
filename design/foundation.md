@@ -112,3 +112,16 @@ These are candidate expansions for different player pleasures, each contingent o
 No shops, public profiles, calendar obligation, chat, open publishing, general intelligence claims, cash awards, simultaneous 16-domain simulation or persistent global resource war. An online game can be useful with one person present. Its first test is a rescue somebody wants to replay voluntarily.
 
 **Fallback product choice.** If two distinct teaching treatments leave people cold, test the echo handoff with one prerecorded partner on the same board. If people understand both but voluntarily repeat neither, stop expanding the engine. Test the social dispatch premise with conflicting maps before funding another world. A weak first interaction cannot be repaired by a leaderboard.
+
+## Last Train · three-stop local cut
+
+The private Android prototype keeps one separate personal expedition. An unfinished stop waits while the player visits ordinary stations or tries guest play. The following contracts apply to this cut only.
+
+| Stop | Conditions | Consequence |
+|---|---|---|
+| Signal house | Open the ferry in five moves or fewer. The ring turns clockwise. | The ticket hall becomes available. |
+| Ticket hall | Use the second passenger board. The traveler at B4 is a surveyor. | Rescue the surveyor for a tide forecast, or dock without them to fit a brace. Both choices also offer the surface railway. |
+| Pump room | The skiff starts B5, the ring A1. Reach D3 and C3 within four turns. A surge on turn two or three replaces the ring's response with east. | The brace absorbs the surge and reopens the underpass. The surveyor shows its exact beat, allowing the player to time the order and restore the signal tower. |
+| Surface railway | Take the longer crossing from B5 to E2 while moving the ring from A1 to D4. No surge occurs. | The surface line reopens in six turns. Both carries permit this ending. |
+
+In either pump-room route and on the railway, A2 is a wall. The choice at the ticket hall can be revisited. Saved endings retain the ticket-hall route and final crossing that produced them. No expedition route contributes to weekly or verified progress.

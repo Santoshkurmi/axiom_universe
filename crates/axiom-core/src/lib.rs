@@ -12,6 +12,7 @@ pub const STUDIO: u8 = 8;
 const TUG: [Direction; 6] = [East, East, North, East, South, East];
 pub mod atlas;
 mod practice;
+pub mod train;
 pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -102,6 +103,8 @@ pub struct View {
     pub legal: Vec<Direction>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recording: Option<&'static [Direction]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub journey: Option<train::Journey>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -181,6 +184,9 @@ impl View {
                 .map(|pos| order.rotate(false).step(pos, self.wall).unwrap_or(pos)),
             queued: (self.level == 12).then_some(order),
         });
+        if let Some(journey) = &mut self.journey {
+            journey.resolve(self.level, outcome, picked_up);
+        }
         self.update_legal();
         Ok(())
     }
@@ -205,6 +211,7 @@ impl Record {
             5 | 9 => Ok(Some(order.rotate(self.seed & 1 == 0))),
             12 => Ok(turn.checked_sub(1).map(|i| self.moves[i].rotate(true))),
             14 => Ok(Some(order.rotate(turn < 2))),
+            train::TOWER if turn + 1 == usize::from(train::surge(self.seed)) => Ok(Some(East)),
             _ => Ok(Some(order.rotate(true))),
         }
     }
@@ -241,6 +248,10 @@ impl Record {
             12 => ("Two clocks", 4, 20, 2, 12, 13, None, None),
             13 => ("Pass through", 4, 24, 5, 14, 12, Some(2), None),
             14 => ("The return fare", 4, 22, 11, 14, 11, None, None),
+            train::SIGNAL => ("Signal house", 5, 22, 5, 14, 17, Some(10), None),
+            train::TICKET => ("Ticket hall", 7, 20, 11, 7, 23, Some(13), Some(16)),
+            train::UNDERPASS | train::TOWER => ("Pump room", 4, 21, 0, 13, 12, Some(5), None),
+            train::SURFACE => ("Surface railway", 6, 21, 0, 9, 18, Some(5), None),
             _ => return Err(Invalid::Level),
         };
         if let Some(cell) = self.pontoon
@@ -277,6 +288,7 @@ impl Record {
             frames: vec![initial],
             legal: vec![],
             recording: (self.level == STUDIO).then_some(&TUG),
+            journey: train::Journey::start(self.level, self.seed),
         };
         view.update_legal();
         for (turn, &order) in self.moves.iter().enumerate() {

@@ -66,3 +66,4 @@ These are engineering phases for private builds. They do not certify the human v
 - Phase 11 added a local Discovery Atlas, prior-save upgrade, replay anchors and optional route suggestions. Rust built, test sources type-checked and Clippy passed. Android changes await the next batched compile. No tests run.
 - Phase 12a implemented the server-owned calendar and per-station guest recovery index. Rust compilation and Clippy passed, including test code. SQL remains unexecuted.
 - Phase 12b connected the Android harbor index, resumable guest slots, weekly archive and refresh controls. The phases 11–12b Android app and test sources compiled together with a 384 MiB heap cap. No tests run.
+- Phase 13a compiled the Last Train rules, both surge timings, the long surface route and branch test sources. Both Android libraries rebuilt. No tests run.
