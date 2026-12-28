@@ -11,6 +11,7 @@ pub const PRACTICE: u8 = 7;
 pub const STUDIO: u8 = 8;
 const TUG: [Direction; 6] = [East, East, North, East, South, East];
 pub mod atlas;
+pub mod discovery;
 pub mod mirror;
 mod practice;
 pub mod relay;

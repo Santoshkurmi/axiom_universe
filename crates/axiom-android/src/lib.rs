@@ -1,6 +1,10 @@
 //! The sole Android boundary. Only the local game uses this API.
 //! JSON snapshots use the same View schema as a service receipt.
-use axiom_core::{Direction, Record, mirror::Series};
+use axiom_core::{
+    Direction, Record,
+    discovery::{Command, Discovery, Game},
+    mirror::Series,
+};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -78,6 +82,42 @@ pub fn mirror_turn(save: Option<String>, seed: i32, direction: Option<String>) -
         Err(e) => json!({"error":e}),
     }
     .to_string()
+}
+
+/// One local slot per game. The returned save is opaque to Android. The new
+/// command language is intentionally unavailable to guest and room endpoints.
+#[uniffi::export]
+pub fn discovery_turn(game_id: String, save: Option<String>, seed: i32, command: String) -> String {
+    discovery(&game_id, save.as_deref(), seed, &command).to_string()
+}
+
+fn discovery(game_id: &str, save: Option<&str>, seed: i32, raw: &str) -> Value {
+    if raw.len() > 512 || game_id.len() > 64 || save.is_some_and(|s| s.len() > 8192) {
+        return json!({"error":"too_large"});
+    }
+    let Ok(game) = Game::deserialize(Value::String(game_id.into())) else {
+        return json!({"error":"unknown_game"});
+    };
+    let Ok(cmd) = serde_json::from_str::<Command>(raw) else {
+        return json!({"error":"invalid_command"});
+    };
+    // Reject extra fields even on unit variants, for which some deserializers
+    // discard a payload. Kotlin writes the complete canonical typed command.
+    if serde_json::from_str::<Value>(raw).ok() != Some(json!(cmd)) {
+        return json!({"error":"invalid_command"});
+    }
+    let mut slot = match save {
+        Some(bytes) => match serde_json::from_str::<Discovery>(bytes) {
+            Ok(slot) => slot,
+            Err(_) => return json!({"error":"invalid_save"}),
+        },
+        None if cmd == Command::Open => Discovery::new(game, seed as u32),
+        None => return json!({"error":"missing_save"}),
+    };
+    match slot.apply(game, cmd) {
+        Ok(view) => json!({"save":json!(slot).to_string(),"view":view}),
+        Err(e) => json!({"error":e}),
+    }
 }
 
 #[cfg(test)]
@@ -164,5 +204,71 @@ mod tests {
             assert!(resolve(&save, None).get("previews").is_none());
         }
         assert!(!mirror_turn(None, 0, None).contains("previews"));
+    }
+
+    #[test]
+    fn new_game_bridge_refuses_cross_mode_saves_and_unopened_commands() {
+        let key = "orbit.catch-dawn";
+        let open = r#"{"kind":"open"}"#;
+        let first = discovery(key, None, -1, open);
+        let raw = first["save"].as_str().unwrap();
+        assert_eq!(first["view"]["scene"]["kind"], "orbit");
+        assert_eq!(first, discovery(key, Some(raw), 44, open));
+        assert_eq!(
+            discovery("delta.living-bridge", Some(raw), 0, open)["error"],
+            "wrong_game"
+        );
+        assert_eq!(discovery("wake", None, 0, open)["error"], "unknown_game");
+        assert_eq!(
+            discovery(key, None, 0, r#"{"kind":"submit"}"#)["error"],
+            "missing_save"
+        );
+        assert_eq!(
+            discovery(key, Some("bad"), 0, open)["error"],
+            "invalid_save"
+        );
+        assert_eq!(
+            discovery(key, Some(raw), 0, r#"{"kind":"submit","won":true}"#)["error"],
+            "invalid_command"
+        );
+        assert_eq!(
+            discovery(key, Some(raw), 0, &"x".repeat(513))["error"],
+            "too_large"
+        );
+    }
+
+    #[test]
+    fn typed_choices_and_replay_have_android_wire_shape() {
+        for (key, pick) in [
+            (
+                "orbit.catch-dawn",
+                json!({"kind":"orbit","rail":0,"wait":1}),
+            ),
+            ("delta.living-bridge", json!({"kind":"delta","starts":[0]})),
+            (
+                "freight.empty-platform",
+                json!({"kind":"freight","order":[1,0]}),
+            ),
+        ] {
+            let mut reply = discovery(key, None, 33, r#"{"kind":"open"}"#);
+            for cmd in [
+                json!({"kind":"plan","pick":pick}),
+                json!({"kind":"submit"}),
+                json!({"kind":"next"}),
+            ] {
+                reply = discovery(key, reply["save"].as_str(), 0, &cmd.to_string());
+                assert!(reply.get("error").is_none());
+            }
+            assert_eq!(reply["view"]["stage"], 2);
+            let old = discovery(
+                key,
+                reply["save"].as_str(),
+                0,
+                r#"{"kind":"review","stage":1}"#,
+            );
+            assert_eq!(old["save"], reply["save"]);
+            assert_eq!(old["view"]["phase"], "won");
+            assert_eq!(old["view"]["pick"], pick);
+        }
     }
 }
