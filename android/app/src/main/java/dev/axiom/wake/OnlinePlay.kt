@@ -38,6 +38,7 @@ private data class Account(
     val receipt: Receipt? = null,
     val pendingStart: Begin? = null,
     val pendingAction: Action? = null,
+    val pendingRoom: RoomWrite? = null,
 )
 
 /** All calls are serialized on the same worker as local play. Never opens a local logbook. */
@@ -159,6 +160,18 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
         }
         return persist(account.copy(receipt = result, pendingAction = null, pendingStart = null))
     }
+
+    private fun roomClient(): GuestRooms {
+        val account = load() ?: throw ServiceError(401)
+        return GuestRooms(
+            call = { method, path, body -> request(account, method, path, body) },
+            pending = account.pendingRoom,
+            save = { intent -> persist(account.copy(pendingRoom = intent)) },
+        )
+    }
+
+    internal fun room(query: RoomRead): RoomPage = roomClient().read(query)
+    internal fun room(command: RoomWrite): RoomPage = roomClient().write(command)
 
     fun delete() {
         val account = load() ?: return
