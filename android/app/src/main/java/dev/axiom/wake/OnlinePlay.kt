@@ -12,7 +12,7 @@ data class Receipt(
 ) {
     fun validate(): Receipt = apply {
         UUID.fromString(attemptId)
-        require(view.validate().turn == revision && view.level in 1..6)
+        require(view.validate().turn == revision && view.level in stops)
     }
 }
 
@@ -83,7 +83,7 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
     }
 
     private fun begin(account: Account, level: Int): Account {
-        require(level in 1..6)
+        require(level in stops)
         val pending = account.copy(pendingStart = Begin(UUID.randomUUID().toString(), level))
         return submit(persist(pending))
     }

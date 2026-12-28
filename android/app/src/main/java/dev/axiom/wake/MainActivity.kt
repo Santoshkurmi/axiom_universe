@@ -103,6 +103,7 @@ internal fun Wake(
                             Station(lit || restored, lit && !reduced && state.justMoved)
                         }
                         Objectives(board, frame)
+                        board.notice(turn)?.let { Text(it, color = Lamp, style = MaterialTheme.typography.bodyMedium) }
                         board.recording?.let { orders ->
                             Text("Studio tug   " + orders.joinToString("  ") { it.symbol }, color = Lamp)
                             Text(orders.joinToString(" · ") { it.label }, style = MaterialTheme.typography.labelMedium)
@@ -176,7 +177,7 @@ internal fun Wake(
 private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean, routes: () -> Unit, chart: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   ${when (board.level) { 7 -> "PRACTICE"; 8 -> "STUDIO"; else -> "0${board.level}" }}", color = Copper, letterSpacing = 1.2.sp,
+            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   ${stationLabel(board.level)}", color = Copper, letterSpacing = 1.2.sp,
                 style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
@@ -251,6 +252,7 @@ private fun Review(board: Board, turn: Int, model: WakeModel, busy: Boolean, onl
 private fun Ending(board: Board, model: WakeModel, busy: Boolean, routes: () -> Unit) {
     val frame = board.current
     val won = frame.outcome == Outcome.Rescued
+    val next = nextStation(board.level)
     Text(when (frame.outcome) {
         Outcome.Rescued -> if (frame.pickedUp) "Station lit • Passenger safe" else "Station lit • Rescue complete"
         Outcome.Collision -> "The craft collided"
@@ -261,11 +263,11 @@ private fun Ending(board: Board, model: WakeModel, busy: Boolean, routes: () -> 
         when {
             !won -> model.inspect(board.turn - 1)
             board.level == 7 -> model.newPractice()
-            board.level < 6 -> model.launch(board.level + 1)
+            next != null -> model.launch(next)
             else -> routes()
         }
     }, enabled = !busy) {
-        Text(when { !won -> "Review last turn"; board.level == 7 -> "Another board"; board.level < 6 -> "Next rescue"; else -> "View routes" })
+        Text(when { !won -> "Review last turn"; board.level == 7 -> "Another board"; next != null -> "Next rescue"; else -> "View routes" })
     }
 }
 

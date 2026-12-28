@@ -49,6 +49,7 @@ class ControlsTest {
         tap("Return to live turn")
         compose.onNodeWithText("1 / 6").assertExists()
         tap("Routes")
+        compose.onNodeWithText("Options").performClick()
         compose.onNode(isToggleable()).performScrollTo().performClick().assertIsOn()
         compose.runOnIdle { check(motionSaved) }
         compose.onNodeWithText("Back to water").performClick()

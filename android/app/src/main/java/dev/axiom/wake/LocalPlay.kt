@@ -25,9 +25,9 @@ class LocalPlay(
 ) {
     fun resume(): LocalGame {
         val book = storage.read()?.let { codec.decodeFromString<Logbook>(it) } ?: Logbook()
-        require(book.selected in 1..8 && book.best.keys.all { it in 1..6 })
+        require(book.selected in 1..14 && book.best.keys.all { it in stops })
         for (records in listOf(book.attempts, book.best)) {
-            require(records.all { (level, save) -> level == save.level && level in 1..8 })
+            require(records.all { (level, save) -> level == save.level && level in 1..14 })
         }
         return open(book, book.selected)
     }
@@ -69,7 +69,7 @@ class LocalPlay(
         val previous = book.best[save.level]
         val displaced = book.attempts[save.level]
         val passengerWin = won && save.level == 6 && board.current.pickedUp
-        val personalBest = won && save.level in 1..6 && (previous == null || previous.moves.size > save.moves.size)
+        val personalBest = won && save.level in stops && (previous == null || previous.moves.size > save.moves.size)
         val updated = book.copy(
             selected = save.level,
             attempts = book.attempts + (save.level to save),

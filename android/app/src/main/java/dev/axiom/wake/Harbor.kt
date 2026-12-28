@@ -94,6 +94,18 @@ internal fun Harbor(
         val lit = if (t < 1f) prior else frame
         target(center(board.berth), unit, false, lit.skiff == board.berth)
         target(center(board.pad), unit, true, lit.sentinel == board.pad)
+        frame.projection?.let { cell ->
+            val p = lerp(center(prior.projection ?: cell), center(cell), t)
+            val r = .27f * unit
+            val diamond = Path().apply {
+                moveTo(p.x, p.y - r)
+                lineTo(p.x + r, p.y)
+                lineTo(p.x, p.y + r)
+                lineTo(p.x - r, p.y)
+                close()
+            }
+            drawPath(diamond, Mist, style = Stroke(unit * .034f))
+        }
         if (!lit.pickedUp) board.passenger?.let {
             val p = center(it)
             drawCircle(Ink, .25f * unit, p)

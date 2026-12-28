@@ -72,4 +72,16 @@ class NativeGameTest {
         val fork = play.branch(game.book, 0)
         assertNull(play.place(fork, null).board.wall)
     }
+
+    @Test fun repeatedNativeLoadsPreserveSecondLineFrames() {
+        for ((level, route) in mapOf(9 to "EWWE", 10 to "ENEN", 11 to "WWNN", 12 to "NEEN", 13 to "NNWE", 14 to "NEEN")) {
+            var game = RustRules.resolve(Save(level, 0), null)
+            for (symbol in route) {
+                val order = Direction.entries.single { it.label.first() == symbol }
+                game = RustRules.resolve(game.save, order)
+                assertEquals(game, RustRules.resolve(game.save, null))
+            }
+            assertEquals(Outcome.Rescued, game.board.current.outcome)
+        }
+    }
 }

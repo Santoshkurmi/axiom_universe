@@ -4,79 +4,103 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
-private val stops = listOf("Two lights", "The other berth", "The meeting", "Breakwater",
-    "The silent crossing", "The second passenger")
 
 @Composable
 internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) -> Unit,
     close: () -> Unit, model: WakeModel, delete: () -> Unit) {
     val book = state.game?.book ?: return
     val completed = if (state.online) state.remote?.completed.orEmpty() else book.best.keys
+    var tab by rememberSaveable { mutableStateOf("Stations") }
+    val tabs = if (state.online) listOf("Stations", "Options") else listOf("Stations", "Logbook", "Options")
     AlertDialog(onDismissRequest = close,
-        title = { Text("Harbor   •   ${completed.size}/6 lit") },
+        title = { Text("Harbor   •   ${completed.size}/${stops.size} lit") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(if (state.online) "Connected guest" else "On this device", color = Copper)
-                stops.forEachIndexed { i, name ->
-                    val level = i + 1
-                    val best = if (state.online) null else book.best[level]
-                    TextButton(onClick = {
-                        close()
-                        if (!state.online || state.board?.level != level) model.launch(level)
-                    }, enabled = !state.busy && state.error == null,
-                        modifier = Modifier.fillMaxWidth()) {
-                        Text("0$level    $name", Modifier.weight(1f), color = Ivory)
-                        if (level in completed) Text(if (best == null) "✓" else "✓ ${best.moves.size}", color = Mint)
-                    }
-                }
-                if (!state.online && book.passengerSaved) Text("Passenger rescued", color = Lamp)
-                HorizontalDivider()
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Reduce motion", Modifier.weight(1f))
-                    Switch(checked = reduced, onCheckedChange = setReduced)
-                }
-                if (state.online) {
-                    Text("Changing routes starts a new online attempt. Local progress stays separate.")
-                    Button(onClick = { close(); model.resume() }, enabled = !state.busy) { Text("Play locally") }
-                    TextButton(onClick = delete, enabled = !state.busy) { Text("Delete online guest") }
-                } else {
-                    Text("Progress saves locally after every move. Choose a route to resume it.")
-                    OutlinedButton(onClick = { close(); model.launch(7) }, enabled = !state.busy) {
-                        Text(if (book.attempts.containsKey(7)) "Resume drift practice" else "Try drift practice")
-                    }
-                    if (book.attempts.containsKey(7)) {
-                        TextButton(onClick = { close(); model.newPractice() }, enabled = !state.busy) {
-                            Text("Replace practice board")
+            Column {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    tabs.forEach { name ->
+                        TextButton(onClick = { tab = name }, contentPadding = PaddingValues(horizontal = 4.dp)) {
+                            Text(name, color = if (tab == name) Mint else Mist)
                         }
                     }
-                    TextButton(onClick = { close(); model.launch(8) }, enabled = !state.busy) {
-                        Text("The echo tug • Studio recording")
-                    }
-                    val routes = book.savedRoutes()
-                    if (routes.isNotEmpty()) {
-                        HorizontalDivider(Modifier.padding(vertical = 12.dp))
-                        Text("Saved routes", color = Copper)
-                        routes.forEach { (title, save) ->
-                            TextButton(enabled = !state.busy, onClick = { close(); model.showRecord(save) }) {
-                                Text("$title   ·   ${save.moves.joinToString(" ") { it.symbol }}")
+                }
+                HorizontalDivider()
+                key(tab) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        when (tab) {
+                            "Stations" -> {
+                                Text(if (state.online) "Connected guest" else "On this device",
+                                    Modifier.padding(vertical = 8.dp), color = Copper)
+                                stops.forEach { (level, name) ->
+                                    if (level == 9) {
+                                        HorizontalDivider()
+                                        Text("Second line", Modifier.padding(vertical = 8.dp), color = Copper)
+                                    }
+                                    val best = if (state.online) null else book.best[level]
+                                    TextButton(onClick = {
+                                        close()
+                                        if (!state.online || state.board?.level != level) model.launch(level)
+                                    }, enabled = !state.busy && state.error == null,
+                                        modifier = Modifier.fillMaxWidth()) {
+                                        Text("${stationLabel(level)}    $name", Modifier.weight(1f), color = Ivory)
+                                        if (level in completed) Text(if (best == null) "✓" else "✓ ${best.moves.size}", color = Mint)
+                                    }
+                                }
+                                if (!state.online) {
+                                    HorizontalDivider()
+                                    Text("Local challenges", Modifier.padding(vertical = 8.dp), color = Copper)
+                                    OutlinedButton(onClick = { close(); model.launch(7) }, enabled = !state.busy) {
+                                        Text(if (book.attempts.containsKey(7)) "Resume drift practice" else "Try drift practice")
+                                    }
+                                    if (book.attempts.containsKey(7)) {
+                                        TextButton(onClick = { close(); model.newPractice() }, enabled = !state.busy) {
+                                            Text("Replace practice board")
+                                        }
+                                    }
+                                    TextButton(onClick = { close(); model.launch(8) }, enabled = !state.busy) {
+                                        Text("The echo tug • Studio recording")
+                                    }
+                                }
+                            }
+                            "Logbook" -> {
+                                if (book.passengerSaved) Text("Passenger rescued", color = Lamp)
+                                val routes = book.savedRoutes()
+                                Text("Saved routes", Modifier.padding(vertical = 8.dp), color = Copper)
+                                if (routes.isEmpty()) Text("Finish a rescue or branch from a turn to keep its route here.")
+                                routes.forEach { (title, save) ->
+                                    TextButton(enabled = !state.busy, onClick = { close(); model.showRecord(save) }) {
+                                        Text("$title   ·   ${save.moves.joinToString(" ") { it.symbol }}")
+                                    }
+                                }
+                            }
+                            "Options" -> {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Reduce motion", Modifier.weight(1f))
+                                    Switch(checked = reduced, onCheckedChange = setReduced)
+                                }
+                                if (state.online) {
+                                    Text("Changing routes starts a new online attempt. Local progress stays separate.")
+                                    Button(onClick = { close(); model.resume() }, enabled = !state.busy) { Text("Play locally") }
+                                    TextButton(onClick = delete, enabled = !state.busy) { Text("Delete online guest") }
+                                } else {
+                                    Text("Progress saves locally after every move. Choose a route to resume it.")
+                                    if (BuildConfig.API_ORIGIN.isNotEmpty()) {
+                                        HorizontalDivider(Modifier.padding(vertical = 12.dp))
+                                        Text("Optional online guest", color = Copper)
+                                        Text("Connect to start or resume a separate 30-day guest session. Only online moves go to the server.")
+                                        Button(enabled = !state.busy, onClick = { close(); model.connect() }) { Text("Connect as guest") }
+                                    }
+                                }
                             }
                         }
                     }
-                    if (BuildConfig.API_ORIGIN.isNotEmpty()) {
-                        HorizontalDivider(Modifier.padding(vertical = 12.dp))
-                        Text("Optional online guest", color = Copper)
-                        Text("Connect to start or resume a separate 30-day guest session. Only online moves go to the server.")
-                        Button(enabled = !state.busy, onClick = { close(); model.connect() }) { Text("Connect as guest") }
-                    }
                 }
             }
-        },
-        confirmButton = { TextButton(onClick = close) { Text("Back to water") } })
+        }, confirmButton = { TextButton(onClick = close) { Text("Back to water") } })
 }
 
 @Composable
@@ -91,7 +115,8 @@ internal fun Chart(board: Board, frame: Frame, close: () -> Unit) {
                 if (board.recording != null) {
                     Text("The tug follows six recorded orders, one per move. Place a pontoon before the first move to block one of them. Pick up the passenger at B4 for the full rescue.")
                 }
-                if (board.level == 5) Text("The ring turns either left or right for this crossing.")
+                if (board.level == 5 || board.level == 9) Text("The ring turns either left or right for this crossing.")
+                board.notice(board.frames.indexOf(frame))?.let { Text(it) }
                 if (board.level == 6) Text("The ring turns clockwise. The passenger is optional.")
                 for (row in 0..4) {
                     Text("Row ${row + 1}", color = Lamp)
@@ -114,7 +139,7 @@ internal fun Logbook.savedRoutes(): List<Pair<String, Save>> = buildList {
     passengerRoute?.let { add("Passenger" to it) }
     echo?.let { add("Echo tug" to it) }
     lastPractice?.let { add("Practice" to it) }
-    best.toSortedMap().forEach { (level, save) -> add(stops[level - 1] to save) }
+    best.toSortedMap().forEach { (level, save) -> add(stops.getValue(level) to save) }
 }
 
 @Composable

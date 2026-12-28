@@ -34,6 +34,8 @@ data class Frame(
     val direction: Direction?,
     val response: Direction?,
     val blocked: Boolean,
+    val projection: Int? = null,
+    val queued: Direction? = null,
 )
 
 @Serializable
@@ -58,12 +60,16 @@ data class Board(
         cell !in listOf(current.skiff, current.sentinel, berth, pad, passenger)
 
     fun validate(): Board = apply {
-        require(edition == 1 && level in 1..8 && limit in 1..7 && turn in 0..limit)
+        require(edition == 1 && level in 1..14 && limit in 1..7 && turn in 0..limit)
         require(if (level == 8) recording?.size == limit else recording == null)
         require(listOfNotNull(berth, pad, wall, passenger).all { it in 0..24 })
         frames.forEachIndexed { i, f ->
             require(f.skiff in 0..24 && f.sentinel in 0..24)
-            require((f.direction == null) == (i == 0) && (f.response == null) == (i == 0))
+            require((f.direction == null) == (i == 0))
+            require((f.response == null) == (i == 0 || (level == 12 && i == 1)))
+            require(!f.blocked || f.response != null)
+            require(if (level == 11) f.projection != null && f.projection in 0..24 else f.projection == null)
+            require(if (level == 12) f.queued == f.direction else f.queued == null)
             require(i == turn || f.outcome == Outcome.Active)
         }
         require((current.outcome == Outcome.Active) == legal.isNotEmpty())

@@ -40,7 +40,7 @@ The SQLx integration suite creates fresh databases. Use only an isolated test Po
 
 ## Android guest connection
 
-Android starts locally and performs no network requests until the player selects **Routes → Connect as guest**. The debug build targets the phone's loopback on port 8080. For a private development session with a trusted USB device or emulator, use `adb reverse tcp:8080 tcp:8080` while the local service is running, then remove the mapping with `adb reverse --remove tcp:8080` when finished. This is a development configuration only.
+Android starts locally and performs no network requests until the player selects **Routes → Options → Connect as guest**. The debug build targets the phone's loopback on port 8080. For a private development session with a trusted USB device or emulator, use `adb reverse tcp:8080 tcp:8080` while the local service is running, then remove the mapping with `adb reverse --remove tcp:8080` when finished. This is a development configuration only.
 
 A custom build can set `-PwakeApi=https://your-host.example` to an HTTPS origin without a path, query, fragment or trailing slash. Release builds omit the guest option unless configured. Guest credentials and pending requests are bound to one origin. Delete the development guest before switching servers. Changing build origins requires separate guest storage.
 
