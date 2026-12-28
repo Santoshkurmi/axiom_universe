@@ -15,14 +15,14 @@ Cave Choir|Place performers so reflected calls reach a common seat together.|A h
 Soft Wall|Add absorbers to silence one reflection while preserving another.|Panel size is limited.
 Echo Vault|Arrange repeating reflections into a required opening rhythm.|A door alters the room after each beat.
 Whisper Arch|Curve walls to carry a quiet message around a busy plaza.|Keep an adjacent room silent.
-Tunnel Count|Distinguish connected passages by comparing how many echoes return.|A passage branches behind a bend.
+Tunnel Count|Distinguish connected passages by tracking which echoes return to the same opening.|A passage branches behind a bend.
 Acoustic Portrait|Match an unknown space to a set of candidate interiors by selecting probes.|Rooms differ only near their ceilings.
 Echo Ferry|Place stepping stones at the apparent locations of successive sound returns.|A strong reflection creates two possibilities.
 #Pattern memory|sequence lengths, distractors, cue vocabulary|Make memory demands explicit. Include a transcript and an assisted rehearsal path.
 Lantern Recall|Rebuild the order of a procession after its lights fade.|Different groups use the same lantern.
 Pattern Thief|Spot which short phrase was stolen from a shifting loop.|The loop starts elsewhere.
 Memory Palace|Assign visual motifs to locations so a later walk reproduces a story.|The return route reverses.
-Silent Conductor|Keep an internal beat through a missing section and mark the reentry.|The tempo ramps beforehand.
+Silent Conductor|Mark a missing quarter of a pulse strip from visual accents, then place the ensemble’s reentry.|The tempo ramps before the gap.
 Mirror Phrase|Reverse only the order of highlighted events within a larger sequence.|Highlight windows overlap.
 Two Listeners|Combine partial records of one performance into a complete timeline.|One listener arrived late.
 Forget Me Knot|Choose a few events to pin before trying to reproduce a longer pattern.|Pinned events obscure neighboring details.
@@ -51,7 +51,7 @@ Resonance Cart|Choose wheel spacing to avoid exciting a fragile load on uneven g
 #Choreography|floor plans, partner rules, cadence|Check all dancers for collision and role parity. Provide still poses.
 Partner Carousel|Plan swaps so each dancer meets every required partner.|A dancer cannot cross the center.
 Ribbon Ensemble|Design formations that keep linked streamers untangled.|Some streamers shorten.
-Statue Garden|Freeze selected dancers to cast stepping stones for the others.|Frozen poses slowly rotate.
+Statue Garden|Lock dancers into poses that complete a sculpture from two audience sections.|One dancer must supply a shared outline.
 Four Corners|Call group directions to fill marked floor shapes exactly.|Different groups turn at different speeds.
 Dance Canon|Delay copies of one short routine to fill a moving pattern.|One copy mirrors the leader.
 Lift Sequence|Assign partners to carry a performer across gaps without losing support.|One partner needs a rest.
@@ -81,7 +81,7 @@ Pulse Postcard|Arrange luminous marks so a moving viewer sees the intended greet
 #Listening landscapes|attention radius, source schedules, echoes|Make every source visible in an equivalent silent view.
 Night Watch|Place listening posts to detect every crossing of a garden wall.|Keep false alarms below a limit.
 Rain Ensemble|Place bowls under a changing roof to capture drops in a desired rhythm.|Water changes each bowl's response.
-Bell Weather|Infer incoming wind direction from the order of distant chimes.|A sheltered bell responds late.
+Bell Weather|Retune storm bells so each wind direction produces a distinct visible warning.|One bell may jam.
 Footfall Map|Identify the path taken through different floor textures from a trace.|One floor has been replaced.
 Sleeping Grove|Guide a noisy cart through the valley during natural masking sounds.|A wheel starts squeaking.
 Thunder Distance|Locate a moving storm by pairing distant flashes and delayed pulses.|Echoes create extra arrivals.

@@ -2,7 +2,7 @@
 Living Bridge|Slide a canopy so glassbacks gather into a bridge for a child.|A smaller animal needs deeper shade.
 Split the Herd|Plant paired fruit lures to divide a crowd evenly between pastures.|Siblings refuse to separate.
 Follow the Elder|Choose which elder leads to steer a procession around a fragile floor.|Leadership changes at water holes.
-Quiet Corridor|Place sound screens to keep skittish animals on a winding trail.|Wind carries noise around one screen.
+Quiet Corridor|Place sound screens to keep skittish animals on a winding trail.|A gust bends sounds around one screen.
 Nursery Circle|Turn protective adults into a moving perimeter around slower calves.|Leave gaps for returning scouts.
 Moon Molt|Schedule rest stops where shedding shells build a staircase.|Shells dissolve after rain.
 Grazing Spiral|Rotate access to grass patches before a herd eats its exit.|Grazed cells regrow in pairs.
@@ -97,4 +97,4 @@ Bramble Bargain|Exchange thicket tiles to enlarge two habitats while preserving 
 Understory|Win canopy space by growing from gaps beneath competing crowns.|Tall growth costs underground territory.
 Flock Parliament|Choose the shared heading rule that avoids splitting the flock around obstacles.|Scouts disagree at crossroads.
 Herd Memory|Lead a herd through a rehearsal so it repeats a safe route unaided.|Remove one familiar landmark.
-Last Water|Set a drought sharing rule that keeps every refuge viable.|One spring fails without warning after a public forecast.
+Last Water|Allocate a shared drought reserve so every refuge survives either of two published forecasts.|A costly early observation reveals which spring will fail.

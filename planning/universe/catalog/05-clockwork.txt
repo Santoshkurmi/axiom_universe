@@ -91,10 +91,10 @@ Falls Engine|Route waterfall buckets to power lifts with different return period
 #Mechanical performances|mechanical cues, shared motors, winding limits|Check all cue points and allow the performance to be inspected as stills.
 Automaton Ballet|Punch a control ribbon to reproduce a sequence of poses.|One limb has an extra delay.
 Mechanical Garden|Wind artificial flowers so a hidden pattern opens together.|Each bloom takes a different time.
-Shadow Clock|Place moving clock hands to cast a requested shadow at dusk.|The dial tilts.
+Shadow Clock|Choose dial geometry so a moving shadow sweeps twelve equal intervals.|The dial must also work on a tilted plinth.
 Rolling Theater|Roll scenery between acts without revealing the backstage area.|A prop must appear in two acts.
 Crank Portrait|Choose reversal points in a drawing machine to fill a silhouette.|Reversing leaves a thicker line.
 String Master|Attach puppet strings so one hand movement produces a bow.|An extra string couples two joints.
 Marching Band|Align mechanical footsteps so a bridge never receives simultaneous stomps.|Drummers change pace midway.
-Firefly Sign|Program shutters on a rotating sign to spell a path of light.|A shutter can only alternate.
+Firefly Sign|Program shutters on a rotating sign to paint a continuous path of light.|A shutter can only alternate.
 Curtain Call|Allocate remaining clockwork energy to keep performers moving through the finale.|The audience requests an encore.

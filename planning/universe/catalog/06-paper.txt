@@ -37,7 +37,7 @@ Hidden Courtyard|Arrange walls so an unseen courtyard opens only from a balcony.
 Painted Portal|Paint two matching outlines that link surfaces with different scales.|The traveler must fit on return.
 Flatland Escape|Flatten a room to carry a large object through a narrow doorway.|Overlapping furniture merges.
 Roof Walker|Swap between front and side elevations to reach a rooftop.|Shared columns constrain both views.
-Long Shadow Lane|Use a moving shadow as the only staircase between floors.|A balcony temporarily breaks the shadow.
+Long Shadow Lane|Extend a painted road until its vanishing point lies exactly behind the moving sun.|The road must appear straight from a balcony as well.
 #Tessellation|tile inventory, matching edges, boundary shape|Confirm exact coverage and reject solutions obtained by repeating one tile.
 Mosaic Market|Draft tiles to fill a public plaza while completing private motifs.|An adjoining player takes leftovers.
 Penrose Picnic|Extend an irregular patch using marked edge matches without trapping a hole.|A centerpiece fixes orientation.

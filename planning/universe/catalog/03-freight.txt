@@ -74,7 +74,7 @@ Brake Artist|Begin braking on marked slopes to stop exactly beside a short platf
 Flywheel|Store downhill momentum for a later climb without overspeeding.|Storage leaks during long stops.
 Copper Web|Switch overhead grid sections between locomotives to avoid overload.|Descending trains feed power back.
 Wheel Doctor|Read vibration tracks to replace the correct worn wheel.|Two wheel sizes create similar patterns.
-Cabin Heat|Redirect waste heat among cabins while preserving uphill traction.|The rear cabin loses insulation.
+Cabin Heat|Valve waste heat between cold cabins and a traction reserve to climb a pass.|The rear cabin loses insulation.
 Ash Collector|Schedule cleaning stops before soot reduces pulling power.|A clean engine earns a shortcut.
 Sand Hopper|Spend grip sand by distance to pull a train over slippery track.|Sand must last for a second hill.
 Driver School|Record throttle changes that remain comfortable over a bumpy route.|Add a fragile instrument car.

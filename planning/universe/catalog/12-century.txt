@@ -1,0 +1,100 @@
+#Founding choices|terrain, settlement promises, growth pressures|Carry one founding choice forward and show a later action it enables or prevents.
+Hundred Year Bridge|Choose a bridge site that still connects the city after a century of growth.|The river changes course.
+First Well|Place a common well that determines where future neighborhoods can grow.|One hillside dries out.
+Founder's Charter|Adopt a measurable service promise and build a city that keeps it.|A new district joins halfway.
+Capital Caravan|Move the seat of government to balance travel burdens across eras.|Former capitals retain public institutions.
+Street Seed|Choose a repeating block template that can expand around protected landmarks.|A future railway cuts a diagonal.
+Old Road Rights|Reserve corridors for journeys that will not exist for several decades.|A reserved path earns nothing now.
+Stone or Timber|Choose which structures deserve scarce lasting materials.|Old timber can become new housing.
+Five Families|Allocate starting land to households with complementary needs and keep exchange possible.|Families grow at different rates.
+Border Stones|Negotiate permanent boundaries before the landscape's resources are fully known.|A new resource straddles two territories.
+#Infrastructure legacy|lifetimes, traffic changes, replacement windows|Play through at least one full maintenance cycle before accepting a plan.
+Replace the City|Renew each part of a district while keeping every household connected.|Only temporary roads can move.
+Growing School|Add classrooms in response to generations of changing enrollment.|Old classrooms become workshops.
+Second Life Station|Convert an obsolete terminal into a public space while preserving one working platform.|Freight demand returns.
+Future Foundations|Reinforce selected foundations before later towers are proposed.|Unexpected growth favors the opposite bank.
+Elevated Line|Build a railway over occupied streets with minimal disruption across construction stages.|Temporary closure creates permanent habits.
+Public Steps|Turn a steep hillside into a connected network of accessible paths.|Retain historic stairways.
+The Last Lamp|Migrate a city between two lighting systems without leaving a street dark.|A power source retires early.
+Bridge of Parts|Replace a landmark piece by piece while retaining a specified historic fraction.|Original pieces can be relocated.
+Underground Reserve|Allocate subsurface corridors among utilities that expand at different rates.|Repair access must remain possible.
+#Resource cycles|regeneration, conversion losses, reserve needs|Maintain a visible resource ledger across eras and reject accidental perpetual supply.
+Timber Century|Harvest a forest in rotations that supply every generation with mature wood.|Some stands must age untouched.
+Copper Return|Recover metal from obsolete devices to meet future infrastructure demand.|Different designs recover different fractions.
+Clay Kingdom|Balance brick production against the usable land left after quarrying.|Old pits become reservoirs.
+Rain Accounts|Allocate stored rain between current gardens and future dry spells.|Roof area grows with housing.
+Salt Road|Trade a unique local resource without making a settlement dependent on one route.|A substitute appears in a later era.
+City of Scraps|Use the byproducts of one workshop as inputs for another.|Seasonal demand breaks the cycle.
+Fuel Transition|Phase out a finite resource while keeping heavy machinery running.|A replacement needs early investment.
+Shared Orchard|Distribute a harvest between consumption, planting and a public emergency reserve.|Some trees mature after the next census.
+Borrowed Soil|Move fertile ground to new districts while restoring its source.|Restoration occupies a growing season.
+#Intergenerational learning|skills, teaching capacity, tool availability|Verify that every required skill is learned before its last teacher leaves.
+Apprentice Chain|Pair teachers with students to carry rare crafts through three generations.|A master accepts only one apprentice.
+Library of Tools|Choose physical demonstrations that preserve techniques after manuals become unreadable.|A tool goes out of production.
+Schoolhouse Relay|Move a traveling school so isolated towns learn a shared skill.|Graduates can teach a simpler version.
+Lost Language|Teach successive communities through evolving glyphs while preserving one message.|A symbol changes meaning.
+Workshop Lineage|Choose which inventions to simplify so future makers can rebuild them.|A common material becomes scarce.
+Trade Secrets|Decide when to share a technique to sustain its supply network.|A neighbor develops a competing method.
+Museum Makers|Convert obsolete machines into teaching exhibits that unlock future repairs.|Each conversion sacrifices working capacity.
+Two Traditions|Combine complementary craft schools to meet a new construction challenge.|Keep one original practice alive.
+Knowledge Winter|Store instructions across independent archives so a disaster cannot erase a whole craft.|One archive admits only diagrams.
+#Trade networks|production regions, route changes, contract commitments|Check all deliveries and show the long-term cost of concentrated dependence.
+Twin Harbors|Develop two competing commercial centers without abandoning their shared hinterland.|A mountain route becomes cheaper.
+Market Migration|Move a seasonal market as population shifts to keep producers solvent.|A historic market cannot close.
+Guild Merger|Combine guild inventories and commitments without breaking existing supply agreements.|Two contracts claim the same output.
+Speculation Street|Buy development rights before a new public project changes land use.|A tax discourages leaving sites empty.
+Trading Seasons|Use price differences between distant harvest times to smooth shortages.|Goods lose value in storage.
+Merchant Republic|Choose which exports receive scarce dock space while financing public works.|A town changes its preferred import.
+Local Currency|Set exchange rules that keep trade circulating through small districts.|One token expires each season.
+Shared Standard|Persuade producers to adopt compatible measures by demonstrating savings.|Conversion costs depend on existing stock.
+Trade Fair|Design exchange booths that let visitors complete mutually useful trades in one visit.|Visitors cannot revisit a booth.
+#Public governance|district priorities, voting procedures, implementation costs|Score fulfillment of the selected charter. Never score a player's personal values.
+Open Council|Set an agenda that gives every district a hearing before decisions close.|One issue requires two hearings.
+Assembly Floor|Allocate speaking turns so all essential evidence is presented before a vote.|A speaker can delegate time.
+Commons Rule|Choose a resource-sharing rule that survives a sudden increase in membership.|New members arrive with different reserves.
+Charter Patch|Amend an old rule using the fewest exceptions that solve a new conflict.|A prior safeguard must survive.
+District Twins|Pair districts for mutual support so each service gap has a partner.|One pair becomes geographically separated.
+Rotating Steward|Design a leadership rotation that avoids consecutive conflicts of interest.|A district declines its turn.
+Budget Ballot|Let neighborhoods distribute tokens among projects and resolve funding gaps.|Projects unlock matching contributions.
+Sunset Clause|Choose an expiry condition that retires temporary powers after a crisis.|The recovery has two stages.
+Quiet Minority|Preserve one guaranteed service for the smallest district while a city expands.|The smallest district changes.
+#Landscape memory|erosion, migration, historical markers|Make slow change visible through layer comparisons and provide a recovery action.
+Moving Coast|Design a neighborhood that can retreat inland over several rising tides.|One landmark must remain near water.
+River Ancestor|Restore an abandoned channel without flooding the streets built above it.|A protected garden occupies the old bed.
+Dust Years|Adapt farmland to changing winds by rotating protective strips.|Dust accumulates against long barriers.
+Valley Archive|Preserve a record of a disappearing landscape through selected viewpoints.|A new building blocks an earlier view.
+Traveling Forest|Move habitat corridors ahead of a slowly shifting woodland.|A settlement needs space to expand.
+Buried City|Choose which ruins to uncover while keeping modern services above them working.|Digging alters future construction sites.
+Changing Course|Negotiate the relocation of a road as mountains and valleys evolve.|A tunnel becomes an exposed bridge.
+Snowline|Relocate winter services as snow retreats from one mountain district to another.|A warmer valley attracts new residents.
+Floodplain Festival|Choose rotating temporary uses for land that cannot support permanent buildings.|A rare high-water year arrives early.
+#Monuments and identity|building histories, renovation constraints, community briefs|Keep explicit preservation and use goals measurable without imposing an aesthetic score.
+The Hundred Doors|Preserve original entrances while repurposing rooms behind them.|Two entrances become inaccessible at street level.
+City Silhouette|Place new towers so an old skyline remains recognizable from a chosen hill.|A second viewpoint becomes important.
+Festival Thread|Carry a shared ritual forward while replacing one element in each era.|A new community contributes a required element.
+Statue Journey|Move a monumental object through streets that narrow as the city grows.|Temporary storage needs a foundation.
+Heritage Quilt|Combine patterns from different districts into an evolving public square.|Existing tiles cannot be removed.
+Living Clocktower|Preserve a familiar public signal as its underlying mechanism changes.|New districts hear it at different times.
+Wall of Names|Allocate permanent spaces for contributions when future demand is uncertain.|Contributions can share a commemorative panel.
+Old Town New Town|Link historic and modern districts without removing their distinct navigation landmarks.|A festival closes familiar streets.
+Second Opening|Restore a forgotten public building by recovering how each generation used it.|The oldest use conflicts with the newest.
+#Long expeditions|multi-stop commitments, inherited tools, route dependencies|Every unchosen branch must leave a viable alternative and explain its later cost.
+Generation Caravan|Equip descendants for terrain you can inspect but cannot visit yourself.|They inherit only what they can carry.
+Return Expedition|Leave a chain of supplies on an outward journey to sustain a changed return route.|One cache becomes a settlement.
+Three Maps|Carry one map from each era to locate a landmark no single map identifies.|Each map records a different property.
+Torch of Winter|Keep a symbolic flame moving across generations of changing settlements.|Only active communities can pass it on.
+Heirloom|Choose an object whose changing uses solve one challenge in each era.|Repair alters what the next owner can do.
+One Road Twice|Prepare a route as a builder and later traverse it as a traveler with different needs.|Some temporary shortcuts have vanished.
+Seeds of Home|Collect keepsakes that determine which parts of a lost city can be rebuilt.|A later journey has fewer luggage slots.
+Distant Promise|Commit to a future delivery and steer the city toward making it possible.|A recipient relocates halfway through.
+The Last Survey|Schedule observations across eras so a future crew can safely cross unknown terrain.|Only repeated sightings establish stability.
+#Alternate histories|fork points, comparison outcomes, replay permissions|Pin the initial conditions and permit changing one declared decision at a time.
+Forked Republic|Run two cities from a common founding decision and reconcile their final needs.|Each city controls a different resource.
+One Small Change|Replace one early investment to save a particular future public service.|Keep the original population served.
+Heritage Court|Choose which preserved records can support a disputed historic claim.|A record's date changes its relevance.
+Century Draft|Alternate choosing major events for two communities and adapt to the consequences.|The other side chooses your final event.
+Time Exchange|Trade present-day convenience for a guaranteed option in the next era.|A rival option appears before maturity.
+Undo the Monument|Dismantle one historic project and build a replacement that preserves its social function.|Salvaged parts retain old limitations.
+Future Visitor|Act on a partial description of a possible future without making its worst outcome inevitable.|A second visitor describes a competing future.
+Parallel Promises|Make one irreversible allocation that satisfies both histories before learning which will unfold.|Buy a single conditional exception.
+Legacy Loom|Choose three past decisions to weave into a final playable city and resolve their conflicts.|A founding agreement cannot be changed.

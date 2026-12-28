@@ -15,7 +15,7 @@ Falling Stair|Remove support planets in order to drop cargo down a gravity ladde
 Comet Shepherd|Sweep a moving field to bunch scattered stones into one orbit.|Add a stone that resists the field.
 Polarity Turn|Flip one field between push and pull to thread a winding canyon.|Delay the flip by one beat.
 Petal Orbit|Tune a starting velocity to trace all petals of a target curve.|Close one petal after its first visit.
-Moon Auction|Buy just enough gravitational assistance to deliver the heaviest load.|Make unused assists recoverable.
+Moon Auction|Bid against a rival for one of several gravitational assists, then deliver a heavy load with what you won.|Unused assists can be resold.
 Unstable Crown|Grow a central sun by feeding small rocks without swallowing its satellites.|Shift the safe orbit after every meal.
 Anchor Star|Tie a rover to a pivot and release it toward a distant ledge.|Offer a shorter second tether.
 #Dockyard|rotor angles, clearances, connection order|Check swept shapes and orientation throughout approach, including exit access.
@@ -81,7 +81,7 @@ Dust Window|Slide a telescope across gaps in dust clouds to reveal one continuou
 #Fleet command|formation slots, signal latency, fuel sharing|Simulate every craft together and count resources once, including transfers.
 Silent Squadron|Program one shared instruction strip that brings different pilots into formation.|Give a pilot mirrored controls.
 Reserve Captain|Choose a standby craft that can replace any single failed specialist.|Require two distant repairs simultaneously.
-Signal Delay|Issue commands early enough for remote craft to react together.|Change lag with orbital separation.
+Signal Delay|Queue corrective orders for distant pilots whose commands arrive out of sequence.|Lag changes with orbital separation.
 Broken Arrowhead|Reassign formation slots after a leader drops out without crossing trails.|Keep two neighbors together.
 Fuel Bridge|Stage transfers between passing couriers to extend the final craft's range.|Charge for carrying spare fuel.
 Paint the Sky|Assign exhaust colors and flight paths to draw a requested emblem.|Forbid repeated crossings of hot trails.

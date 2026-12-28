@@ -1,0 +1,100 @@
+#Witness accounts|sightlines, event order, observation limits|Generate a true event log first. Every honest claim must follow from accessible evidence.
+The Green Window|Place a witness where they can see a bridge reopen.|A festival banner blocks the view.
+Missing Minute|Order contradictory accounts by reconstructing the gaps in public clocks.|One witness left early.
+Corner Case|Move suspects through a model street to explain two partial sightings.|A moving cart blocks a corner.
+Borrowed Coat|Track a courier through several exchanges of distinctive clothing.|Two coats share their color.
+Sound Alibi|Match reported bell counts to a witness's possible walking route.|An alley muffles a bell.
+Last Reflection|Find what a witness saw indirectly by restoring a shop window angle.|Another shop was closed.
+Street Artist|Combine partial sketches from several viewpoints into one consistent scene.|A sketch depicts the previous day.
+Honest Error|Correct the single public notice that explains several mistaken reports.|One report quotes another.
+The Unseen Door|Show that a delivery could reach a locked courtyard without passing the gate.|A witness knows only the entrance time.
+#Knowledge and trust|information origins, dates, recipient beliefs|A character may act only on evidence that has reached them.
+Outdated Map|Deliver the right correction to reroute a courier before departure.|A newer map contains a different omission.
+Rumor Orchard|Trace many reports to their few independent origins.|A messenger repeats a source under another name.
+Proof by Example|Demonstrate a safe crossing to convince a cautious captain.|The captain needs two examples.
+Sealed Letter|Choose recipients who can combine separate facts without exposing a private detail.|One recipient relays everything.
+Belief Switch|Predict a fictional guide's next turn and place evidence that changes it.|The guide remembers only the latest sign.
+Town Crier|Choose announcements that bring separate crowds to a common understanding.|One phrase has a local meaning.
+Trust Bridge|Build credibility with small accurate forecasts before a difficult evacuation.|A missed forecast reduces reach.
+Silent Agreement|Arrange a public observation so both characters know the other saw it.|A shutter briefly divides the audience.
+Map of Doubt|Mark uncertain streets so travelers verify risky assumptions themselves.|Verification costs differ between travelers.
+#Detective craft|objects, ownership histories, transfer rules|Require a reconstruction that satisfies every clue with no hidden exception.
+The Empty Plinth|Reconstruct how a statue moved by fitting its traces through a building.|The statue separates into two parts.
+Four Keys|Assign keys to custodians so each recorded opening was possible.|One key changed hands.
+Cold Teacup|Use cooling stages to place a meeting within the day's events.|A window was opened midway.
+Ticket Stub|Reconstruct a journey from punched tickets and incomplete transfer records.|A traveler shared a group ticket.
+Book Dust|Infer which volume moved by matching dust outlines and shelf gaps.|Books were reordered afterward.
+Lost Recipe|Recover a sequence of fictional kitchen actions from bowl stains and utensils.|One tool was rinsed.
+Night Painter|Determine the order of painted layers from their intersections.|A stencil covers several layers.
+Festival Footprints|Recreate a parade's marching formation from colored pavement traces.|The formation turned at a corner.
+Living Evidence|Choose which perishable clues to preserve before the environment changes.|Preserving one destroys its context.
+#Negotiation|interests, deadlines, indivisible goods|Evaluate the stated agreement against each participant's constraints. Avoid real personality inference.
+Market Accord|Swap public stall locations until every vendor accepts the layout.|Two vendors insist on adjacency.
+Two Bakers|Divide access to a shared oven between recipes with different cooling demands.|A recipe benefits from residual heat.
+Silent Bargain|Use only visible offers to discover which terms a character values.|Each refusal removes a bargaining chip.
+Council Seats|Build a coalition that can pass two incompatible-looking proposals.|A member supports only one vote.
+Peace Dinner|Arrange a meal where each guest meets a necessary intermediary.|Some guests cannot share a table.
+Better Together|Bundle apparently worthless items into an offer both parties prefer.|A collection loses value when split.
+Neutral Ground|Pick a meeting place minimizing the largest travel sacrifice.|One delegation needs a private entrance.
+Shared Stage|Divide rehearsal time with the option to trade preparation for equipment.|One performance needs both teams.
+Festival Veto|Choose the order of proposals to preserve an acceptable compromise.|Each group has a single veto.
+#Language by action|symbol meanings, context cues, role changes|Teach symbols through examples. Avoid dependence on a particular natural language.
+Market Signs|Learn unfamiliar trade symbols by watching purchases and complete a new exchange.|Quantity marks change placement.
+Gesture Bridge|Direct a builder using a tiny set of demonstrated gestures.|Roles reverse halfway.
+Alien Kitchen|Infer instruction order from a chef's pictograms and assemble a requested dish.|One symbol repeats the previous action.
+Broken Phrase|Replace a missing icon so two characters complete compatible actions.|A modifier changes its neighbor.
+False Friends|Identify a sign that means different things in adjacent districts.|A courier switches dialect at a gate.
+Tiny Dictionary|Choose the smallest icon vocabulary that can direct every delivery.|A new district requires a detour.
+Phrase Loom|Combine action and target tiles to direct a crowd through sequential tasks.|The crowd remembers the last target.
+Translation Relay|Pass a symbol message through translators with different known vocabularies.|One translator can illustrate a concept.
+Story Seal|Create a short pictorial summary a witness can use to identify the correct scene.|Several scenes share the opening image.
+#Civic customs|local conventions, permitted experiments, exceptions|Provide a safe action that distinguishes plausible customs before a costly choice.
+Bell Etiquette|Observe who enters after each bell and lead a new procession.|One group follows a different custom.
+Market Day|Arrange stalls according to an unwritten neighborhood pattern inferred from examples.|A festival suspends one convention.
+Gift Circle|Route symbolic gifts through the right intermediaries without returning any gift to its origin.|One gift must travel in a pair.
+Greeting Game|Create a route that respects each district's entry ritual.|Visiting one district changes the next greeting.
+Festival Colors|Assign marked lantern patterns to signal invitations without causing a false assembly.|Some patterns are reserved at dusk.
+Street Theatre|Select audience volunteers who can legally exchange stage roles.|One role requires an introduction.
+House Rules|Infer a host's seating convention from example dinners, then seat newcomers.|Two guests arrive as a pair.
+Crossing Manners|Choose a visible right-of-way convention that prevents indecisive crowds from stalling.|Tourists copy local demonstrations.
+Borrowed Names|Track offices as ceremonial titles pass between people.|The holder of a title inherits a task.
+#Care and company|explicit fictional requests, support capacity, travel|Success follows stated needs. Never infer anything about the player from mood or identity.
+Quiet Bench|Design a park giving each resident their requested combination of company and quiet.|A busy event changes sound.
+Familiar Face|Assign traveling companions so hesitant crews can complete new routes.|A companion must return by dusk.
+Rest Day|Schedule breaks to prevent a small volunteer team from becoming exhausted.|One activity restores two people.
+Wish Tree|Fulfill linked requests where granting one creates a gift for someone else.|A request has two acceptable outcomes.
+Letter Home|Route messages so travelers receive news at moments when they can act.|A traveler changes destination.
+Garden Gathering|Invite guests in an order that lets shy fictional visitors meet a friend first.|A familiar visitor arrives late.
+Festival Calm|Allocate calm spaces to keep competing procession groups comfortable.|An unused stage becomes a shelter.
+Welcome Wagon|Match newcomers with guides whose public skills cover their first tasks.|A guide can introduce a second guide.
+Shared Burden|Rotate difficult duties while honoring each helper's stated limits.|Some duties can be split.
+#Information design|attention limits, different perspectives, public signs|Check the action taken by each intended audience, including an unfamiliar reader.
+Wayfinder|Redraw a transit diagram so visitors make the fewest mistaken transfers.|A simple line hides a long walk.
+Small Print|Pick which facts fit on a tiny display without misleading an arriving crew.|A deadline changes after printing.
+Map of Many|Design a shared sign that works from opposite approaches.|One entrance is elevated.
+Invisible Queue|Reveal enough waiting-time information to balance two crowded lines.|Everyone reacts simultaneously.
+Lost Context|Restore missing captions to prevent an archive image being misread.|Two pictures share a subject.
+Rumor Brake|Position fact-check desks to correct stale news before it spreads.|A bridge opens a new route.
+Signal Budget|Choose when to interrupt workers with alerts without drowning out emergencies.|Repeated alerts lower attention.
+Museum Trail|Order exhibits so visitors understand later objects using only earlier demonstrations.|Some visitors enter halfway.
+Meeting Notes|Summarize a vote with a small set of marks that preserves each binding commitment.|Two promises share a deadline.
+#Social deduction|fictional roles, truthful observations, public action logs|Every inference has an evidence trail. Do not require persuasion outside the game.
+Masquerade|Identify hidden roles from which doors opened for each masked guest.|Guests exchange masks once.
+Unseen Partner|Find the two characters secretly coordinating by comparing their legal moves.|An independent player copies one move.
+Missing Vote|Reconstruct an anonymous vote from how different districts implemented it.|A district abstains.
+Watch Rotation|Discover a gap in an apparently complete patrol schedule.|A guard covered a different sector.
+Secret Patron|Trace a donated object back to its patron through a network of favors.|One favor was returned early.
+Misdirected Gift|Infer the intended recipient of a mislabeled parcel by negotiating exchanges.|Two recipients seek the same wrapping.
+False Alarm|Separate mistaken alarms from a genuine event by checking dependencies.|One observer is always delayed.
+Agency Test|Design a situation that distinguishes scripted behavior from a fictional character following a goal.|A script remembers one move.
+Council Detective|Infer a hidden rule that turned individual preferences into a collective choice.|A tie triggered a special procedure.
+#Branching tales|authored story beats, character memories, commitments|Preserve multiple endings and show which observed event shaped each response.
+The Last Invitation|Choose who receives an invitation that changes the final gathering.|A guest can bring another person.
+Forgiven Debt|Decide when to release a promise so a character can help someone else.|A third party inherits the obligation.
+Two Narrators|Alternate narrators to reveal a complete story before the closing scene.|Shared events appear from different angles.
+Unsent Letter|Choose when to deliver a letter that changes what a returning friend expects.|The recipient can hear other news first.
+Town of Mirrors|Assign characters to play one another in a reenactment that changes a future decision.|A character recalls an earlier performance.
+Promise Keeper|Complete a journey while maintaining two explicit commitments that compete for time.|A recipient accepts an alternative.
+Open Ending|Arrange final scenes that support two coherent interpretations of a mystery.|One scene becomes public evidence.
+Second Chance|Revisit a conversation with a limited ability to change one earlier event.|The listener remembers the first version.
+Farewell Tour|Plan visits before leaving town so each unfinished story gets a resolution.|Resolving one story opens a final visit.

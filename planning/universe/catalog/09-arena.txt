@@ -19,7 +19,7 @@ Block and Dash|Choose a barrier and a sprint before seeing the rival's lane.|Bar
 Tandem Claim|Score by matching an ally's hidden choice without matching a rival.|Partners have different clues.
 Mirror Auction|Bid for the right to choose a rule after seeing the board.|The losing bidder takes first move.
 #Piece tactics|movement vocabularies, terrain effects, win conditions|Verify legal replies on each turn. Include repetition and draw handling.
-Borrowed Boots|Copy the last rival move to reach an otherwise inaccessible flag.|Using the copy changes its range.
+Borrowed Boots|Capture the movement pattern of a rival for one jump to an otherwise inaccessible flag.|The copied range decays each round.
 Shapeshift Court|Change roles by landing on marked transformation tiles.|A role can exist only once.
 Royal Shelter|Escort a slow crown through shifting zones of control.|Defenders exchange positions.
 Long Jump|Leap over a growing line of pieces to occupy the far end.|Every leap removes a foothold.
@@ -67,7 +67,7 @@ Crowd Favorite|Assign spotlight time to satisfy different supporter groups while
 Two Fronts|Split a team between simultaneous contests with different scoring conditions.|An athlete can transfer at halftime.
 Coach's Board|Issue conditional responses to an autonomous team before kickoff.|One command triggers a cooldown.
 Final Reserve|Hold one unrevealed specialist to counter a late formation change.|Bench space reduces the starting squad.
-Shadow Team|Rotate opponents' visible roles into your own plan after each round.|One role remains fixed.
+Shadow Team|Recruit one rival ability after every exchange and build a team that survives losing its founding role.|Rivals choose the ability you surrender.
 #Board manipulation|movable terrain, shifting objectives, shared tools|Require at least two ways to contest a changed board.
 Tilted Field|Tip the arena to slide loose pieces toward personal goals.|Each tilt hands control to the opponent.
 Rotating Districts|Turn a district underneath both teams to change the scoring line.|A landmark stays fixed.

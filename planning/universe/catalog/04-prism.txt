@@ -81,9 +81,9 @@ Crystal Parade|Choose a sequence of viewing platforms revealing a hidden animati
 #Afterglow|exposure time, fading paths, light storage|Check persistence on each frame and provide a static timing strip.
 Light Graffiti|Draw with a fading brush so every stroke peaks together.|Wide strokes fade slowly.
 Lantern Relay|Transfer brightness between crystals before each one goes dark.|A transfer costs one beat.
-Ghost Path|Memorize a briefly revealed route and walk it from the opposite end.|One landmark changes position.
+Ghost Path|Budget snapshots of a vanishing route, then walk it from the opposite end using only your chosen images.|One landmark changes position.
 Exposure Stack|Combine short exposures into one image without washing out bright features.|A subject moves between frames.
-Sunprint|Arrange masks in sequence to bake a target shade gradient.|The surface darkens twice as fast at edges.
+Sunprint|Apply masks in sequence to make bands of deep and pale color on a light-sensitive sheet.|Edges darken twice as fast.
 Flash Vault|Capture a moving silhouette at the instant it fills a stencil.|Two shutters fire at a fixed interval.
 Fading Steps|Time your crossing over tiles that exist only while glowing.|Footprints rekindle nearby tiles.
 Glow Debt|Borrow light from future turns to power an early door.|Future demand rises with each loan.

@@ -1,0 +1,100 @@
+#Time loops|cycle length, retained objects, reset rules|Simulate through the reset. Never erase a fact advertised as permanent.
+Borrowed Minute|Record a helper holding a switch, then cross while the recording plays.|The switch needs two separate presses.
+Groundhog Library|Move one permanent object each loop until a blocked exit opens.|Moving the object changes the next start.
+Loop Gardener|Plant objects that mature over repeated versions of the same day.|Only watered plants survive a reset.
+Clock Chase|Catch a repeating messenger by reaching a later point in its routine first.|It pauses when observed.
+Lifetime Pass|Choose one ability to carry across short lives to reach a distant room.|One ability can be split into two weaker ones.
+Cyclic Courier|Deliver a parcel to your past self without ever duplicating it.|A handoff window closes early.
+Dinner Twice|Serve several incompatible requests by replaying a single dinner from different roles.|A shared plate persists between loops.
+First and Last|Finish a repeating performance in the exact pose that starts it.|A prop is consumed midway.
+Broken Reset|Identify which room fails to reset and exploit its accumulated changes.|The faulty room moves between chapters.
+#Time direction|reversible tracks, asymmetric events, collision points|Mark irreversible actions in advance and verify both temporal directions.
+Reverse Museum|Reconstruct a broken exhibit by playing selected events backward.|One fragment remains in forward time.
+Upstream Clock|Guide a forward traveler past objects moving backward through their histories.|Two clocks briefly agree.
+Hourglass Swap|Invert time for one region to let a rising platform meet a falling one.|The boundary moves with the platform.
+Backwards Builder|Disassemble a structure so the reversed film shows a valid construction.|Tools disappear after their last use.
+Mirror Deadline|Schedule tasks whose costs are paid in reverse order.|A final task refunds an earlier expense.
+Contrary Conveyor|Reverse selected belt histories to return mislabeled packages to origin.|Packages remember previous collisions.
+Time Lock|Choose which irreversible changes must occur before rewinding a corridor.|One door records every opening.
+Unspill|Catch scattered drops by reversing a splash around stationary obstacles.|The container never moves backward.
+Reverse Detective|Find the event that cannot be explained when the scene runs backward.|A hidden cut changes chronology.
+#Echo choreography|recording slots, offsets, interaction rules|Ensure echoes can be understood as past choices and verify a combined trace.
+One Person Band|Layer recorded actions to operate several instruments during one performance.|A layer can erase another.
+Ghost Ladder|Climb platforms held up momentarily by your earlier footsteps.|Your recording cannot see new platforms.
+Twin Painters|Paint complementary regions with an echo following your path at a delay.|Crossing wet paint erases it.
+Echo Baseball|Throw yourself a ball and switch roles to catch it.|The catch platform keeps moving.
+Memory Courier|Send a recorded runner across a field carrying a message you write later.|The runner stops only at remembered marks.
+Chorus of Doors|Time the arrival of independent recorded helpers at a sequence of locks.|One helper must leave its post early.
+Mirror Chase|Outrun your fastest earlier route by changing one feature of the terrain.|The ghost retains the old terrain.
+Borrow a Gesture|Choose a short segment of an old action strip to run a new mechanism.|The segment wraps at its end.
+Echo Market|Trade with copies of your past offers to assemble a collection.|A previous offer consumes real stock.
+#Clock rates|local speeds, frozen regions, synchronization costs|Publish relative rates and verify contact only at shared instants.
+Slow Room|Slide a slow-time bubble over a rolling object to make two arrivals coincide.|A second object crosses the bubble.
+Still Life|Freeze falling objects into temporary stepping stones.|Frozen objects thaw in arrival order.
+Age Machine|Age selected materials until they gain the properties needed for a repair.|Aging affects neighboring materials.
+Minute Miner|Extract spare time from slow rooms to fund action in fast rooms.|Rooms charge interest.
+Time Painter|Paint fields of different speeds so a flock reaches a shared finish.|Paint fades from the center.
+Stopped Clock|Choose a single object that must continue moving when the world pauses.|Its momentum wakes nearby objects.
+Fast Forward|Accelerate construction between two fragile stages without exceeding a weather window.|An inspection briefly stops work.
+Clock Islands|Coordinate actions in rooms whose days have different lengths.|A neighboring room runs in bursts.
+Time Skater|Carry speed accumulated in a fast region into a slow leap.|Only the skater crosses the boundary.
+#Branch editing|alternative events, merge conditions, fixed history|Require consistent ancestry and preserve all protected events after a merge.
+Forked Key|Split history so different versions of a key unlock two doors before merging.|Both versions must finish at one location.
+Best of Both|Choose one surviving feature from each timeline to restore a damaged workshop.|Features may have mutually exclusive causes.
+Butterfly Clerk|Change one early decision to prevent the largest number of later failures.|Protect a seemingly unrelated event.
+Counterfactual City|Remove a public decision and reconstruct which buildings would still exist.|Some buildings have backup patrons.
+Many Paths Home|Keep multiple future routes viable until a hidden destination is revealed.|One branch closes per step.
+Timeline Surgeon|Splice two event strips at a matching state to reach a new ending.|An inventory mismatch prevents a splice.
+Parallel Inventors|Give different research tasks to parallel workshops and combine their compatible results.|Shared equipment exists only once.
+History Auction|Spend a limited budget undoing the events with the greatest future cost.|Undoing a cause also removes its benefits.
+Echo Witness|Select evidence that distinguishes two nearly identical histories.|One witness can see across branches.
+#Causal puzzles|event chains, switches, delayed triggers|Detect circular dependencies and require a reachable initiating event.
+First Domino|Choose the smallest set of starting actions that wakes the whole archive.|An action can suppress its neighbor.
+Paradox Post|Arrange deliveries whose contents explain why they were sent.|One letter must originate outside the loop.
+Locked Before|Open doors in an order where each key appears after it is needed.|One key can be borrowed from tomorrow.
+Cause and Cover|Create an event while removing its unwanted side effects through earlier preparations.|A side effect enables another task.
+Ancestry Tree|Connect artifacts to predecessors without contradicting their production dates.|One artifact has two parents.
+False Cause|Run harmless miniature interventions to identify which lever actually controls a machine.|Another lever usually moves with it.
+Trigger Vault|Set the order in which pending actions fire to preserve a fragile item.|Two actions share a trigger.
+What If Machine|Choose one experiment that distinguishes the most candidate world rules.|Some predictions coincide after a delay.
+Boundary Clock|Place barriers that let the effect of one event reach only chosen descendants.|Some causal paths bypass barriers.
+#Memory editing|capacity, forgetting order, external notes|Make forgotten information and its costs visible. Verify an achievable recall strategy.
+Pocket Memory|Choose which observations to retain before crossing into a new chamber.|Long observations occupy extra space.
+Mnemonic Trail|Leave physical markers so a later traveler can recover a route.|Some marks are visible only from behind.
+Recall Ladder|Retrieve nested memories in an order that preserves their shared cues.|One cue expires on use.
+Memory Tax|Pay for each hint by giving up a previously learned ability.|Lost abilities leave behind a trace.
+Borrowed Eyes|Exchange a character's remembered view with your own to reveal hidden links.|The two viewpoints use opposite orientations.
+Selective Forgetting|Erase a routine that causes an automaton to repeat a mistake.|A useful habit shares its first steps.
+Mnemonic Orchard|Arrange clues so remembering one reveals the next with minimal prompts.|The recall chain must work in reverse.
+Archive Compression|Replace repeated memories with short references while preserving every playable event.|One reference may point to another.
+Dream Inventory|Choose which objects remain real on waking to complete a daytime task.|Objects cast shadows before they materialize.
+#Temporal archaeology|artifact layers, decay traces, recurring disasters|Preserve a consistent timeline with uncertainty marked where ordering is ambiguous.
+Dust Calendar|Date a hidden closure from layers of deposits on a doorway.|A storm stripped one layer.
+Ruins in Bloom|Reconstruct a vanished path from the ages of trees growing over it.|A garden was replanted.
+Lost Restoration|Distinguish original masonry from later repairs by tracing tool marks.|Repairers reused old stones.
+Hourglass Beach|Recover an ancient shoreline using two partial maps from different eras.|The land shifted sideways.
+Fossil Clock|Place fictional creature traces into a sequence of changing habitats.|One trace persists across eras.
+Patina Puzzle|Arrange objects in the positions that explain their patterns of wear.|A shelf moved once.
+Melted Seal|Infer which package was opened first from layered wax impressions.|A seal was pressed twice.
+Archive Flood|Choose which historical layer to expose without destroying a deeper clue.|Water reveals ink and erases chalk.
+Vanished Festival|Rebuild a seasonal celebration from the placement of temporary structures.|One structure belonged to a different year.
+#Deadline economies|task durations, expiring benefits, shared moments|Resolve costs and releases in published order and check every promised deadline.
+Minute Exchange|Trade long blocks of future time for short immediate actions.|A deadline moves after each trade.
+Shadow Overtime|Schedule a task so its preparation happens during another task's shadow.|Preparation can be interrupted once.
+Restoration Rush|Choose which repairs to finish before a museum opens in stages.|Completed exhibits attract new visitors.
+Hourglass Bank|Store unused turns in containers that drain at different rates.|Moving a container spills time.
+Calendar Tetris|Fit irregular multi-day projects onto a calendar with shared equipment.|Some projects must straddle a holiday.
+Early Bird|Start projects before all requirements are known while limiting wasted effort.|A requirement becomes optional.
+Last Appointment|Negotiate shared meeting places on opposite sides of a river so a traveler can reach one fixed finale.|Participants can trade venues.
+Queue Curator|Reorder aging requests before their value decays past a threshold.|Serving one request refreshes a related one.
+One More Day|Decide whether to end a run now or spend a day improving one unfinished promise.|A completed task may deteriorate.
+#Recorded worlds|replay lengths, reusable objects, time markers|Reconstruct both the original and the intervention with the correct rules.
+Moving Photograph|Freeze a recorded scene at the moment it forms a traversable path.|Only one object remains live.
+Recorder's Cut|Remove redundant actions while keeping all visible outcomes identical.|A pause carries information.
+Past as Terrain|Walk across solid traces left by a prior journey without crossing its active traveler.|Traces dissolve from the start.
+Bookmark Leap|Place a return point whose restored position bypasses a later obstruction.|Inventory stays in the present.
+Witness Reel|Choose camera cuts that show every consequential action in a short recap.|One camera misses the ending.
+Replay Jury|Locate the earliest choice that can change a final outcome by trying alternatives.|An early divergence may later rejoin.
+Time Capsule|Select contents that a later player can combine with an unknown starting kit.|One item changes during storage.
+Moving Map|Steer a live marker across a map replaying its own past geography.|Landmarks update at different speeds.
+Curtain of Years|Slide a boundary between two recorded eras so a traveler can complete a crossing.|The boundary can never move backward.

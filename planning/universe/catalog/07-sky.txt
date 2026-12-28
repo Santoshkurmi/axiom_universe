@@ -30,7 +30,7 @@ Rotor Skip|Bounce an airboard off fan currents to chain aerial flips.|Each fan s
 Mirror Show|Fly the missing half of a synchronized aerial routine.|The symmetry axis changes.
 #Precision landings|landing footprints, weight shift, surface response|Allow a visible margin in position and speed. Keep precision training repeatable.
 Rooftop Mail|Release parcels so their separate parachutes land on matching roofs.|Canopies open at different heights.
-Runway Puzzle|Adjust flap settings to stop within a short marked strip.|A tailwind starts after touchdown.
+Runway Puzzle|Touch down on alternate wheels to cross damaged runway strips without losing balance.|A crosswind changes which wheel lands first.
 Nest Landing|Fold wings at the right altitude to slip through a narrow nest opening.|The opening sways.
 Balloon Dock|Catch a hanging anchor with minimal sideways swing.|An anchored balloon pulls back.
 Leaf Hopper|Land on successive floating leaves without tipping them.|Every leaf has a different balance point.
