@@ -195,3 +195,118 @@ async fn private_practice_is_not_a_guest_edition(pool: PgPool) {
         json!({"completed":[]})
     );
 }
+
+#[sqlx::test]
+async fn failed_unlock_rolls_back_turn_and_can_be_retried(pool: PgPool) {
+    let token = guest(&pool).await;
+    let url = start(&pool, &token, 1).await;
+    let moves = format!("{url}/moves");
+    for (i, dir) in ["north", "east", "east"].into_iter().enumerate() {
+        assert_eq!(
+            request(&pool, &token, Method::POST, &moves, order(i as u8, dir))
+                .await
+                .0,
+            200
+        );
+    }
+    // Fail the last statement, after both the history and action insert.
+    sqlx::query("ALTER TABLE completions ADD CONSTRAINT simulate_failure CHECK (false)")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let last = order(3, "north");
+    let (code, failure) = request(&pool, &token, Method::POST, &moves, last.clone()).await;
+    assert_eq!(code, 503);
+    assert_eq!(failure, json!({"error":"storage_unavailable"}));
+    let (_, before) = request(&pool, &token, Method::GET, &url, Value::Null).await;
+    assert_eq!(before["revision"], 3);
+    sqlx::query("ALTER TABLE completions DROP CONSTRAINT simulate_failure")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let (code, won) = request(&pool, &token, Method::POST, &moves, last.clone()).await;
+    assert_eq!(code, 200);
+    assert_eq!(won["view"]["frames"][4]["outcome"], "rescued");
+    assert_eq!(
+        request(&pool, &token, Method::POST, &moves, last).await.1,
+        won
+    );
+    let (_, after) = request(&pool, &token, Method::GET, "/v1/progress", Value::Null).await;
+    assert_eq!(after, json!({"completed":[1]}));
+}
+
+#[sqlx::test]
+async fn unsupported_edition_pauses_and_expiry_removes_access(pool: PgPool) {
+    let token = guest(&pool).await;
+    let url = start(&pool, &token, 1).await;
+    sqlx::query("UPDATE attempts SET history = jsonb_set(history, '{edition}', '999')")
+        .execute(&pool)
+        .await
+        .unwrap();
+    assert_eq!(
+        request(&pool, &token, Method::GET, &url, Value::Null)
+            .await
+            .0,
+        503
+    );
+    assert_eq!(
+        request(
+            &pool,
+            &token,
+            Method::POST,
+            &format!("{url}/moves"),
+            order(0, "north")
+        )
+        .await
+        .0,
+        503
+    );
+    let revision: i16 = sqlx::query_scalar("SELECT revision FROM attempts")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(revision, 0);
+    sqlx::query("UPDATE guests SET expires_at = now() - interval '1 minute'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    assert_eq!(
+        request(&pool, &token, Method::GET, &url, Value::Null)
+            .await
+            .0,
+        401
+    );
+    let next = guest(&pool).await;
+    assert_ne!(token, next);
+    let remaining: i64 = sqlx::query_scalar("SELECT count(*) FROM attempts")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(remaining, 0);
+}
+
+#[sqlx::test]
+async fn new_guest_limit_preserves_existing_attempts(pool: PgPool) {
+    let token = guest(&pool).await;
+    let url = start(&pool, &token, 1).await;
+    for i in 0..99 {
+        sqlx::query("INSERT INTO guests (id,token_hash) VALUES ($1,$2)")
+            .bind(Uuid::new_v4())
+            .bind(vec![i as u8; 32])
+            .execute(&pool)
+            .await
+            .unwrap();
+    }
+    assert_eq!(
+        request(&pool, "", Method::POST, "/v1/guests", Value::Null)
+            .await
+            .0,
+        429
+    );
+    assert_eq!(
+        request(&pool, &token, Method::GET, &url, Value::Null)
+            .await
+            .0,
+        200
+    );
+}

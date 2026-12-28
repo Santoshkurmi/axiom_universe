@@ -32,8 +32,9 @@ class ControlsTest {
             override fun clear() { data = null }
         }
         val model = WakeModel(app, LocalPlay(store))
+        var motionSaved = false
         compose.setContent {
-            MaterialTheme { Box(Modifier.width(320.dp)) { Wake(model) } }
+            MaterialTheme { Box(Modifier.width(320.dp)) { Wake(model, onMotionPref = { motionSaved = it }) } }
         }
         await("Two lights")
         tap("North")
@@ -49,6 +50,7 @@ class ControlsTest {
         compose.onNodeWithText("1 / 6").assertExists()
         tap("Routes")
         compose.onNode(isToggleable()).performScrollTo().performClick().assertIsOn()
+        compose.runOnIdle { check(motionSaved) }
         compose.onNodeWithText("Back to water").performClick()
         tap("Map")
         compose.onNodeWithText("Station map").assertExists()

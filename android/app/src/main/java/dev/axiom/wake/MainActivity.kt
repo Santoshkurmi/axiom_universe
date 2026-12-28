@@ -1,6 +1,7 @@
 package dev.axiom.wake
 
 import android.os.Bundle
+import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -28,12 +29,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val prefs = getSharedPreferences("display", Context.MODE_PRIVATE)
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(
                 primary = Mint, onPrimary = Ink, secondary = Copper, onSecondary = Ink,
                 background = Ink, onBackground = Ivory, surface = Ink, onSurface = Ivory,
                 surfaceContainerHigh = Water, onSurfaceVariant = Mist,
-            )) { Wake() }
+            )) {
+                Wake(initialReduced = prefs.getBoolean("reduceMotion", false), onMotionPref = {
+                    prefs.edit().putBoolean("reduceMotion", it).apply()
+                })
+            }
         }
     }
 }
@@ -41,11 +47,15 @@ class MainActivity : ComponentActivity() {
 private enum class Sheet { Routes, Chart, Reset, Restart, DeleteGuest, Pontoon }
 
 @Composable
-internal fun Wake(model: WakeModel = viewModel()) {
+internal fun Wake(
+    model: WakeModel = viewModel(),
+    initialReduced: Boolean = false,
+    onMotionPref: (Boolean) -> Unit = {},
+) {
     val state by model.state.collectAsStateWithLifecycle()
     val board = state.board
     var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
-    var reduced by rememberSaveable { mutableStateOf(false) }
+    var reduced by rememberSaveable { mutableStateOf(initialReduced) }
     var inspected by remember(board?.level, board?.turn, state.review) { mutableStateOf<Int?>(null) }
     BackHandler(enabled = sheet == null && (state.review != null || state.selection != null)) {
         if (state.review != null) model.inspect(null) else model.select(null)
@@ -72,9 +82,9 @@ internal fun Wake(model: WakeModel = viewModel()) {
                 val turn = state.review ?: board.turn
                 val wide = maxWidth >= 660.dp && maxHeight >= 300.dp
                 val side = if (wide) minOf(maxWidth * .48f, maxHeight - 16.dp, 540.dp)
-                    else minOf(maxWidth, (maxHeight - 336.dp).coerceAtLeast(232.dp), 430.dp)
+                    else minOf(maxWidth, (maxHeight - 376.dp).coerceAtLeast(232.dp), 430.dp)
                 val map: @Composable () -> Unit = {
-                    Harbor(board, turn, !reduced && state.review == null, state.selection,
+                    Harbor(board, turn, !reduced && state.justMoved && state.review == null, state.selection,
                         onSwipe = { model.select(it) }, onInspect = { inspected = it }, Modifier.width(side))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -85,6 +95,12 @@ internal fun Wake(model: WakeModel = viewModel()) {
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val frame = board.frames[turn]
                         Heading(board, turn, state.review != null, state.online, { sheet = Sheet.Routes }, { sheet = Sheet.Chart })
+                        val restored = if (state.online) state.remote?.completed?.contains(board.level) == true
+                            else state.game?.book?.best?.containsKey(board.level) == true
+                        val lit = frame.outcome == Outcome.Rescued
+                        if (!wide && maxHeight >= 650.dp && board.recording == null) {
+                            Station(lit || restored, lit && !reduced && state.justMoved)
+                        }
                         Objectives(board, frame)
                         board.recording?.let { orders ->
                             Text("Studio tug   " + orders.joinToString("  ") { it.symbol }, color = Lamp)
@@ -135,7 +151,10 @@ internal fun Wake(model: WakeModel = viewModel()) {
 
     val close = { sheet = null }
     when (sheet) {
-        Sheet.Routes -> Routes(state, reduced, { reduced = it }, close, model) { sheet = Sheet.DeleteGuest }
+        Sheet.Routes -> Routes(state, reduced, {
+            reduced = it
+            onMotionPref(it)
+        }, close, model) { sheet = Sheet.DeleteGuest }
         Sheet.Pontoon -> if (board != null) Pontoon(board, close, model::place)
         Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes your online attempts and progress. Local rescues stay on this phone.", close) {
             model.deleteGuest()

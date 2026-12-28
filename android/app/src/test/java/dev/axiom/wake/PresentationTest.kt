@@ -25,6 +25,7 @@ class PresentationTest {
         assertNull(review.selection)
         assertEquals(review, review.select(Direction.North))
         assertTrue(review.inspect(null).canChoose)
+        assertFalse(state.copy(justMoved = true).inspect(0).inspect(null).justMoved)
         assertFalse(chosen.copy(busy = true).canChoose)
         assertFalse(PlayState().canChoose)
     }

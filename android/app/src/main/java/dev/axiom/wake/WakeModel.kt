@@ -19,6 +19,7 @@ data class PlayState(
     val selection: Direction? = null,
     val review: Int? = null,
     val busy: Boolean = false,
+    val justMoved: Boolean = false,
     val error: String? = null,
 ) {
     val board get() = if (online) remote?.receipt?.view else preview?.board ?: game?.board
@@ -33,7 +34,7 @@ data class PlayState(
     fun inspect(turn: Int?): PlayState {
         val visible = board ?: return this
         if (busy || (turn != null && turn !in visible.frames.indices)) return this
-        return copy(review = turn, selection = null, preview = if (turn == null) null else preview)
+        return copy(review = turn, selection = null, justMoved = false, preview = if (turn == null) null else preview)
     }
 }
 
@@ -51,13 +52,13 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
 
     init { resume() }
 
-    private fun update(operation: () -> LocalGame) {
+    private fun update(move: Boolean = false, operation: () -> LocalGame) {
         val before = current.value
         if (before.busy) return
         current.value = before.copy(busy = true, error = null)
         viewModelScope.launch {
             try {
-                current.value = PlayState(game = withContext(Dispatchers.IO) { operation() })
+                current.value = PlayState(game = withContext(Dispatchers.IO) { operation() }, justMoved = move)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -68,7 +69,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         }
     }
 
-    private fun connected(operation: () -> OnlineGame?) {
+    private fun connected(move: Boolean = false, operation: () -> OnlineGame?) {
         val before = current.value
         if (before.busy) return
         val pending = before.copy(preview = null, online = true, busy = true, selection = null, review = null, error = null)
@@ -76,7 +77,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         viewModelScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) { operation() }
-                current.value = PlayState(game = before.game, online = result != null, remote = result)
+                current.value = PlayState(game = before.game, online = result != null, remote = result, justMoved = move)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -116,8 +117,8 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         val game = state.game ?: return
         if (!state.canChoose) return
         val remote = state.remote
-        if (state.online && remote != null) connected { network.play(remote, selection) }
-        else if (!state.online) update { local.play(game.book, selection) }
+        if (state.online && remote != null) connected(move = true) { network.play(remote, selection) }
+        else if (!state.online) update(move = true) { local.play(game.book, selection) }
     }
 
     fun place(cell: Int?) {
@@ -139,7 +140,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         viewModelScope.launch {
             current.value = try {
                 val preview = withContext(Dispatchers.IO) { local.preview(save) }
-                before.copy(preview = preview, review = 0, selection = null)
+                before.copy(preview = preview, review = 0, selection = null, justMoved = false)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

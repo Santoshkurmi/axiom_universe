@@ -38,3 +38,4 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 - Phase 6 compiled the opt-in Android guest client and test sources. Debug defaults to loopback. No network session, test execution or deployment. A redundant Kotlin safe call remains for cleanup.
 - Phase 7 added local generated practice, saved branches, personal-best and passenger replays. Rust built and test sources type-checked. The Android changes and removal of the phase 6 warning await the next serial compile while the PC is under memory pressure. No tests run.
 - Phase 7b added the offline studio tug from the [first season](../design/first-season.md). No user recordings or social publishing. Rust and Android compilation deferred to phase 8 while another build uses the available RAM. No tests run.
+- Phase 7c added a station departure, reduced-motion preference and database failure, admission and expiry cases. Deferred compilation to the serial review pass. No tests run.
