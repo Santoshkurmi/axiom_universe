@@ -1,6 +1,6 @@
 # Connected guest service
 
-The service is a private development build. It issues the twelve teaching rescues only. There are no ranked boards, account linking or public sharing endpoints.
+The service is a private development build. It issues the twelve teaching rescues and weekly features only. There are no ranked boards, account linking or public sharing endpoints.
 
 ## Setup
 

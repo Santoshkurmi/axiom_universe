@@ -13,12 +13,13 @@ class MirrorBridgeTest {
         }
         val game = MatchStore(store, randomSeed = { 0 })
         var state = game.advance()
-        val opening = state.current!!.board
+        val opening = requireNotNull(state.current).board
         for ((n, route) in listOf("NEEN", "NWES", "NNENE", "EENNWE", "NWES", "NENNNSE").withIndex()) {
             assertTrue(state.results.isEmpty())
-            assertEquals(n / 3 + 1, state.current!!.player)
-            assertEquals(n % 3 + 1, state.current!!.round)
-            if (n == 3) assertEquals(opening, state.current!!.board)
+            val seat = requireNotNull(state.current)
+            assertEquals(n / 3 + 1, seat.player)
+            assertEquals(n % 3 + 1, seat.round)
+            if (n == 3) assertEquals(opening, seat.board)
             for (letter in route) {
                 state = game.advance(Direction.entries.single { it.label.first() == letter })
                 assertEquals(state, MatchStore(store).advance())

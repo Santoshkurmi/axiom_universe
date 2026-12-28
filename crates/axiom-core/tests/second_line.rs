@@ -82,3 +82,22 @@ fn fare_changes_after_exactly_two_accepted_moves() {
     assert_eq!(last.current().outcome, Rescued);
     assert_eq!(last.current().response, Some(West));
 }
+
+#[test]
+fn maintenance_bay_hides_the_direction_of_an_ambiguous_stop() {
+    let mut right = Record::new(9, 0).unwrap();
+    let mut left = Record::new(9, 1).unwrap();
+    for order in [North, South] {
+        let a = right.play(order).unwrap();
+        let b = left.play(order).unwrap();
+        assert_eq!(a, b);
+        assert!(a.current().blocked);
+        assert_eq!(a.current().response, None);
+        assert_eq!(
+            serde_json::to_value(a).unwrap(),
+            serde_json::to_value(b).unwrap()
+        );
+    }
+    // A genuine probe separates the observations.
+    assert_ne!(right.play(East), left.play(East));
+}

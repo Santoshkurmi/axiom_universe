@@ -40,7 +40,12 @@ fun Board.event(turn: Int): String {
         14 -> "Turn right twice, then left twice. The ring starts on its pad."
         else -> "Bring both craft home together."
     }
-    val contact = if (f.response == null) "waiting for its first order" else if (f.blocked) "blocked ${f.response.wire}" else "${f.response.wire} to ${f.sentinel.cell()}"
+    val contact = when {
+        f.blocked && f.response == null -> "stopped at ${f.sentinel.cell()}. Both sides are blocked"
+        f.response == null -> "waiting for its first order"
+        f.blocked -> "blocked ${f.response.wire}"
+        else -> "${f.response.wire} to ${f.sentinel.cell()}"
+    }
     return "Skiff ${f.direction?.wire} to ${f.skiff.cell()}. ${companionName.replaceFirstChar { it.uppercase() }} $contact." +
         when {
             f.outcome == Outcome.Collision -> " Collision."

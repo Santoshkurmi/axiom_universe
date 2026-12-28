@@ -9,12 +9,16 @@
 | Suite | Checks written |
 |---|---|
 | [Rules](../crates/axiom-core/tests/rescues.rs) and core module tests | Published solutions, optional passenger, both hidden laws, wall and boundary behavior, collision, swap, terminal moves, invalid edition and replay |
-| [Practice](../crates/axiom-core/src/practice.rs) | Bounded, reproducible boards and independent traversal through legal turns, proving the pier is required on tested samples |
+| [Second line](../crates/axiom-core/tests/second_line.rs) | Hidden directions, entry into a vacated cell, projected track, delayed order, pass-through and return switch |
+| [Atlas](../crates/axiom-core/src/atlas.rs) | Evidence only on successful runs, pier versus boundary, replay turn indexes |
+| [Last Train](../crates/axiom-core/tests/train.rs) | Ticket choices, surge timing, fitted brace, surface route and terminal priorities |
+| [Friendly series](../crates/axiom-core/src/mirror.rs) | Matching conditions, turn order, no partial score, half-points and first divergence |
+| [Practice](../crates/axiom-core/src/practice.rs) | Bounded, reproducible boards and independent traversal through legal turns, checking whether every shortest win uses the pier |
 | [Echo](../crates/axiom-core/tests/echo.rs) | Recorded orders, occupied pontoon cells, basic gate, full ending and no-pontoon miss |
 | [Android bridge](../crates/axiom-android/src/lib.rs) | Invalid payloads and saves, replay and continuation |
-| [Guest API](../server/tests/guest.rs) | Cross-guest access, deletion, expiry, changed requests, duplicates, concurrent writers, failed settlement rollback, guest capacity and unsupported history |
-| [JVM tests](../android/app/src/test/java/dev/axiom/wake) | Save failure, branch records, presentation state, swipes, retry recovery, rejected origins and online isolation |
-| [Android device tests](../android/app/src/androidTest/java/dev/axiom/wake) | Native calls, process-style reload, alternate laws, tug, practice, narrow screen, reduced motion, explicit confirmation and review |
+| [Guest API](../server/tests/guest.rs) | Cross-guest access, deletion, expiry, changed requests, duplicates, concurrent writers, failed settlement rollback, guest capacity, unsupported history, week pinning and route isolation |
+| [JVM tests](../android/app/src/test/java/dev/axiom/wake) | Save failure, branch records, presentation state, swipes, retry recovery, rejected origins, Atlas upgrade, route switching, ticket forks, score validation and online isolation |
+| [Android device tests](../android/app/src/androidTest/java/dev/axiom/wake) | Native calls, process-style reload, alternate laws, tug, practice, narrow screen, reduced motion, explicit confirmation, review, expedition endings, matched game restores and turn cover |
 
 After the owner is ready to run tests, use one suite at a time. The server suite requires a disposable PostgreSQL cluster and a role with create-database permissions. Set `DATABASE_URL` to the isolated test environment only. Device tests require a dedicated test device or emulator.
 
@@ -34,5 +38,10 @@ cd android
 4. Use a private development service and synthetic guests. Interrupt a move after the database commit but before receipt. Play separately offline. Reconnect, verify the exact receipt and ensure only one beat and at most one completion were recorded. Repeat for terminal moves and concurrent resumes.
 5. Confirm an unreachable service leaves local play available. Delete the guest and verify removal of its stored attempts without changing local records. Inspect traffic and logs for credentials, private seeds or unobserved events. Rehearse restoration and review cap enforcement.
 6. Inspect CPU, memory, cold start, frame delivery and accessibility on actual ARM64 hardware and a 16 KiB page-size system. Measure the service target of 95% of ordinary confirmations within one second under agreed good conditions. Record slow and failed attempts separately.
+7. Open **Two clocks**. Attempt a blocked direction before and after a valid turn. Confirm only accepted orders enter the queue. Compare the projection on **The wrong witness** with its text map. Confirm that the first turn of **The return fare** after the switch is labeled even with motion reduced.
+8. Complete **The other berth** and **Breakwater**. Reopen the Atlas examples, verify that each points to an observed pier stop, then return to an unrelated attempt. Disable suggestions and verify persistence. Check a pre-Atlas save with existing clears.
+9. Play the expedition twice with different ticket-hall choices, then use the alternate line. Leave an unfinished pump room to play a regular rescue. Reopen the expedition, verify the forecast or brace is preserved and compare the three saved endings after relaunch.
+10. On a test phone with two people, interrupt a friendly series, dismiss a replacement confirmation and try to view the score early through ordinary navigation. The cover should return on resume. Check equal conditions, scoring, first differences and the absence of individual progress changes.
+11. Switch between a regular guest attempt and a featured attempt on the same station. Repeat across a simulated UTC week boundary on an isolated service. Confirm the earlier week stays pinned, stale starts are rejected and an acknowledged weekly win remains visible after restart.
 
 Until these checks and the applicable integrity and player-study gates are complete, this remains a private development build. The full product roadmap contains further decisions about accounts, publication, competition and player safety.

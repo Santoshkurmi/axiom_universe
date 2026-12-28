@@ -73,8 +73,9 @@ data class Board(
         frames.forEachIndexed { i, f ->
             require(f.skiff in 0..24 && f.sentinel in 0..24)
             require((f.direction == null) == (i == 0))
-            require((f.response == null) == (i == 0 || (level == 12 && i == 1)))
-            require(!f.blocked || f.response != null)
+            val idle = i == 0 || (level == 12 && i == 1)
+            if (idle) require(f.response == null && !f.blocked)
+            else if (f.response == null) require(level == 9 && f.blocked)
             require(if (level == 11) f.projection != null && f.projection in 0..24 else f.projection == null)
             require(if (level == 12) f.queued == f.direction else f.queued == null)
             require(i == turn || f.outcome == Outcome.Active)

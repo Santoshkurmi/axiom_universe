@@ -2,7 +2,9 @@
 
 [Project](../README.md) · [Build](build.md) · [Deferred verification](verification.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
 
-The first deliverable is a playable Android rescue with two independent histories. Local play works from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
+**Latest status · Phase 14 · 28 December 2026.** The Rust server, engine, native libraries and Android debug sources compiled. All 83 test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
+
+The Android prototype has two independent histories. Local play is designed to work from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
 
 ## Engineering phases
 
@@ -42,9 +44,9 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 - Phase 7c added a station departure, reduced-motion preference and database failure, admission and expiry cases. Deferred compilation to the serial review pass. No tests run.
 - Phase 8 completed the serial compile review on 28 December 2026. The Rust workspace built and all targets type-checked. Formatting and Clippy with warnings denied passed. Both Android native libraries compiled with 16 KiB load alignment. The Android debug app, JVM test sources and Android device test sources compiled, including phases 7–7c. The final Kotlin compile used one worker and a 384 MiB Java heap. No Rust or Kotlin tests were run.
 
-## Verification handoff
+## Original phase 8 handoff
 
-There are 19 Rust test functions, 16 Kotlin JVM tests and 5 Android instrumentation tests. All 40 are unexecuted. The [compile-only script](../scripts/compile.sh) keeps test execution separate. No app was installed or launched. APK packaging, actual rendering, performance, native loading, PostgreSQL migrations and live reconnect behavior remain unverified. See [the deferred checklist](verification.md) before any pilot.
+At phase 8 the project had 19 Rust test functions, 16 Kotlin JVM tests and 5 Android instrumentation tests. All 40 were unexecuted. The [compile-only script](../scripts/compile.sh) keeps test execution separate. No app was installed or launched. APK packaging, actual rendering, performance, native loading, PostgreSQL migrations and live reconnect behavior remain unverified. See [the deferred checklist](verification.md) before any pilot.
 
 The implementation uses an app-private atomic file for bounded local histories and separate guest credentials instead of adding a local database dependency. PostgreSQL owns online progress. The service is loopback-only by default. This covers the private engineering prototype. Human review, public deployment, verified competition, user recordings, account recovery and community features remain future roadmap work.
 
@@ -65,10 +67,17 @@ These are engineering phases for private builds. They do not certify the human v
 
 - Phase 9 built twelve authored rescue IDs, including the delayed queue and projected track, and added an additive migration for connected progress. Rust workspace compilation, test source checks and Clippy passed. No SQL or tests executed.
 - Phase 10 integrated the second line on Android. Both native libraries, the debug app, JVM test code and device test code compiled serially. No tests run.
-- Phase 11 added a local Discovery Atlas, prior-save upgrade, replay anchors and optional route suggestions. Rust built, test sources type-checked and Clippy passed. Android changes await the next batched compile. No tests run.
+- Phase 11 added a local Discovery Atlas, prior-save upgrade, replay anchors and optional route suggestions. Rust built, test sources type-checked and Clippy passed. Android changes were compiled with phase 12b. No tests run.
 - Phase 12a implemented the server-owned calendar and per-station guest recovery index. Rust compilation and Clippy passed, including test code. SQL remains unexecuted.
 - Phase 12b connected the Android harbor index, resumable guest slots, weekly archive and refresh controls. The phases 11–12b Android app and test sources compiled together with a 384 MiB heap cap. No tests run.
 - Phase 13a compiled the Last Train rules, both surge timings, the long surface route and branch test sources. Both Android libraries rebuilt. No tests run.
 - Phase 13b connected expedition choices, saved endings and route replay on Android. Kotlin app and test sources compiled. No emulator or tests run.
 - Phase 13c compiled the same-device friendly match engine and native bridge. Scorecards use half-points and only appear after both sets of three rescues. Clippy passed, no tests executed.
-- Phase 13d added the Android pass-and-play cover, separate local save, scorecard and replay comparison. Compiling the Android changes is deferred to the serial review while another build uses memory. No tests run.
+- Phase 13d added the Android pass-and-play cover, separate local save, scorecard and replay comparison. Android compilation completed in phase 14 after memory pressure eased. No tests run.
+- Phase 14 hid ambiguous attempted directions in Maintenance bay across serialized observations, captions and animation. The Rust workspace built, Cargo checked all targets, Clippy passed with warnings denied, and ARM64 and x86-64 Android libraries rebuilt with 16 KiB load alignment. Gradle compiled main, JVM test and instrumentation test Kotlin sources with one worker, a 384 MiB heap cap and low scheduling priority. No tests run.
+
+## Verification boundary
+
+The current tree contains 41 Rust test functions, 33 Kotlin JVM test functions and 9 Android instrumentation tests. There is no pass or fail result for any test. No database was opened, no migrations ran, no APK was packaged and no app was installed or launched. The two additional migrations belong on a disposable development database first. Check old guest histories, the weekly calendar, native loading and the new layouts there and on dedicated test devices before any pilot.
+
+The three-stop Last Train expedition and same-device friendly series are local features. The server handles twelve teaching rescues and weekly features. Online player pairing, publishing, persistent account recovery, public rank and the remaining campaign stops are outside this private prototype.

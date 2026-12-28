@@ -4,7 +4,7 @@
 
 Working title · Implementation in progress · [Engineering plan and verification status](planning/implementation.md)
 
-The Android prototype includes six local rescues, replay branches, generated practice, a recorded tug challenge and an optional connected guest mode. The server is a private development service. Tests are written and have not been run.
+The Android prototype includes twelve rescues, replay branches, a Discovery Atlas, generated practice, a studio tug challenge, three linked Last Train stops and a same-device friendly Mirror Series. Optional guest play supports a weekly rescue and per-station resume. The server is a private development service. Tests are written and have not been run.
 
 [Compile the project](planning/build.md) · [Server setup](server/README.md) · [Verification still required](planning/verification.md)
 
@@ -51,7 +51,7 @@ No ranking for hours played, paid boosts, invite count or completion of previous
 | Decision | Document |
 |---|---|
 | What happens under the player's thumb? | [Opening turn, two solved boards and the first expedition](design/foundation.md) |
-| What does the first season actually contain? | [Six rescues, six future commissions and the echo handoff](design/first-season.md) |
+| What does the first season actually contain? | [Twelve authored rescues and the echo handoff](design/first-season.md) |
 | How do physics, mathematics, emotion and ecology become playable? | [16 domains, 10 additional directions and five scenario briefs](design/interactions.md) |
 | How do we avoid a million versions of one trick? | [Generation, solution diversity, pacing and curation](design/generation.md) |
 | What makes the interface memorable on the first and hundredth visits? | [Visual direction, screen-by-screen flow and boredom tests](design/visual-direction.md) |

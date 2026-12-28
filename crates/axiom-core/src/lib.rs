@@ -173,14 +173,22 @@ impl View {
             Active
         };
         let picked_up = prev.picked_up || (outcome != Collision && self.passenger == Some(skiff));
+        // At the maintenance bay the observer sees a stop, but cannot see an
+        // attempted direction when both the left and right exits are closed.
+        let blocked = response.is_some() && before.sentinel == sentinel;
+        let ambiguous = self.level == 9
+            && blocked
+            && [order.rotate(true), order.rotate(false)]
+                .into_iter()
+                .all(|d| d.step(before.sentinel, self.wall).is_none());
         self.frames.push(Frame {
             skiff,
             sentinel,
             picked_up,
             outcome,
             direction: Some(order),
-            response,
-            blocked: response.is_some() && before.sentinel == sentinel,
+            response: if ambiguous { None } else { response },
+            blocked,
             projection: prev
                 .projection
                 .map(|pos| order.rotate(false).step(pos, self.wall).unwrap_or(pos)),

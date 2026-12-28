@@ -34,4 +34,14 @@ class SecondLineTest {
         assertTrue(fare.notice(1)!!.contains("Clockwise"))
         assertTrue(fare.notice(2)!!.contains("counterclockwise"))
     }
+
+    @Test fun twoBlockedExitsNeverAnnounceTheSecretDirection() {
+        val b = board(Save(9, 0, listOf(Direction.North)))
+        val stop = b.current.copy(response = null, blocked = true)
+        val visible = b.copy(frames = listOf(b.frames.first(), stop)).validate()
+        assertTrue(visible.event(1).contains("Both sides"))
+        assertFalse(visible.event(1).contains("west"))
+        assertFalse(visible.event(1).contains("east"))
+        assertThrows(IllegalArgumentException::class.java) { visible.copy(level = 1).validate() }
+    }
 }
