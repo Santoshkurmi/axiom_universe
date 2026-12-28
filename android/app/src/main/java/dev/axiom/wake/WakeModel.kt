@@ -72,6 +72,10 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
 
     internal fun writeRoom(write: RoomWrite) {
         if (rooms.value?.accepts(write) != true) return
+        if (write is RoomWrite.Create && write.source != null) {
+            val source = current.value.remote?.receipt ?: return
+            if (!source.shareable() || source.attemptId != write.source) return
+        }
         inRoom { network.room(write) }
     }
 

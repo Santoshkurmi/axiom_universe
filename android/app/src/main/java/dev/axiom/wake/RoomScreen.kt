@@ -32,6 +32,7 @@ internal fun RoomScreen(
     write: (RoomWrite) -> Unit,
     exit: () -> Unit,
     cover: () -> Unit = {},
+    source: Receipt? = null,
 ) {
     // A partner may withdraw consent while the app is away. Discard the room
     // and request a fresh member-scoped list before showing details again.
@@ -75,7 +76,7 @@ internal fun RoomScreen(
                         Button(onClick = { read(RoomRead.Index) }, enabled = enabled) { Text("Reopen rooms") }
                     } else when (val page = session.page) {
                         null -> Text("Checking rooms…", color = Mist)
-                        is RoomPage.Lobby -> Lobby(page.list, enabled, read, write)
+                        is RoomPage.Lobby -> Lobby(page.list, enabled, read, write, source)
                         is RoomPage.Pending -> {
                             Text("Unconfirmed request", style = MaterialTheme.typography.headlineSmall)
                             Text(page.description, color = Lamp)
@@ -134,43 +135,56 @@ private fun WaitForPartner(room: Room, read: (RoomRead) -> Unit) {
 
 @Composable
 private fun Lobby(
-    list: RoomList, enabled: Boolean, read: (RoomRead) -> Unit, write: (RoomWrite) -> Unit,
+    list: RoomList, enabled: Boolean, read: (RoomRead) -> Unit, write: (RoomWrite) -> Unit, source: Receipt?,
 ) {
     var code by remember { mutableStateOf("") }
     val current = list.rooms.firstOrNull { !it.complete }
     Station(lit = current != null, depart = false)
-    Text("Mirror Series", style = MaterialTheme.typography.headlineMedium)
-    Text("Two phones   •   Three rescues   •   Unranked", color = Mint)
+    Text("Private rooms", style = MaterialTheme.typography.headlineMedium)
+    Text("Two phones   •   One partner   •   Unranked", color = Mint)
     if (current == null) {
-        Text("Take the same three crossings in your own time. A rescue beats a miss. If both dock, fewer moves wins. Ties split a point.")
-        Text("Both routes become visible to each other when you finish. Either person can remove the room. Invitations last up to 30 minutes, matches up to 24 hours and results up to 7 days.",
+        Text("Either player can remove a room. Invitations last up to 30 minutes, play up to 24 hours and replays up to 7 days.",
             color = Mist, style = MaterialTheme.typography.bodyMedium)
+        if (source != null && source.shareable()) {
+            OfferRoute(source, enabled, write)
+        }
+        Text("Mirror Series", color = Lamp, style = MaterialTheme.typography.titleMedium)
+        Text("Take the same three crossings in your own time. A rescue beats a miss. Fewer moves wins when both dock. Split ties. Both players see each other’s routes only after finishing.")
         Button(enabled = enabled, onClick = { write(RoomWrite.Create()) },
             modifier = Modifier.fillMaxWidth()) { Text("Create invitation") }
+        if (source?.shareable() != true) {
+            Text("To offer a tug, finish a regular guest rescue in 4–7 moves and open rooms from that crossing.",
+                style = MaterialTheme.typography.bodyMedium, color = Mist)
+        }
         HorizontalDivider()
+        val tug = code.startsWith("T")
         OutlinedTextField(value = code, enabled = enabled, singleLine = true,
             label = { Text("Invitation code") },
-            placeholder = { Text("12 letters or digits") },
+            placeholder = { Text("Code from your partner") },
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
             onValueChange = { text ->
                 val normalized = normalizedCode(text)
-                if (normalized.length <= 12) code = normalized
+                if (normalized.length <= 13) code = normalized
             },
-            supportingText = { Text("Use the code from someone you know. Letters A–F and digits 0–9.") },
+            supportingText = { Text("12 digits or A–F. Keep the T prefix for a tug.") },
             modifier = Modifier.fillMaxWidth())
+        if (tug) {
+            Text("Tug handoff", color = Lamp)
+            Text("Their recorded orders steer the tug. You place a pontoon and steer your skiff. Both of you can see your finished route, including a miss.")
+        }
         OutlinedButton(enabled = enabled && inviteFormat.matches(code),
-            onClick = { write(RoomWrite.Join(code)) }) { Text("Join private match") }
+            onClick = { write(RoomWrite.Join(code)) }) { Text(if (tug) "Accept tug handoff" else "Join private match") }
     } else {
-        Text("An invitation or a match is open. Your solo crossing is saved.")
+        Text(if (current.tug) "Your tug handoff is open." else "An invitation or a match is open. Your solo crossing is saved.")
         Button(enabled = enabled, onClick = { read(RoomRead.Latest(current.id)) }) { Text("Resume room") }
     }
     val completed = list.rooms.filter { it.complete }
     if (completed.isNotEmpty()) {
         HorizontalDivider()
-        Text("Recent scorecards", style = MaterialTheme.typography.titleMedium, color = Lamp)
+        Text("Recent replays", style = MaterialTheme.typography.titleMedium, color = Lamp)
         completed.forEach { item ->
             TextButton(enabled = enabled, onClick = { read(RoomRead.Latest(item.id)) }) {
-                Text("Review ${item.id.take(6)}   ·   Until ${deadlineLabel(item.deadline)}")
+                Text("${if (item.tug) "Tug" else "Match"} ${item.id.take(6)}   ·   Until ${deadlineLabel(item.deadline)}")
             }
         }
     }
@@ -206,24 +220,30 @@ private fun RoomDetail(
     when (room.status) {
         RoomStatus.Inviting -> {
             Station(lit = false, depart = false)
-            Text("Waiting for Player 2", style = MaterialTheme.typography.headlineSmall)
+            Text(if (room.tug) "Tug ready for handoff" else "Waiting for Player 2", style = MaterialTheme.typography.headlineSmall)
             Text("Give this one-use code to your partner. The first guest to enter it takes the seat.")
             SelectionContainer {
-                Text(requireNotNull(room.invite).chunked(4).joinToString(" "),
+                val invite = requireNotNull(room.invite)
+                val display = invite.removePrefix("T").chunked(4).joinToString(" ")
+                Text(if (room.tug) "T $display" else display,
                     fontFamily = FontFamily.Monospace, fontSize = 25.sp, color = Lamp)
             }
-            Text("On their phone, open Private rooms, enter the code and choose Join private match.")
+            Text(if (room.tug) "Ask your partner to enter the complete T code in Private rooms and accept the handoff."
+                else "On their phone, open Private rooms, enter the code and choose Join private match.")
             WaitMessage()
         }
         RoomStatus.Submitted -> {
             Station(lit = true, depart = false)
-            Text("All three crossings saved", style = MaterialTheme.typography.headlineSmall)
-            Text("Both players can compare routes once your partner finishes. You can return to the harbor now.")
+            Text(if (room.tug) "Tug accepted" else "All three crossings saved", style = MaterialTheme.typography.headlineSmall)
+            Text(if (room.tug) "Your partner is steering. The shared route will appear when the crossing ends."
+                else "Both players can compare routes once your partner finishes. You can return to the harbor now.")
             WaitMessage()
         }
-        RoomStatus.Playing -> PlayRoom(room, side, reduced, enabled, write)
+        RoomStatus.Playing -> if (room.tug) TugPlay(room, side, reduced, enabled, write)
+            else PlayRoom(room, side, reduced, enabled, write)
         RoomStatus.Complete -> {
-            Scorecard(requireNotNull(room.sheet), Modifier.width(side), onlineSeat = room.player)
+            if (room.tug) TugReview(requireNotNull(room.board), side)
+            else Scorecard(requireNotNull(room.sheet), Modifier.width(side), onlineSeat = room.player)
             TextButton(onClick = { read(RoomRead.Index) }, enabled = enabled) { Text("Back to rooms") }
         }
     }

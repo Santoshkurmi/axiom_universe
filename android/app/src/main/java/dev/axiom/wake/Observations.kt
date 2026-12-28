@@ -31,7 +31,7 @@ fun Board.event(turn: Int): String {
         5 -> "The sentinel turns left or right this trip. Observe its first step."
         6 -> "Optional rescue • Pick up the passenger at B4."
         7 -> "Clockwise practice • Use the pier to hold the sentinel."
-        8 -> "Place one pontoon before launch. A stopped tug still spends its order."
+        8, 20 -> "Place one pontoon before launch. A stopped tug still spends its order."
         9 -> "Left or right? The pier can hide the difference. Leave and return."
         10 -> "A cell is safe to enter if the sentinel moves away without swapping places."
         11 -> "The diamond is a projection. Only the ring can power the pad."

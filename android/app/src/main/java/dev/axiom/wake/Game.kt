@@ -61,14 +61,14 @@ data class Board(
         cell !in listOf(current.skiff, current.sentinel, berth, pad, passenger)
 
     fun validate(): Board = apply {
-        require(edition == 1 && level in 1..19 && limit in 1..7 && turn in 0..limit)
+        require(edition == 1 && level in 1..20 && limit in 1..7 && turn in 0..limit)
         require((level in journeyStops) == (journey != null))
         journey?.let {
             require(if (level in UNDERPASS..TOWER) it.surge == 2 || it.surge == 3 else it.surge == null)
             require(it.onward.all { next -> next in TICKET..SURFACE })
             require(it.onward.isEmpty() || current.outcome == Outcome.Rescued)
         }
-        require(if (level == 8) recording?.size == limit else recording == null)
+        require(if (level == 8 || level == 20) recording?.size == limit else recording == null)
         require(listOfNotNull(berth, pad, wall, passenger).all { it in 0..24 })
         frames.forEachIndexed { i, f ->
             require(f.skiff in 0..24 && f.sentinel in 0..24)

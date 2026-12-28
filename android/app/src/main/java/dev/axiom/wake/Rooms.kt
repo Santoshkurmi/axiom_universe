@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-internal val inviteFormat = Regex("[0-9A-F]{12}")
+internal val inviteFormat = Regex("T?[0-9A-F]{12}")
 
 private fun String.canonicalId() = apply {
     require(UUID.fromString(this).toString() == this)
@@ -22,7 +22,7 @@ internal enum class RoomStatus {
 }
 
 @Serializable
-internal data class RoomLink(val id: String, val complete: Boolean, val deadline: String)
+internal data class RoomLink(val id: String, val complete: Boolean, val deadline: String, val tug: Boolean = false)
 
 @Serializable
 internal data class RoomList(val rooms: List<RoomLink>) {
@@ -46,12 +46,37 @@ internal data class Room(
     val invite: String? = null,
     val sheet: MatchSheet? = null,
     val previous: Board? = null,
+    val tug: Boolean = false,
+    val board: Board? = null,
 ) {
     fun validate() = apply {
         id.canonicalId()
         Instant.parse(deadline)
         require(player in 1..2 && revision in 0..21)
         require((invite != null) == (status == RoomStatus.Inviting))
+        invite?.let { require(it.startsWith("T") == tug) }
+        if (tug) {
+            require(sheet == null && previous == null)
+            when (status) {
+                RoomStatus.Inviting -> {
+                    require(player == 1 && revision == 0 && board == null)
+                    require(inviteFormat.matches(requireNotNull(invite)))
+                }
+                RoomStatus.Submitted -> require(player == 1 && revision == 0 && board == null)
+                RoomStatus.Playing, RoomStatus.Complete -> {
+                    val relay = requireNotNull(board).validate()
+                    require(relay.level == 20 && relay.limit in 4..7 && relay.passenger == null)
+                    require((relay.wall == null) == (relay.turn == 0))
+                    require((relay.current.outcome == Outcome.Active) == (status == RoomStatus.Playing))
+                    require(if (player == 1) revision == 0 && status == RoomStatus.Complete else revision == relay.turn)
+                    relay.frames.drop(1).forEachIndexed { i, frame ->
+                        require(frame.response == requireNotNull(relay.recording)[i])
+                    }
+                }
+            }
+            return@apply
+        }
+        require(board == null)
         previous?.let { prior ->
             require(status == RoomStatus.Playing || status == RoomStatus.Submitted)
             require(prior.validate().current.outcome != Outcome.Active && prior.level in stops)
@@ -96,20 +121,20 @@ internal sealed interface RoomRead {
 @Serializable
 internal sealed class RoomWrite {
     @Serializable @SerialName("create")
-    data class Create(val request: String = UUID.randomUUID().toString()) : RoomWrite()
+    data class Create(val request: String = UUID.randomUUID().toString(), val source: String? = null) : RoomWrite()
 
     @Serializable @SerialName("join")
     data class Join(val invite: String) : RoomWrite()
 
     @Serializable @SerialName("move")
     data class Move(val id: String, val player: Int, val revision: Int, val order: Direction,
-        val action: String = UUID.randomUUID().toString()) : RoomWrite()
+        val action: String = UUID.randomUUID().toString(), val pontoon: Int? = null) : RoomWrite()
 
     @Serializable @SerialName("leave")
     data class Leave(val id: String) : RoomWrite()
 
     fun description(): String = when (this) {
-        is Create -> "Create invitation"
+        is Create -> if (source == null) "Create invitation" else "Offer recorded route"
         is Join -> "Join invitation"
         is Move -> "Move ${order.wire} · Action ${revision + 1}"
         is Leave -> "Remove shared room"
@@ -117,12 +142,13 @@ internal sealed class RoomWrite {
 
     fun validate() = apply {
         when (this) {
-            is Create -> request.canonicalId()
+            is Create -> { request.canonicalId(); source?.canonicalId() }
             is Join -> require(inviteFormat.matches(invite))
             is Move -> {
                 id.canonicalId()
                 action.canonicalId()
                 require(player in 1..2 && revision in 0..20)
+                if (pontoon != null) require(player == 2 && revision == 0 && pontoon in 0..24)
             }
             is Leave -> id.canonicalId()
         }
@@ -165,7 +191,10 @@ internal class GuestRooms(
 
     private fun send(command: RoomWrite): String = when (command) {
         is RoomWrite.Create -> call("POST", root,
-            buildJsonObject { put("request_id", command.request) }.toString())
+            buildJsonObject {
+                put("request_id", command.request)
+                command.source?.let { put("source_attempt", it) }
+            }.toString())
         is RoomWrite.Join -> call("POST", "$root/join",
             buildJsonObject { put("invite", command.invite) }.toString())
         is RoomWrite.Leave -> call("DELETE", "$root/${command.id}", null)
@@ -174,6 +203,7 @@ internal class GuestRooms(
                 put("action_id", command.action)
                 put("revision", command.revision)
                 put("direction", command.order.wire)
+                command.pontoon?.let { put("pontoon", it) }
             }.toString())
     }
 
@@ -194,11 +224,12 @@ internal class GuestRooms(
         }
         val result = codec.decodeFromString<Room>(raw).validate()
         when (command) {
-            is RoomWrite.Create -> require(result.player == 1)
-            is RoomWrite.Join -> require(result.player == 2)
+            is RoomWrite.Create -> require(result.player == 1 && result.tug == (command.source != null))
+            is RoomWrite.Join -> require(result.player == 2 && result.tug == command.invite.startsWith("T"))
             is RoomWrite.Move -> {
                 require(result.id == command.id && result.player == command.player)
                 require(result.status != RoomStatus.Inviting && result.revision == command.revision + 1)
+                if (command.pontoon != null) require(result.board?.wall == command.pontoon)
             }
             is RoomWrite.Leave -> error("Removal has no room response")
         }

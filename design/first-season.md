@@ -111,3 +111,11 @@ These private prototype boards extend the six original stations. IDs 7 and 8 rem
 | 12 The return fare (14) | The first two valid orders rotate right. The last two rotate left | North, east, east, north |
 
 The second line remains exposed teaching material. No player study, release approval or ranking eligibility follows from these examples.
+
+## A private route from a real guest
+
+The online prototype now accepts a completed regular teaching rescue as a source. The player must open the completed board, inspect the exact four to seven directions and explicitly create a one-use T code. A recipient who enters the code sees that their final crossing will be shared with the sender. Only the two participants can review the result. Either can remove the room. There is no public publishing, identity exchange or automatic delivery.
+
+The receiving harbor uses a separate skiff, tug, dock and pad. The service considers where the recorded tug would finish unobstructed. It looks for a place where blocking one of the orders changes that endpoint, then selects a skiff course that can meet the new target on the last beat. It verifies the course through the same collision and occupancy rules before offering the board. The solution and original private board are not shared.
+
+The visitor places one pontoon before confirming the first order. A stop consumes a recorded direction. The tug cannot wait indefinitely for the skiff. Either a collision or the final beat closes the run. Both participants can step through that one new replay. The studio tug remains available locally without a partner, an account or a service.

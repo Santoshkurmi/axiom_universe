@@ -147,7 +147,8 @@ internal fun Chart(board: Board, frame: Frame, close: () -> Unit) {
                     "The split ring is the ${board.companionName}. An obstruction can stop its move. " +
                     "Sharing a cell or swapping places ends the rescue.")
                 if (board.recording != null) {
-                    Text("The tug follows six recorded orders, one per move. Place a pontoon before the first move to block one of them. Pick up the passenger at B4 for the full rescue.")
+                    Text("The tug follows ${board.limit} recorded orders, one per move. Place a pontoon before the first move to block one of them. Dock while the tug holds the pad on the final move.")
+                    if (board.passenger != null) Text("Pick up the passenger at B4 for the full rescue.")
                 }
                 if (board.level == 5 || board.level == 9) Text("The ring turns either left or right for this crossing.")
                 board.notice(board.frames.indexOf(frame))?.let { Text(it) }

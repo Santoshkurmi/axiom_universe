@@ -59,7 +59,7 @@ internal fun Wake(
     var mirror by rememberSaveable { mutableStateOf(false) }
     val rooms by model.roomState.collectAsStateWithLifecycle()
     rooms?.let {
-        RoomScreen(it, reduced, model::readRoom, model::writeRoom, model::closeRooms, model::coverRooms)
+        RoomScreen(it, reduced, model::readRoom, model::writeRoom, model::closeRooms, model::coverRooms, state.remote?.receipt)
         return
     }
     if (mirror) {
@@ -150,6 +150,11 @@ internal fun Wake(
                                 if (board.journey != null && frame.outcome == Outcome.Rescued) {
                                     TrainOutcome(board, model, state.busy) { sheet = Sheet.Routes }
                                 } else Ending(board, model, state.busy) { sheet = Sheet.Routes }
+                                if (state.remote?.receipt?.shareable() == true) {
+                                    OutlinedButton(enabled = !state.busy, onClick = { model.readRoom(RoomRead.Index) }) {
+                                        Text("Offer this route as a tug")
+                                    }
+                                }
                             }
                             if (board.level in UNDERPASS..SURFACE && frame.outcome != Outcome.Rescued) {
                                 TextButton(enabled = !state.busy, onClick = { model.travel(TICKET) }) { Text("Revisit ticket hall") }
