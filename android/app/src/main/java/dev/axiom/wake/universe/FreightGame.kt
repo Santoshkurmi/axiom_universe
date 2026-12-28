@@ -15,6 +15,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -177,7 +178,7 @@ private fun Viaduct(scene: Scene.Freight, first: Int?, beat: Float?, modifier: M
             val w=size.width
             val h=size.height
             if (id!=null) {
-                val progress = if (slot==null || beat==null) 0f else (beat-slot.start)/(slot.end-slot.start)
+                val progress = if (slot==null) 0f else (beat-slot.start)/(slot.end-slot.start)
                 val front = if (beat==null) .39f*w else w*(-.02f+progress*1.45f)
                 clipRect {
                     trainSprite(Offset(front,h*.615f),paints[id],w*.127f,progress)

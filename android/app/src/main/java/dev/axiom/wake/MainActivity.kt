@@ -1,6 +1,7 @@
 package dev.axiom.wake
 
 import android.os.Bundle
+import dev.axiom.wake.universe.Universe
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -38,12 +39,7 @@ class MainActivity : ComponentActivity() {
                 background = Ink, onBackground = Ivory, surface = Ink, onSurface = Ivory,
                 surfaceContainerHigh = Water, onSurfaceVariant = Mist,
             )) {
-                Wake(
-                    initialReduced = prefs.getBoolean("reduceMotion", false),
-                    onMotionPref = { prefs.edit().putBoolean("reduceMotion", it).apply() },
-                    initialGuide = prefs.getBoolean("openingGuide", true),
-                    onGuidePref = { prefs.edit().putBoolean("openingGuide", it).apply() },
-                )
+                Universe(prefs)
             }
         }
     }
@@ -58,6 +54,7 @@ internal fun Wake(
     onMotionPref: (Boolean) -> Unit = {},
     initialGuide: Boolean = true,
     onGuidePref: (Boolean) -> Unit = {},
+    onWorlds: ((String?) -> Unit)? = null,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val board = state.board
@@ -76,6 +73,14 @@ internal fun Wake(
         FriendlySeries(reduced = reduced, close = { mirror = false })
         return
     }
+    val home: () -> Unit = {
+        if (!state.busy) {
+            model.select(null)
+            model.inspect(null)
+            onWorlds?.invoke(state.game?.book?.selected?.stopName())
+        }
+    }
+    BackHandler(enabled = onWorlds != null && sheet == null) { home() }
     var inspected by remember(board?.level, board?.turn, state.review, state.selection) { mutableStateOf<Int?>(null) }
     BackHandler(enabled = sheet == null && (state.review != null || state.selection != null)) {
         if (state.review != null) model.inspect(null) else model.select(null)
@@ -89,6 +94,7 @@ internal fun Wake(
             if (board == null) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(state.error ?: if (state.online) "Connecting to the harbor…" else "Opening the harbor…")
+                    if (onWorlds != null) TextButton(onClick = home, enabled = !state.busy) { Text("← Worlds") }
                     if (state.error != null) {
                         if (state.online) {
                             Reconnect(model, state.busy)
@@ -102,7 +108,7 @@ internal fun Wake(
                 val turn = state.review ?: board.turn
                 val wide = maxWidth >= 660.dp && maxHeight >= 300.dp
                 val showStation = !wide && maxHeight >= (if (lesson != null) 770.dp else 650.dp) && board.recording == null
-                val allowance = if (lesson != null) 432.dp else 368.dp
+                val allowance = (if (lesson != null) 432.dp else 368.dp) + if (onWorlds == null) 0.dp else 32.dp
                 val side = if (wide) minOf(maxWidth * .48f, maxHeight - 16.dp, 540.dp)
                     else minOf(maxWidth, (maxHeight - allowance - (if (showStation) 44.dp else 0.dp)).coerceAtLeast(232.dp), 430.dp)
                 val map: @Composable () -> Unit = {
@@ -117,7 +123,8 @@ internal fun Wake(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val frame = board.frames[turn]
-                        Heading(board, turn, state.review != null, state.online, { sheet = Sheet.Routes }, { sheet = Sheet.Chart })
+                        Heading(board, turn, state.review != null, state.online, { sheet = Sheet.Routes },
+                            { sheet = Sheet.Chart }, if (onWorlds == null) null else home, state.busy)
                         val restored = if (state.online) state.remote?.completed?.contains(board.level) == true
                             else state.game?.book?.best?.containsKey(board.level) == true
                         val lit = frame.outcome == Outcome.Rescued
@@ -230,15 +237,21 @@ internal fun Wake(
 }
 
 @Composable
-private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean, routes: () -> Unit, chart: () -> Unit) {
+private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean,
+    routes: () -> Unit, chart: () -> Unit, home: (() -> Unit)?, busy: Boolean) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   ${stationLabel(board.level)}", color = Copper, letterSpacing = 1.2.sp,
-                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-            Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        if (home != null) {
+            TextButton(onClick = home, enabled = !busy) { Text("← Worlds") }
+            Spacer(Modifier.weight(1f))
         }
         TextButton(onClick = routes) { Text("Routes") }
         TextButton(onClick = chart) { Text("How to play") }
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(board.name, Modifier.weight(1f), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text("${if (online) "GUEST" else "LOCAL"}   •   ${stationLabel(board.level)}",
+            color = Copper, letterSpacing = 1.2.sp,
+            style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(if (reviewing) "Reviewing turn $turn of ${board.turn}" else board.goal(),
