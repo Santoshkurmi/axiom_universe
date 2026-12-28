@@ -1,0 +1,57 @@
+# Building Wake
+
+[Engineering log](implementation.md) · [Service API](../server/README.md) · [Deferred verification](verification.md)
+
+## What is in the tree
+
+| Directory | Responsibility |
+|---|---|
+| `crates/axiom-core` | Pure Rust simultaneous movement, edition-one content, bounded practice generator, studio recording and replay |
+| `crates/axiom-android` | Native library plus Kotlin binding generator. Only local play uses this engine entry point |
+| `android/app` | Kotlin, Compose Canvas, TalkBack descriptions, action confirmation, saved routes and optional guest play |
+| `server` | Actix Web guest routes, ownership checks, SQLx migrations, move receipts and connected completions |
+
+The client and server share source for rules. Server-only code and credentials stay out of the Android native library. A guest history can never be constructed from an Android save. Guest teaching levels 1–6 and local levels 1–6 use the same rules. Local levels 7 and 8 are practice and the studio tug. They never count toward the six lights or online progress.
+
+## Compile without running tests
+
+Use Linux or macOS with Bash, Git, Rustup, JDK 21, Android command line tools, SDK platform 37.2, Build Tools 36.0.0 and NDK 27.2.12479018. Set `ANDROID_HOME` to your SDK. The native build also accepts `ANDROID_NDK_HOME` for a separately installed NDK. Install the Rust standard libraries once on a new development machine.
+
+```sh
+rustup target add aarch64-linux-android x86_64-linux-android
+```
+
+From the repository root, the following command builds the Rust workspace, checks Rust test sources, compiles the Android libraries and generates bindings, then compiles the Android app, JVM tests and device test sources. No PostgreSQL instance is required. Initial builds download dependencies. Cargo and Gradle use separate stages and one worker apiece.
+
+```sh
+nice -n 10 scripts/compile.sh
+```
+
+To work on only one layer, use the corresponding commands.
+
+```sh
+cargo build --locked --workspace -j1
+cargo check --locked --workspace --all-targets -j1
+scripts/android-native.sh
+cd android
+./gradlew --no-daemon --max-workers=1 :app:compileDebugKotlin
+```
+
+The native script generates `android/app/build/generated/wake/kotlin` and `jniLibs/{arm64-v8a,x86_64}` underneath the same directory. Gradle also invokes this script before compiling if necessary. The bindings generator runs on the host. Game rules are packaged as `libaxiom_android.so` for Android, with 16 KiB linker page alignment. Never edit generated Kotlin. Change the Rust interface and rebuild. Release packaging, 32-bit devices and store distribution are outside this development build.
+
+The compile-only script uses one worker, one active JVM processor and a 384 MiB Java heap limit. The general Gradle settings allow a 640 MiB heap and run Kotlin in process. The JVM, native libraries, compilers and filesystem cache consume additional memory. No build stops other Gradle daemons. To package a debug APK later, run `./gradlew --no-daemon --max-workers=1 :app:assembleDebug` from `android/` when there is room for Android dexing and packaging. No test tasks are required to package the app.
+
+## Playing the prototype
+
+- Open **Two lights**. Select a direction with a swipe or button. Cancel freely or confirm to spend a turn. The triangle is the skiff, the split ring the sentinel. Dock in the square with the sentinel on the circular pad.
+- Tap a cell to identify it. **Map** provides a text description and all five rows. **Routes** opens the six rescues, saved records and reduced motion. The screen follows system text scale and keeps the board north-up.
+- **Review** steps through previous moves. **Try from here** is personal play only. It keeps the displaced nonempty route in one branch slot. The fastest clear per station and a passenger route have separate slots. Restart reuses the same layout and silent-crossing law.
+- **Drift practice** generates another short clockwise puzzle. Replacing the practice board overwrites the current practice attempt. The last practice win remains reviewable. The generator uses one tactic family and is not a competitive puzzle generator.
+- **The echo tug** uses six visible recorded orders. Choose a pontoon location before the first turn. A blocked tug order is still consumed. The passenger ending is optional. The recording comes from the studio, with no social distribution.
+- **Connect as guest** starts or resumes a separate guest history. The [development connection guide](../server/README.md#android-guest-connection) describes the debug loopback and an optional HTTPS origin. Connecting is never required for local play. A missing or interrupted connection leaves the last confirmed online turn unchanged on screen until recovery.
+
+## Storage and scope
+
+Local state is one small JSON logbook in the app's private no-backup directory, written with Android AtomicFile. It stores starting seeds and short move lists so replay can reconstruct frames. The connected guest file stores an origin-bound credential, last receipt and any unconfirmed command. Deleting a guest asks the server to delete its records. Uninstalling clears device saves and guest access. There is no account recovery, cloud sync, rating, public sharing or purchase system.
+
+Do not reinterpret an existing edition on rule or generator changes. Keep old rules available or explicitly refuse to resume. Keep UI text, accessibility hints and analytics free of unobserved state. An online legal move sequence is evidence only of accepted turns. It cannot establish independent human play.

@@ -4,7 +4,11 @@
 
 Working title · Implementation in progress · [Engineering plan and verification status](planning/implementation.md)
 
-Start with [the six opening rescues](design/first-season.md), [the 32-phase roadmap](planning/roadmap.md) or [how the service prevents fake progress](operations/integrity.md). The rest of this page explains how those pieces fit together.
+The Android prototype includes six local rescues, replay branches, generated practice, a recorded tug challenge and an optional connected guest mode. The server is a private development service. Tests are written and have not been run.
+
+[Compile the project](planning/build.md) · [Server setup](server/README.md) · [Verification still required](planning/verification.md)
+
+For the longer-term design, start with [the six opening rescues](design/first-season.md), [the 32-phase roadmap](planning/roadmap.md) or [how the service prevents fake progress](operations/integrity.md). The rest of this page explains how those pieces fit together.
 
 ## The moment worth building
 

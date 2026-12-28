@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Interaction and accessibility rules](experience.md) · [Six opening rescues](first-season.md) · [Playtest plan](../planning/validation.md)
 
-**Visual direction for review.** The first visit should make someone want to touch the water. The tenth should let them reach a fresh decision immediately. The hundredth should show them something in this city that only they could have put there. No interface has been built or tested with players.
+**Visual direction for review.** The first visit should make someone want to touch the water. The tenth should let them reach a fresh decision immediately. The hundredth should show them something in this city that only they could have put there. The [Android prototype](../planning/build.md) implements a subset of this direction. There are no player test results.
 
 ## The art decision
 

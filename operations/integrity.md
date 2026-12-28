@@ -4,7 +4,7 @@
 
 **The player may propose an action. Only the service can decide what happened.** There is no player permission to mark a board complete, unlock the next district, submit a rating, grant a title or post to the official leaderboard. This applies to ordinary progression as well as competition. A convincing victory screen on a modified phone carries no authority.
 
-This document defines required behavior and trust boundaries. It selects no language, provider, database, protocol or platform SDK. These are planned safeguards, with release tests. No safeguard has been implemented or audited here.
+This document defines required behavior and trust boundaries. The [guest service](../server/README.md) implements a subset of these controls. No runtime verification or audit has been completed. Personal offline records do not authorize service progress.
 
 ## What verified means
 

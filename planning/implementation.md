@@ -1,6 +1,6 @@
 # Wake implementation log
 
-[Project](../README.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
+[Project](../README.md) · [Build](build.md) · [Deferred verification](verification.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
 
 The first deliverable is a playable Android rescue with two independent histories. Local play works from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
 
@@ -17,6 +17,7 @@ The first deliverable is a playable Android rescue with two independent historie
 | 6 | Opt-in online play from Android | Lost replies, resume and separation from local state |
 | 7 | Replay branches, additional practice and personal records | Deterministic generation, solvability and saved routes |
 | 7b | Offline studio recording with pre-launch pontoon placement | Echo order consumption, occupied cells, passenger ending and placement lock |
+| 7c | Confirmation feedback and recovery boundaries | Reduced motion, rollback, expiry, pilot cap |
 | 8 | Build and review handoff | Compile production and test sources where available. Document outstanding checks |
 
 Use one commit per phase. Build serially with debug information reduced. No Rust or Kotlin test execution during this implementation pass. Compiling test sources does not verify their assertions. No device sessions, live database changes, publication or paid services. Record any unverified behavior. Human trials, social publication and competitive rankings remain separate product decisions.
@@ -35,7 +36,14 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 - Phase 3 compiled the Actix Web binary and type-checked SQLx integration tests. No database was opened, no migrations applied and no tests run. See [the service contract](../server/README.md).
 - Phase 4 compiled Android debug, JVM test and instrumented test Kotlin sources using SDK 37.2 and one worker. No tests run. Personal saves use a small atomic file in app-private storage.
 - Phase 5 compiled the Compose play surface, controls, chart, review and UI test sources. No emulator, visual inspection or runtime tests.
-- Phase 6 compiled the opt-in Android guest client and test sources. Debug defaults to loopback. No network session, test execution or deployment. A redundant Kotlin safe call remains for cleanup.
-- Phase 7 added local generated practice, saved branches, personal-best and passenger replays. Rust built and test sources type-checked. The Android changes and removal of the phase 6 warning await the next serial compile while the PC is under memory pressure. No tests run.
+- Phase 6 compiled the opt-in Android guest client and test sources. Debug defaults to loopback. No network session, test execution or deployment.
+- Phase 7 added local generated practice, saved branches, personal-best and passenger replays. Rust built and test sources type-checked. Android compilation was deferred to phase 8 due to memory pressure. No tests run.
 - Phase 7b added the offline studio tug from the [first season](../design/first-season.md). No user recordings or social publishing. Rust and Android compilation deferred to phase 8 while another build uses the available RAM. No tests run.
 - Phase 7c added a station departure, reduced-motion preference and database failure, admission and expiry cases. Deferred compilation to the serial review pass. No tests run.
+- Phase 8 completed the serial compile review on 28 December 2026. The Rust workspace built and all targets type-checked. Formatting and Clippy with warnings denied passed. Both Android native libraries compiled with 16 KiB load alignment. The Android debug app, JVM test sources and Android device test sources compiled, including phases 7–7c. The final Kotlin compile used one worker and a 384 MiB Java heap. No Rust or Kotlin tests were run.
+
+## Verification handoff
+
+There are 19 Rust test functions, 16 Kotlin JVM tests and 5 Android instrumentation tests. All 40 are unexecuted. The [compile-only script](../scripts/compile.sh) keeps test execution separate. No app was installed or launched. APK packaging, actual rendering, performance, native loading, PostgreSQL migrations and live reconnect behavior remain unverified. See [the deferred checklist](verification.md) before any pilot.
+
+The implementation uses an app-private atomic file for bounded local histories and separate guest credentials instead of adding a local database dependency. PostgreSQL owns online progress. The service is loopback-only by default. This covers the private engineering prototype. Human review, public deployment, verified competition, user recordings, account recovery and community features remain future roadmap work.

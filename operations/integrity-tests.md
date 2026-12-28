@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Rules of trust](integrity.md) · [Match decisions](../design/competition.md)
 
-These are design-time exercises for an authorized, isolated test environment with synthetic records. No checks are claimed to have been executed. Each exercise needs a versioned fixture, action history, visible states for all affected roles, expected adjudication, observed ledger effects, accessibility observation and named sign-off. Never use real players as unwitting test subjects.
+These are exercises for an authorized, isolated test environment with synthetic records. See the [deferred verification checklist](../planning/verification.md) for existing test sources. No checks are claimed to have been executed. Each exercise needs a versioned fixture, action history, visible states for all affected roles, expected adjudication, observed ledger effects, accessibility observation and named sign-off. Never use real players as unwitting test subjects.
 
 ## The three release boundaries
 

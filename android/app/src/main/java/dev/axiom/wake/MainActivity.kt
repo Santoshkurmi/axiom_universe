@@ -81,6 +81,7 @@ internal fun Wake(
             } else {
                 val turn = state.review ?: board.turn
                 val wide = maxWidth >= 660.dp && maxHeight >= 300.dp
+                val showStation = !wide && maxHeight >= 650.dp && board.recording == null
                 val side = if (wide) minOf(maxWidth * .48f, maxHeight - 16.dp, 540.dp)
                     else minOf(maxWidth, (maxHeight - 376.dp).coerceAtLeast(232.dp), 430.dp)
                 val map: @Composable () -> Unit = {
@@ -98,7 +99,7 @@ internal fun Wake(
                         val restored = if (state.online) state.remote?.completed?.contains(board.level) == true
                             else state.game?.book?.best?.containsKey(board.level) == true
                         val lit = frame.outcome == Outcome.Rescued
-                        if (!wide && maxHeight >= 650.dp && board.recording == null) {
+                        if (showStation) {
                             Station(lit || restored, lit && !reduced && state.justMoved)
                         }
                         Objectives(board, frame)
