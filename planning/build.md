@@ -39,7 +39,7 @@ cd android
 
 The native script generates `android/app/build/generated/wake/kotlin` and `jniLibs/{arm64-v8a,x86_64}` underneath the same directory. Gradle also invokes this script before compiling if necessary. The bindings generator runs on the host. Game rules are packaged as `libaxiom_android.so` for Android, with 16 KiB linker page alignment. Never edit generated Kotlin. Change the Rust interface and rebuild. Release packaging, 32-bit devices and store distribution are outside this development build.
 
-The compile-only script uses one worker, one active JVM processor and a 384 MiB Java heap limit. The general Gradle settings allow a 640 MiB heap and run Kotlin in process. The JVM, native libraries, compilers and filesystem cache consume additional memory. No build stops other Gradle daemons. To package a debug APK later, run `./gradlew --no-daemon --max-workers=1 :app:assembleDebug` from `android/` when there is room for Android dexing and packaging. No test tasks are required to package the app.
+The compile-only script uses one worker, one active JVM processor and a 384 MiB Java heap limit. The general Gradle settings allow a 640 MiB heap and run Kotlin in process. The JVM, native libraries, compilers and filesystem cache consume additional memory. No build stops other Gradle daemons. To package a debug APK, run `./gradlew --no-daemon --max-workers=1 :app:assembleDebug` from `android/` when there is room for Android dexing and packaging. The D8 step needed the 640 MiB heap on this development machine. The output is `android/app/build/outputs/apk/debug/app-debug.apk`. This build supports arm64-v8a and x86_64 devices from API 26. It is signed for development only. No test tasks are required to package the app.
 
 ## Playing the prototype
 
@@ -61,6 +61,14 @@ Both devices must reach the same private development service. Each needs its own
 Play three crossings independently. The current board and the previous crossing’s outcome are visible only to their player until both finish. Return to the harbor and resume later, or use Refresh. While waiting for a partner, the foreground screen checks every eight seconds for two minutes. After backgrounding, reopen rooms to confirm access. A lost command has its own recovery control. The guest file stores pending requests separately from solo actions.
 
 Results are unranked and do not light individual stations. Both players can step through the two routes after completion. Either may remove the room for both, including its replays. Removal cannot erase something a participant has already seen. See the [room lifecycle and API](../server/README.md#private-friendly-rooms) for limits, expiration and disclosure.
+
+## Cooperative handoff
+
+1. Complete a regular **guest** rescue in four to seven moves. **Two lights** can use north, east, east, north. Offline and weekly clears cannot create a T code.
+2. Open **Offer this route as a tug**. Review the exact orders under **Preview handoff**. Cancel to keep the route private or confirm to create a code for one receiver. No message is sent. A server eligibility check can reject a route that cannot create a playable new board.
+3. On the other phone, enter the complete T-prefixed code in **Private rooms** and choose **Accept tug handoff**. The recording moves the tug on a new map. Only directions are shared from the original attempt.
+4. Choose a pontoon on an empty cell. It locks together with the first accepted skiff order. A blocked tug still consumes its next direction. Bring both craft to their destinations on the final beat. A collision ends the crossing.
+5. Both parties can review the finished route, even on a miss. The replay highlights the first pontoon contact when available. Either person can remove the room. The receiving board has ID 20 and exists only in that private room. No progress is awarded for the handoff.
 
 ## Storage and scope
 

@@ -18,6 +18,10 @@
 | [Room transport](../android/app/src/test/java/dev/axiom/wake/RoomTransportTest.kt) | Process loss, idempotent recovery, guest expiration, receipt validation and solo isolation |
 | [Room screens](../android/app/src/androidTest/java/dev/axiom/wake/PrivateRoomTest.kt) | Explicit code entry, confirmation, movement revision and unreleased results |
 | [Practice](../crates/axiom-core/src/practice.rs) | Bounded, reproducible boards and independent traversal through legal turns, checking whether every shortest win uses the pier |
+| [Cooperative generator](../crates/axiom-core/src/relay.rs) | Eligibility, replayable witness, pontoon relevance and rejected moves |
+| [Handoff service](../server/tests/handoffs.rs) | Private ownership, ordinary attempts only, T-code admission, receipt binding and shared result |
+| [Handoff client](../android/app/src/test/java/dev/axiom/wake/TugTest.kt) | Staged obstacle, information boundaries, retries and precise replay highlight |
+| [Handoff controls](../android/app/src/androidTest/java/dev/axiom/wake/TugScreenTest.kt) | Cancel before sharing, preview exact moves, lock the pontoon on first commit |
 | [Echo](../crates/axiom-core/tests/echo.rs) | Recorded orders, occupied pontoon cells, basic gate, full ending and no-pontoon miss |
 | [Android bridge](../crates/axiom-android/src/lib.rs) | Invalid payloads and saves, replay and continuation |
 | [Guest API](../server/tests/guest.rs) | Cross-guest access, deletion, expiry, changed requests, duplicates, concurrent writers, failed settlement rollback, guest capacity, unsupported history, week pinning and route isolation |
@@ -49,5 +53,6 @@ cd android
 11. Switch between a regular guest attempt and a featured attempt on the same station. Repeat across a simulated UTC week boundary on an isolated service. Confirm the earlier week stays pinned, stale starts are rejected and an acknowledged weekly win remains visible after restart.
 
 12. Use two synthetic guests on different devices and one extra guest. Have two guests try the same code. Verify exactly one admission, no board before joining and no observer access. Interrupt a terminal move, resume the saved request and compare each player’s action count. Keep the other participant on crossing one while the first submits all three. Confirm no rival score appears. Finish, compare the routes, background one phone and withdraw on the other. Verify resumed access requires a fresh check and no personal progress changed.
+13. Complete a regular guest rescue in four to seven moves, cancel the handoff preview and confirm no room was created. Then create a T code, accept with a second guest and compare the displayed orders. Interrupt the first response. Confirm that retry keeps the placement and spends a single turn. Inspect the replay for both participants. Check that the highlight is a pontoon hit even if a boundary stopped the tug earlier. Verify no solo progress changed.
 
 Until these checks and the applicable integrity and player-study gates are complete, this remains a private development build. The full product roadmap contains further decisions about accounts, publication, competition and player safety.

@@ -27,13 +27,16 @@ internal fun OfferRoute(source: Receipt, enabled: Boolean, write: (RoomWrite) ->
 }
 
 @Composable
-private fun TugStrip(board: Board, turn: Int) {
+private fun TugStrip(board: Board, turn: Int, replay: Boolean = false) {
     val line = requireNotNull(board.recording)
+    val highlighted = if (replay) turn - 1 else turn
     Text("Recorded tug · ${turn}/${line.size}", color = Copper)
-    Text(line.mapIndexed { index, d -> if (index == turn) "[${d.symbol}]" else d.symbol }.joinToString("   "),
+    Text(line.mapIndexed { index, d -> if (index == highlighted) "[${d.symbol}]" else d.symbol }.joinToString("   "),
         style = MaterialTheme.typography.titleLarge, color = Lamp)
     Text(line.joinToString(" · ") { it.label }, style = MaterialTheme.typography.bodySmall)
-    line.getOrNull(turn)?.let { Text("Next tug order · ${it.label}", color = Mist) }
+    line.getOrNull(highlighted)?.let {
+        Text(if (replay) "Recorded order · ${it.label}" else "Next tug order · ${it.label}", color = Mist)
+    }
 }
 
 @Composable
@@ -74,7 +77,7 @@ internal fun TugPlay(
 
 @Composable
 internal fun TugReview(board: Board, side: Dp) {
-    val stop = board.frames.indexOfFirst { it.blocked }
+    val stop = board.pontoonTurn()
     var index by remember(board) { mutableIntStateOf(if (stop > 0) stop else board.turn) }
     val frame = board.frames[index]
     var map by remember { mutableStateOf(false) }
@@ -84,7 +87,9 @@ internal fun TugReview(board: Board, side: Dp) {
         else -> "The gate stayed closed"
     }, style = MaterialTheme.typography.headlineSmall)
     Text("Shared replay · No ranking", color = Mint)
-    TugStrip(board, index)
+    TugStrip(board, index, replay = true)
+    if (index == stop) Text("The pontoon stopped this order.", color = Lamp)
+    else if (stop > 0) TextButton(onClick = { index = stop }) { Text("Show pontoon contact · Turn $stop") }
     Harbor(board, index, false, null, {}, { map = true }, Modifier.width(side))
     Text(if (index == 0) "Pontoon at ${board.wall?.cell()}." else board.event(index), color = Mist)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -93,4 +98,15 @@ internal fun TugReview(board: Board, side: Dp) {
         TextButton(enabled = index < board.turn, onClick = { index++ }) { Text("Next") }
     }
     if (map) Chart(board, frame) { map = false }
+}
+
+/** A boundary stop is not the player's intervention. Avoid wrapping across rows. */
+internal fun Board.pontoonTurn(): Int {
+    val cell = wall ?: return -1
+    return frames.indexOfFirst { frame ->
+        val direction = frame.response
+        frame.blocked && direction != null &&
+            frame.sentinel % 5 + direction.dx == cell % 5 &&
+            frame.sentinel / 5 + direction.dy == cell / 5
+    }
 }

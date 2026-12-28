@@ -4,7 +4,7 @@
 
 Working title · Implementation in progress · [Engineering plan and verification status](planning/implementation.md)
 
-The Android prototype includes twelve rescues, replay branches, a Discovery Atlas, generated practice, a studio tug challenge, three linked Last Train stops and a same-device friendly Mirror Series. Optional guest play supports a weekly rescue, per-station resume and private two-phone Mirror Series via one-use codes. The server is a private development service. Tests are written and have not been run.
+The Android prototype includes twelve rescues, replay branches, a Discovery Atlas, generated practice, a studio tug challenge, three linked Last Train stops and a same-device friendly Mirror Series. Connected guests can resume individual stations, try the weekly rescue and use private codes for two-phone Mirror Series or a [recorded tug handoff](planning/build.md#cooperative-handoff). The server is a private development service. Tests are written and have not been run.
 
 [Compile the project](planning/build.md) · [Server setup](server/README.md) · [Verification still required](planning/verification.md)
 

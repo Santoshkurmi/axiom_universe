@@ -84,4 +84,14 @@ class TugTest {
         },null) {}
         client.write(RoomWrite.Create(source = source.attemptId))
     }
+
+    @Test fun highlightFindsThePontoonRatherThanTheFirstBoundary() {
+        val boundary = Frame(19,0,false,Outcome.Active,Direction.North,Direction.North,true)
+        val moving = Frame(14,1,false,Outcome.Active,Direction.North,Direction.East,false)
+        val contact = Frame(13,1,false,Outcome.Active,Direction.West,Direction.East,true)
+        val crossing = tug.copy(frames = listOf(start,boundary,moving,contact), wall = 2)
+        assertEquals(3,crossing.pontoonTurn())
+        assertEquals(-1,crossing.copy(wall = 8).pontoonTurn())
+        assertEquals(-1,crossing.copy(wall = 5, frames = listOf(contact.copy(sentinel = 4))).pontoonTurn())
+    }
 }

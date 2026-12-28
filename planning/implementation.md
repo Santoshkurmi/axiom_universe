@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Build](build.md) · [Deferred verification](verification.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
 
-**Latest status · Phase 19 · 28 December 2026.** The Rust server, engine, native libraries and Android debug sources compiled. All 107 test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
+**Latest status · Phase 23 · 28 December 2026.** The Rust server, engine and native libraries compiled. The Android debug APK was packaged. All 120 test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
 
 The Android prototype has two independent histories. Local play is designed to work from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
 
@@ -114,3 +114,10 @@ A private cooperative handoff should let a confirmed guest rescue steer a tug on
 - Phase 20 implemented a bounded cooperative receiving board and first-move pontoon validation. The generator checks a witness and discards it. Rust, Clippy and native builds passed. No tests run.
 - Phase 21 reused the room admission limits for T-prefixed handoff codes and authorized offers from server-owned regular rescues. Migration 0005 and the integration tests remain unexecuted. Rust compilation and Clippy passed.
 - Phase 22 added Android sender preview, distinct cooperative acceptance, first-turn placement and shared replay. Debug app and JVM and device test sources compiled. No tests run.
+- Phase 23 corrected the shared replay highlight to locate the actual pontoon contact even after an earlier boundary stop. The highlighted order follows the reviewed frame. Rust, Clippy, native libraries and Android production and test sources compiled. There are 55 Rust tests, 51 Kotlin JVM tests and 14 Android device tests. No tests ran.
+
+## Debug artifact and pending checks
+
+The compile-only pass used one worker and a 384 MiB Java heap. D8 needed more heap for packaging, so the separate one-worker debug assembly used 640 MiB. The debug APK at `android/app/build/outputs/apk/debug/app-debug.apk` has a verified APK v2 signature, a launcher activity and both expected architectures. ZIP alignment and all six packaged native libraries' load alignments were checked at 16 KiB. The packager reported a JNA stripping warning. Both included JNA binaries were already stripped. Generated artifacts are ignored by Git.
+
+This is a development artifact, with guest requests targeting the local development endpoint by default. There is no deployed server. Migrations 0004 and 0005 and all older migrations still need isolated PostgreSQL verification. No app, database, live invitation, contact, test suite or emulator ran during this pass. Online room, handoff and replay behavior still needs the [deferred checks](verification.md).
