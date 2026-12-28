@@ -101,6 +101,7 @@ internal fun Wake(model: WakeModel = viewModel()) {
                             if (state.online) Reconnect(model, state.busy)
                             else Button(onClick = model::resume, enabled = !state.busy) { Text("Reload save") }
                         } else if (state.review != null) {
+                            if (state.preview != null) Text("Saved route • Your current crossing is paused", color = Lamp)
                             Review(board, turn, model, state.busy, state.online)
                         } else {
                             if (frame.outcome == Outcome.Active) {
@@ -145,7 +146,7 @@ internal fun Wake(model: WakeModel = viewModel()) {
 private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean, routes: () -> Unit, chart: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   0${board.level}", color = Copper, letterSpacing = 1.2.sp,
+            Text("WAKE   /   ${if (online) "GUEST" else "LOCAL"}   •   ${if (board.level == 7) "PRACTICE" else "0${board.level}"}", color = Copper, letterSpacing = 1.2.sp,
                 style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
@@ -229,11 +230,12 @@ private fun Ending(board: Board, model: WakeModel, busy: Boolean, routes: () -> 
     Button(onClick = {
         when {
             !won -> model.inspect(board.turn - 1)
+            board.level == 7 -> model.newPractice()
             board.level < 6 -> model.launch(board.level + 1)
             else -> routes()
         }
     }, enabled = !busy) {
-        Text(when { !won -> "Review last turn"; board.level < 6 -> "Next rescue"; else -> "View routes" })
+        Text(when { !won -> "Review last turn"; board.level == 7 -> "Another board"; board.level < 6 -> "Next rescue"; else -> "View routes" })
     }
 }
 

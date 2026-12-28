@@ -4,7 +4,11 @@ use Outcome::*;
 use serde::{Deserialize, Serialize};
 
 pub const EDITION: u16 = 1;
+/// Public catalog available to the guest service.
 pub const RESCUES: u8 = 6;
+/// Separate device-only practice catalog. Never count it as a seventh station.
+pub const PRACTICE: u8 = 7;
+mod practice;
 pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -87,6 +91,25 @@ pub struct View {
     pub legal: Vec<Direction>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Positions {
+    skiff: u8,
+    sentinel: u8,
+}
+
+impl Positions {
+    fn step(self, order: Direction, response: Direction, wall: Option<u8>) -> Option<Self> {
+        Some(Self {
+            skiff: order.step(self.skiff, wall)?,
+            sentinel: response.step(self.sentinel, wall).unwrap_or(self.sentinel),
+        })
+    }
+
+    fn collided(self, next: Self) -> bool {
+        next.skiff == next.sentinel || (next.skiff == self.sentinel && next.sentinel == self.skiff)
+    }
+}
+
 impl View {
     pub fn current(&self) -> &Frame {
         self.frames
@@ -109,10 +132,15 @@ impl View {
         if prev.outcome != Active {
             return Err(Invalid::Finished);
         }
-        let skiff = order.step(prev.skiff, self.wall).ok_or(Invalid::Blocked)?;
-        let target = response.step(prev.sentinel, self.wall);
-        let sentinel = target.unwrap_or(prev.sentinel);
-        let outcome = if skiff == sentinel || (skiff == prev.sentinel && sentinel == prev.skiff) {
+        let before = Positions {
+            skiff: prev.skiff,
+            sentinel: prev.sentinel,
+        };
+        let after = before
+            .step(order, response, self.wall)
+            .ok_or(Invalid::Blocked)?;
+        let Positions { skiff, sentinel } = after;
+        let outcome = if before.collided(after) {
             Collision
         } else if skiff == self.berth && sentinel == self.pad {
             Rescued
@@ -129,7 +157,7 @@ impl View {
             outcome,
             direction: Some(order),
             response: Some(response),
-            blocked: target.is_none(),
+            blocked: before.sentinel == sentinel,
         });
         self.update_legal();
         Ok(())
@@ -164,6 +192,19 @@ impl Record {
             4 => ("Breakwater", 4, 22, 6, 24, 17, Some(16), None),
             5 => ("The silent crossing", 4, 22, 2, 22, 7, None, None),
             6 => ("The second passenger", 7, 20, 11, 7, 23, Some(13), Some(16)),
+            PRACTICE => {
+                let board = practice::generate(self.seed);
+                (
+                    "Drift practice",
+                    board.turns,
+                    board.start.skiff,
+                    board.start.sentinel,
+                    board.end.skiff,
+                    board.end.sentinel,
+                    Some(board.wall),
+                    None,
+                )
+            }
             _ => return Err(Invalid::Level),
         };
         if self.moves.len() > usize::from(limit) {

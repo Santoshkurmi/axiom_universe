@@ -69,4 +69,33 @@ class LocalPlayTest {
             assertThrows(IllegalArgumentException::class.java) { bad.validate() }
         }
     }
+
+    @Test fun branchRetainsOriginalAndPreviewDoesNotOverwriteLiveGame() {
+        val first = play.play(play.resume().book, Direction.North)
+        val second = play.play(first.book, Direction.North)
+        val replacement = play.branch(second.book, 1)
+        val saved = replacement.book.savedRoutes().single().second
+        val original = play.preview(saved)
+        assertEquals(second.board, original.board)
+        assertEquals(replacement, play.resume())
+        assertEquals(first.board, replacement.board)
+        val live = PlayState(game = replacement, preview = original, review = 0)
+        assertEquals(second.board, live.board)
+        assertEquals(first.board, live.inspect(null).board)
+    }
+
+    @Test fun practiceRestartKeepsSeedAndDoesNotLightCampaignStops() {
+        var next = 100L
+        val session = LocalPlay(storage, simple) { next++ }
+        val practice = session.newPractice(session.resume().book)
+        val won = session.play(practice.book, Direction.East)
+        assertTrue(won.book.best.isEmpty())
+        assertEquals(7, won.book.lastPractice?.level)
+        val restarted = session.open(won.book, 7, fresh = true)
+        assertEquals(practice.book.attempts[7], restarted.book.attempts[7])
+        val another = session.newPractice(restarted.book)
+        assertNotEquals(practice.book.attempts[7]?.seed, another.book.attempts[7]?.seed)
+        assertEquals(won.book.lastPractice, another.book.lastPractice)
+        assertEquals(another, session.resume())
+    }
 }

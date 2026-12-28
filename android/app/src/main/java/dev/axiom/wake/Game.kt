@@ -53,7 +53,7 @@ data class Board(
     val current get() = frames.last()
 
     fun validate(): Board = apply {
-        require(edition == 1 && level in 1..6 && limit in 1..7 && turn in 0..limit)
+        require(edition == 1 && level in 1..7 && limit in 1..7 && turn in 0..limit)
         require(listOfNotNull(berth, pad, wall, passenger).all { it in 0..24 })
         frames.forEachIndexed { i, f ->
             require(f.skiff in 0..24 && f.sentinel in 0..24)

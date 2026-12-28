@@ -13,6 +13,7 @@ import kotlinx.coroutines.withContext
 
 data class PlayState(
     val game: LocalGame? = null,
+    val preview: LocalTurn? = null,
     val remote: OnlineGame? = null,
     val online: Boolean = false,
     val selection: Direction? = null,
@@ -20,7 +21,7 @@ data class PlayState(
     val busy: Boolean = false,
     val error: String? = null,
 ) {
-    val board get() = if (online) remote?.receipt?.view else game?.board
+    val board get() = if (online) remote?.receipt?.view else preview?.board ?: game?.board
     val canChoose get() = error == null && !busy && review == null && board?.current?.outcome == Outcome.Active
 
     fun select(order: Direction?): PlayState {
@@ -32,7 +33,7 @@ data class PlayState(
     fun inspect(turn: Int?): PlayState {
         val visible = board ?: return this
         if (busy || (turn != null && turn !in visible.frames.indices)) return this
-        return copy(review = turn, selection = null)
+        return copy(review = turn, selection = null, preview = if (turn == null) null else preview)
     }
 }
 
@@ -70,7 +71,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
     private fun connected(operation: () -> OnlineGame?) {
         val before = current.value
         if (before.busy) return
-        val pending = before.copy(online = true, busy = true, selection = null, review = null, error = null)
+        val pending = before.copy(preview = null, online = true, busy = true, selection = null, review = null, error = null)
         current.value = pending
         viewModelScope.launch {
             try {
@@ -119,11 +120,34 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         else if (!state.online) update { local.play(game.book, selection) }
     }
 
+    fun newPractice() {
+        val state = current.value
+        val game = state.game ?: return
+        if (!state.online) update { local.newPractice(game.book) }
+    }
+
+    fun showRecord(save: Save) {
+        val before = current.value
+        if (before.busy || before.online) return
+        current.value = before.copy(busy = true)
+        viewModelScope.launch {
+            current.value = try {
+                val preview = withContext(Dispatchers.IO) { local.preview(save) }
+                before.copy(preview = preview, review = 0, selection = null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                before.copy(error = "This archived route could not be opened.")
+            }
+        }
+    }
+
     fun branch() {
         val state = current.value
         if (state.online) return
         val turn = state.review ?: return
         val game = state.game ?: return
-        update { local.branch(game.book, turn) }
+        val source = state.preview?.save ?: game.book.attempts.getValue(game.book.selected)
+        update { local.branch(game.book, turn, source) }
     }
 }

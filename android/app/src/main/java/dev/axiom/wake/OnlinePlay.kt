@@ -133,7 +133,7 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
             require(result.view.level == start.level && result.revision == 0)
         } else {
             require(result.attemptId == previous?.attemptId && result.revision == requireNotNull(action).revision + 1)
-            require(result.view.current.direction == action?.direction)
+            require(result.view.current.direction == action.direction)
         }
         return persist(account.copy(receipt = result, pendingAction = null, pendingStart = null))
     }

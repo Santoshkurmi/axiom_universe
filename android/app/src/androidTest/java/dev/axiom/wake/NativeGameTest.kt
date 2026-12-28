@@ -34,4 +34,13 @@ class NativeGameTest {
         assertEquals(3, RustRules.resolve(right, Direction.North).board.current.sentinel)
         assertThrows(IllegalArgumentException::class.java) { RustRules.resolve(right, Direction.South) }
     }
+
+    @Test fun practiceReplayIsStableOnDevice() {
+        val record = Save(7, 4294967295L)
+        val initial = RustRules.resolve(record, null)
+        val moved = RustRules.resolve(record, initial.board.legal.first())
+        assertEquals(moved, RustRules.resolve(moved.save, null))
+        assertEquals(initial.board.wall, moved.board.wall)
+        assertEquals(initial.board.berth, moved.board.berth)
+    }
 }

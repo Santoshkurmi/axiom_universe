@@ -9,6 +9,9 @@ data class Logbook(
     val attempts: Map<Int, Save> = emptyMap(),
     val best: Map<Int, Save> = emptyMap(),
     val passengerSaved: Boolean = false,
+    val lastBranch: Save? = null,
+    val passengerRoute: Save? = null,
+    val lastPractice: Save? = null,
 )
 
 data class LocalGame(val book: Logbook, val board: Board)
@@ -21,37 +24,51 @@ class LocalPlay(
 ) {
     fun resume(): LocalGame {
         val book = storage.read()?.let { codec.decodeFromString<Logbook>(it) } ?: Logbook()
-        require(book.selected in 1..6)
+        require(book.selected in 1..7 && book.best.keys.all { it in 1..6 })
         for (records in listOf(book.attempts, book.best)) {
-            require(records.all { (level, save) -> level == save.level && level in 1..6 })
+            require(records.all { (level, save) -> level == save.level && level in 1..7 })
         }
         return open(book, book.selected)
     }
 
     fun open(book: Logbook, level: Int, fresh: Boolean = false): LocalGame {
-        val saved = if (fresh) null else book.attempts[level]
-        return commit(book, rules.resolve(saved ?: Save(level, seed()), null))
+        val attempt = book.attempts[level]
+        val saved = when {
+            attempt == null -> Save(level, seed())
+            fresh -> attempt.copy(moves = emptyList())
+            else -> attempt
+        }
+        return commit(book, rules.resolve(saved, null))
     }
 
     fun play(book: Logbook, direction: Direction): LocalGame =
         commit(book, rules.resolve(book.attempts.getValue(book.selected), direction))
 
-    fun branch(book: Logbook, turn: Int): LocalGame {
-        val previous = book.attempts.getValue(book.selected)
-        require(turn in 0..previous.moves.size)
-        return commit(book, rules.resolve(previous.copy(moves = previous.moves.take(turn)), null))
+    fun newPractice(book: Logbook): LocalGame =
+        commit(book, rules.resolve(Save(7, seed()), null))
+
+    fun preview(save: Save): LocalTurn = rules.resolve(save, null)
+
+    fun branch(book: Logbook, turn: Int, source: Save = book.attempts.getValue(book.selected)): LocalGame {
+        require(turn in 0..source.moves.size)
+        val result = rules.resolve(source.copy(moves = source.moves.take(turn)), null)
+        return commit(book, result, preserve = true)
     }
 
-    private fun commit(book: Logbook, result: LocalTurn): LocalGame {
+    private fun commit(book: Logbook, result: LocalTurn, preserve: Boolean = false): LocalGame {
         val (save, board) = result
         val won = board.current.outcome == Outcome.Rescued
         val previous = book.best[save.level]
-        val personalBest = won && (previous == null || previous.moves.size > save.moves.size)
+        val displaced = book.attempts[save.level]
+        val personalBest = won && save.level in 1..6 && (previous == null || previous.moves.size > save.moves.size)
         val updated = book.copy(
             selected = save.level,
             attempts = book.attempts + (save.level to save),
             best = if (personalBest) book.best + (save.level to save) else book.best,
             passengerSaved = book.passengerSaved || (won && board.current.pickedUp),
+            lastBranch = if (preserve && displaced != null && displaced.moves.isNotEmpty()) displaced else book.lastBranch,
+            passengerRoute = if (won && board.current.pickedUp) save else book.passengerRoute,
+            lastPractice = if (won && save.level == 7) save else book.lastPractice,
         )
         if (updated != book) storage.write(codec.encodeToString(updated))
         return LocalGame(updated, board)

@@ -46,6 +46,24 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                     TextButton(onClick = delete, enabled = !state.busy) { Text("Delete online guest") }
                 } else {
                     Text("Progress saves locally after every move. Choose a route to resume it.")
+                    OutlinedButton(onClick = { close(); model.launch(7) }, enabled = !state.busy) {
+                        Text(if (book.attempts.containsKey(7)) "Resume drift practice" else "Try drift practice")
+                    }
+                    if (book.attempts.containsKey(7)) {
+                        TextButton(onClick = { close(); model.newPractice() }, enabled = !state.busy) {
+                            Text("Replace practice board")
+                        }
+                    }
+                    val routes = book.savedRoutes()
+                    if (routes.isNotEmpty()) {
+                        HorizontalDivider(Modifier.padding(vertical = 12.dp))
+                        Text("Saved routes", color = Copper)
+                        routes.forEach { (title, save) ->
+                            TextButton(enabled = !state.busy, onClick = { close(); model.showRecord(save) }) {
+                                Text("$title   ·   ${save.moves.joinToString(" ") { it.symbol }}")
+                            }
+                        }
+                    }
                     if (BuildConfig.API_ORIGIN.isNotEmpty()) {
                         HorizontalDivider(Modifier.padding(vertical = 12.dp))
                         Text("Optional online guest", color = Copper)
@@ -82,4 +100,12 @@ internal fun Confirm(title: String, detail: String, close: () -> Unit, accept: (
     AlertDialog(onDismissRequest = close, title = { Text(title) }, text = { Text(detail) },
         confirmButton = { TextButton(onClick = { close(); accept() }) { Text("Confirm") } },
         dismissButton = { TextButton(onClick = close) { Text("Cancel") } })
+}
+
+
+internal fun Logbook.savedRoutes(): List<Pair<String, Save>> = buildList {
+    lastBranch?.let { add("Before branching" to it) }
+    passengerRoute?.let { add("Passenger" to it) }
+    lastPractice?.let { add("Practice" to it) }
+    best.toSortedMap().forEach { (level, save) -> add(stops[level - 1] to save) }
 }

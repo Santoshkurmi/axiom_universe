@@ -27,6 +27,7 @@ fun Board.event(turn: Int): String {
         4 -> "The pier blocks the sentinel too."
         5 -> "The sentinel turns left or right this trip. Observe its first step."
         6 -> "Optional rescue • Pick up the passenger at B4."
+        7 -> "Clockwise practice • Use the pier to hold the sentinel."
         else -> "Bring both craft home together."
     }
     val contact = if (f.blocked) "blocked ${f.response?.wire}" else "${f.response?.wire} to ${f.sentinel.cell()}"

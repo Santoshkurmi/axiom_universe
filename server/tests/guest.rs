@@ -175,3 +175,23 @@ async fn concurrent_writers_cannot_fork_a_turn(pool: PgPool) {
         .1;
     assert_eq!(saved, if a.0 == 200 { a.1 } else { b.1 });
 }
+
+#[sqlx::test]
+async fn private_practice_is_not_a_guest_edition(pool: PgPool) {
+    let token = guest(&pool).await;
+    for level in [0, 7, 8, 255] {
+        let data = json!({"request_id":Uuid::new_v4(),"level":level});
+        assert_eq!(
+            request(&pool, &token, Method::POST, "/v1/attempts", data)
+                .await
+                .0,
+            400
+        );
+    }
+    assert_eq!(
+        request(&pool, &token, Method::GET, "/v1/progress", Value::Null)
+            .await
+            .1,
+        json!({"completed":[]})
+    );
+}
