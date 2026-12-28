@@ -48,6 +48,7 @@ data class Atlas(val examples: Map<Idea, List<Example>> = emptyMap()) {
 }
 
 internal fun Int.stopName(): String = when (this) {
+    in journeyStops -> lineName()
     7 -> "Drift practice"
     8 -> "Echo tug"
     else -> stops[this] ?: "Saved crossing"

@@ -84,4 +84,33 @@ class NativeGameTest {
             assertEquals(Outcome.Rescued, game.board.current.outcome)
         }
     }
+
+    @Test fun fullExpeditionRestoresBothTicketChoicesAndAllThreeEndings() {
+        val store = object : Storage {
+            private var raw: String? = null
+            override fun read() = raw
+            override fun write(value: String) { raw = value }
+            override fun clear() { raw = null }
+        }
+        val play = LocalPlay(store, RustRules) { 0L }
+        fun cross(game: LocalGame, route: String): LocalGame {
+            var result = game
+            for (letter in route) {
+                result = play.play(result.book, Direction.entries.single { it.label.first() == letter })
+                assertEquals(result, LocalPlay(store).resume())
+            }
+            assertEquals(Outcome.Rescued, result.board.current.outcome)
+            return result
+        }
+        val first = cross(play.open(Logbook(), SIGNAL), "NEEN")
+        val shop = cross(play.travel(first, TICKET), "NNENE")
+        val tunnel = cross(play.travel(shop, UNDERPASS), "NEEN")
+        val passenger = cross(play.travel(tunnel, TICKET), "NENNNSE")
+        val tower = cross(play.travel(passenger, TOWER), "NNEE")
+        val alternate = cross(play.travel(tower, TICKET), "NNENE")
+        val surface = cross(play.travel(alternate, SURFACE), "NNNEEE")
+        assertEquals(3, surface.book.train.endings.size)
+        assertTrue(surface.book.best.isEmpty())
+        assertEquals(7, surface.book.train.endings.getValue(TOWER).ticket.moves.size)
+    }
 }

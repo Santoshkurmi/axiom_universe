@@ -42,6 +42,10 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                                         model.weekly(it)
                                     }
                                 }
+                                if (!state.online) TrainEntry(book, !state.busy) {
+                                    close()
+                                    model.launch(book.train.stop)
+                                }
                                 if (!state.online) book.recommendation()?.let { next ->
                                     Text(next.reason, color = Mist)
                                     TextButton(enabled = !state.busy, onClick = { close(); model.launch(next.level) }) {
@@ -85,6 +89,7 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                             "Logbook" -> {
                                 if (book.passengerSaved) Text("Passenger rescued", color = Lamp)
                                 AtlasEntries(book, !state.busy) { save, turn -> close(); model.showRecord(save, turn) }
+                                SavedEndings(book.train, !state.busy) { close(); model.showRecord(it) }
                                 val routes = book.savedRoutes()
                                 Text("Saved routes", Modifier.padding(vertical = 8.dp), color = Copper)
                                 if (routes.isEmpty()) Text("Finish a rescue or branch from a turn to keep its route here.")

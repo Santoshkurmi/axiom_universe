@@ -51,6 +51,7 @@ data class Board(
     val frames: List<Frame>,
     val legal: List<Direction>,
     val recording: List<Direction>? = null,
+    val journey: Journey? = null,
 ) {
     val turn get() = frames.lastIndex
     val current get() = frames.last()
@@ -60,7 +61,13 @@ data class Board(
         cell !in listOf(current.skiff, current.sentinel, berth, pad, passenger)
 
     fun validate(): Board = apply {
-        require(edition == 1 && level in 1..14 && limit in 1..7 && turn in 0..limit)
+        require(edition == 1 && level in 1..19 && limit in 1..7 && turn in 0..limit)
+        require((level in journeyStops) == (journey != null))
+        journey?.let {
+            require(if (level in UNDERPASS..TOWER) it.surge == 2 || it.surge == 3 else it.surge == null)
+            require(it.onward.all { next -> next in TICKET..SURFACE })
+            require(it.onward.isEmpty() || current.outcome == Outcome.Rescued)
+        }
         require(if (level == 8) recording?.size == limit else recording == null)
         require(listOfNotNull(berth, pad, wall, passenger).all { it in 0..24 })
         frames.forEachIndexed { i, f ->

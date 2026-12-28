@@ -9,6 +9,7 @@ internal val stops = linkedMapOf(
 )
 
 internal fun stationLabel(id: Int): String = when (id) {
+    in journeyStops -> "LAST TRAIN"
     7 -> "PRACTICE"
     8 -> "STUDIO"
     else -> (stops.keys.indexOf(id) + 1).toString().padStart(2, '0')
@@ -20,6 +21,7 @@ internal fun nextStation(id: Int): Int? {
 }
 
 internal fun Board.notice(turn: Int): String? = when (level) {
+    in journeyStops -> trainNotice(turn)
     11 -> "Diamond · projected track    /    Ring · active sentinel"
     12 -> if (turn == 0) "One turn late · Queue empty" else {
         val order = frames[turn].queued

@@ -59,6 +59,8 @@ These are engineering phases for private builds. They do not certify the human v
 | 11 | Personal discovery Atlas and replayable observations | Award only from evidence, retain examples and reopen the deciding turn |
 | 12 | Guest route recovery and weekly featured rescue | Server-owned rotation, retry safety and independent progress |
 | 13 | The first three stops of Last Train | Consequences, alternate paths, save and return |
+| 13c | Same-device friendly Mirror Series | Equal conditions, no early reveal and consistent scoring |
+| 13d | Pass-and-play Android screens and review | Privacy curtain, isolated local saves, scorecard and divergent moves |
 | 14 | Private development review and compile handoff | Serial compilation including tests, no test execution |
 
 - Phase 9 built twelve authored rescue IDs, including the delayed queue and projected track, and added an additive migration for connected progress. Rust workspace compilation, test source checks and Clippy passed. No SQL or tests executed.
@@ -67,3 +69,4 @@ These are engineering phases for private builds. They do not certify the human v
 - Phase 12a implemented the server-owned calendar and per-station guest recovery index. Rust compilation and Clippy passed, including test code. SQL remains unexecuted.
 - Phase 12b connected the Android harbor index, resumable guest slots, weekly archive and refresh controls. The phases 11–12b Android app and test sources compiled together with a 384 MiB heap cap. No tests run.
 - Phase 13a compiled the Last Train rules, both surge timings, the long surface route and branch test sources. Both Android libraries rebuilt. No tests run.
+- Phase 13b connected expedition choices, saved endings and route replay on Android. Kotlin app and test sources compiled. No emulator or tests run.

@@ -15,6 +15,7 @@ data class Logbook(
     val echo: Save? = null,
     val atlas: Atlas? = null,
     val suggest: Boolean = true,
+    val train: TrainLog = TrainLog(),
 )
 
 data class LocalGame(val book: Logbook, val board: Board)
@@ -27,9 +28,13 @@ class LocalPlay(
 ) {
     fun resume(): LocalGame {
         val book = storage.read()?.let { codec.decodeFromString<Logbook>(it) } ?: Logbook()
-        require(book.selected in 1..14 && book.best.keys.all { it in stops })
+        require(book.train.stop in journeyStops)
+        require(book.train.endings.all { (id,record) ->
+            id in UNDERPASS..SURFACE && record.finish.level == id && record.ticket.level == TICKET
+        })
+        require(book.selected in 1..19 && book.best.keys.all { it in stops })
         for (records in listOf(book.attempts, book.best)) {
-            require(records.all { (level, save) -> level == save.level && level in 1..14 })
+            require(records.all { (level, save) -> level == save.level && level in 1..19 })
         }
         if (book.atlas == null) {
             // Rebuild once from previously saved clears without changing the active crossing.
@@ -44,6 +49,7 @@ class LocalPlay(
     }
 
     fun open(book: Logbook, level: Int, fresh: Boolean = false): LocalGame {
+        require(level !in journeyStops || level == book.train.stop)
         val attempt = book.attempts[level]
         val saved = when {
             attempt == null -> Save(level, seed())
@@ -51,6 +57,19 @@ class LocalPlay(
             else -> attempt
         }
         return commit(book, rules.resolve(saved, null))
+    }
+
+    fun travel(game: LocalGame, destination: Int): LocalGame {
+        val (book,board) = game
+        val route = requireNotNull(board.journey)
+        require(book.selected == book.train.stop && book.selected == board.level)
+        val revisit = board.level in UNDERPASS..SURFACE && destination == TICKET
+        require(revisit || destination in route.onward)
+        val next = book.copy(train = book.train.copy(stop = destination))
+        // Reopening the junction never erases earlier endings or a separate station save.
+        val crossing = if (revisit) book.attempts.getValue(TICKET).copy(moves = emptyList())
+            else Save(destination, seed())
+        return commit(next, rules.resolve(crossing, null))
     }
 
     fun play(book: Logbook, direction: Direction): LocalGame =
@@ -75,6 +94,8 @@ class LocalPlay(
     fun preview(save: Save): LocalTurn = rules.resolve(save, null)
 
     fun branch(book: Logbook, turn: Int, source: Save = book.attempts.getValue(book.selected)): LocalGame {
+        require(source.level !in journeyStops ||
+            (source.level == book.train.stop && source == book.attempts[book.train.stop]))
         require(turn in 0..source.moves.size)
         val result = rules.resolve(source.copy(moves = source.moves.take(turn)), null)
         return commit(book, result, preserve = true)
@@ -89,6 +110,7 @@ class LocalPlay(
         val personalBest = won && save.level in stops && (previous == null || previous.moves.size > save.moves.size)
         val updated = book.copy(
             selected = save.level,
+            train = book.train.record(book, result),
             atlas = (book.atlas ?: Atlas()).observe(result),
             attempts = book.attempts + (save.level to save),
             best = if (personalBest) book.best + (save.level to save) else book.best,

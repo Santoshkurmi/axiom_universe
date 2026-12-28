@@ -132,12 +132,17 @@ internal fun Wake(
                             else Button(onClick = model::resume, enabled = !state.busy) { Text("Reload save") }
                         } else if (state.review != null) {
                             if (state.preview != null) Text("Saved route • Your current crossing is paused", color = Lamp)
-                            Review(board, turn, model, state.busy, state.online)
+                            Review(board, turn, model, state.busy, state.online || state.preview?.board?.journey != null)
                         } else {
                             if (frame.outcome == Outcome.Active) {
                                 Helm(state, model)
                             } else {
-                                Ending(board, model, state.busy) { sheet = Sheet.Routes }
+                                if (board.journey != null && frame.outcome == Outcome.Rescued) {
+                                    TrainOutcome(board, model, state.busy) { sheet = Sheet.Routes }
+                                } else Ending(board, model, state.busy) { sheet = Sheet.Routes }
+                            }
+                            if (board.level in UNDERPASS..SURFACE && frame.outcome != Outcome.Rescued) {
+                                TextButton(enabled = !state.busy, onClick = { model.travel(TICKET) }) { Text("Revisit ticket hall") }
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                                 TextButton(enabled = turn > 0 && !state.busy,
@@ -242,12 +247,12 @@ private fun Helm(state: PlayState, model: WakeModel) {
 }
 
 @Composable
-private fun Review(board: Board, turn: Int, model: WakeModel, busy: Boolean, online: Boolean) {
+private fun Review(board: Board, turn: Int, model: WakeModel, busy: Boolean, readOnly: Boolean) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(enabled = turn > 0 && !busy, onClick = { model.inspect(turn - 1) }) { Text("Previous") }
         OutlinedButton(enabled = turn < board.turn && !busy, onClick = { model.inspect(turn + 1) }) { Text("Next") }
     }
-    if (turn < board.turn && !online) {
+    if (turn < board.turn && !readOnly) {
         Button(onClick = model::branch, enabled = !busy) { Text("Try from here") }
     }
     TextButton(onClick = { model.inspect(null) }, enabled = !busy) { Text("Return to live turn") }

@@ -117,6 +117,12 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         update { local.open(book, level, fresh) }
     }
 
+    fun travel(stop: Int) {
+        val state = current.value
+        val game = state.game ?: return
+        if (!state.online && state.review == null) update { local.travel(game, stop) }
+    }
+
     fun weekly(week: String) {
         val state = current.value
         val remote = state.remote ?: return
@@ -171,6 +177,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
     fun branch() {
         val state = current.value
         if (state.online) return
+        if (state.preview?.board?.journey != null) return
         val turn = state.review ?: return
         val game = state.game ?: return
         val source = state.preview?.save ?: game.book.attempts.getValue(game.book.selected)
