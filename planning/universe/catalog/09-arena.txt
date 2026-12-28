@@ -1,0 +1,100 @@
+#Territory games|capture borders, footholds, neutral spaces|Swap sides and verify openings remain contestable after the first exchange.
+Ember Lines|Draw a closed frontier around more hearths than your rival.|Unlit hearths migrate.
+Edge Keeper|Claim connected border segments to surround the center without entering it.|Edges decay from exposed ends.
+Rookery|Build towers whose visibility determines control of surrounding cliffs.|Tall towers cast blind spots.
+Banner Relay|Carry standards between outposts to activate linked territory.|Dropping a banner breaks the chain.
+Ring Pressure|Push a neutral boundary toward the other camp with weighted placements.|Central placements lose weight over time.
+Corner Treaty|Secure four corners through promises that prohibit adjacent claims.|One corner becomes shared.
+Terrace War|Raise areas so neighboring lower ground changes allegiance.|Raising ground also creates ramps.
+Island Votes|Win districts by splitting a fixed influence supply among them.|Certain districts count only in pairs.
+Trail Crown|Leave connected claimed tiles behind a moving champion.|Crossing an old trail erases a section.
+#Simultaneous orders|action menus, reveal order, priority|Compare all paired actions and reject a choice that beats every reply.
+Twin Gates|Secretly choose a passage or yield to seize future priority.|The bypass closes next round.
+Bluff Bridge|Commit real and decoy builders to compete for crossing sites.|A scout can reveal one worker.
+Feint Court|Choose a stance that counters the rival's anticipated movement.|Repetition exposes your next stance.
+Silent Draft|Bid simultaneously for a limited shared set of pieces.|Tied pieces change value.
+Crossed Signals|Assign secret goals to visible runners before both teams move.|A goal can be reassigned once.
+Sacrifice Play|Offer a scoring token to force the opponent to reveal a defensive choice.|Declined tokens return doubled.
+Block and Dash|Choose a barrier and a sprint before seeing the rival's lane.|Barriers protect both teams.
+Tandem Claim|Score by matching an ally's hidden choice without matching a rival.|Partners have different clues.
+Mirror Auction|Bid for the right to choose a rule after seeing the board.|The losing bidder takes first move.
+#Piece tactics|movement vocabularies, terrain effects, win conditions|Verify legal replies on each turn. Include repetition and draw handling.
+Borrowed Boots|Copy the last rival move to reach an otherwise inaccessible flag.|Using the copy changes its range.
+Shapeshift Court|Change roles by landing on marked transformation tiles.|A role can exist only once.
+Royal Shelter|Escort a slow crown through shifting zones of control.|Defenders exchange positions.
+Long Jump|Leap over a growing line of pieces to occupy the far end.|Every leap removes a foothold.
+Pivot Guard|Rotate a shield arc to protect two vulnerable pieces.|Rotating also moves the bearer.
+Last Pawn|Trade pieces to end with the only mobile unit.|Corner pieces can revive.
+Leapfrog Parliament|Build a chain of assists that carries the weakest runner furthest.|Strong runners cannot finish.
+Twin Crowns|Keep two leaders apart while forcing the opposing pair together.|An exchange tile swaps leaders.
+Banner Thief|Steal a flag and return by a route that cannot repeat edges.|The rival may move your base.
+#Card craft|draw pools, hand limits, shared discard piles|Evaluate multiple draw orders and require recoverable choices with poor hands.
+Hand Forge|Fuse two cards to invent a move with both costs.|A fused card stays in circulation.
+Ash Draft|Select one card and pass the remaining hand to a rival.|Pass direction changes each round.
+Cinder Ladder|Climb by playing ascending values while preserving a legal final card.|A suit reverses the order.
+Discard Orchard|Plant discarded cards that mature into future actions.|Rivals can harvest early.
+Last Trick|Lose early tricks strategically to win the deciding one.|The lowest card chooses trumps.
+Deck Doctor|Remove cards to make a required sequence reliable within limited draws.|Removed cards benefit your rival.
+Shared Hand|Play from one visible hand to complete a hidden personal pattern.|A refill depends on suit.
+Wild Exchange|Choose what a wild card means for both players until replaced.|The opponent decides when it expires.
+Stack Duel|Add response cards to a chain resolved from newest to oldest.|A cap locks early responses.
+#Arena sports|goal layouts, passing rules, possession costs|Compare mirrored possession starts. No score may depend on network speed.
+Bank Shot|Slide disks off angled walls into guarded goals.|Defenders rotate after rebounds.
+Torch Rugby|Carry a torch through defenders using only backward passes.|Stopping cools the torch.
+Relay Sprint|Choose handoff points to match runners with different acceleration.|A runner must return the baton.
+Ember Catch|Throw a token whose value increases with uninterrupted catches.|The receiver must change lanes.
+Corner Kick|Place teammates to complete a curved pass around a defensive wall.|A defender can switch assignments.
+Circle Chase|Overtake the rival by choosing when to switch concentric lanes.|Crossovers briefly block both lanes.
+Pin Guard|Protect standing pins while knocking over a matching set across the court.|Toppled pins become obstacles.
+Bounce League|Position trampolines to return a ball into an opponent's weak zone.|Pads lose elasticity after each use.
+Team Balance|Distribute athletes among linked seesaws to lift a scoring platform.|Opponents can relocate one weight.
+#Draft and trade|resource scarcity, conversion rates, revealed goals|Check that trades create real gains and no repeatable infinite-value cycle.
+Coal Bazaar|Exchange sets of coals to complete contracts before opponents.|Contracts share one final ingredient.
+Auction Clock|Drop out of a rising auction at the right price to fund later prizes.|A prize unlocks a discount.
+Double Bluff|Offer two bundles while the other player chooses which you keep.|Values depend on existing collections.
+Caravan Draft|Recruit specialists that unlock the next stop along a trade road.|A recruit displaces another.
+Public Purse|Contribute to a common pot while saving enough for a private objective.|Excess contributions earn initiative.
+Barter Wheel|Rotate a ring of deals to agree on a simultaneous exchange.|One participant can veto a link.
+Foundry Futures|Reserve future production slots before anyone sees the final order.|Early slots have lower output.
+Dealer Choice|Set a price that lets you profit whether your rival buys or sells.|An inventory cap forces liquidation.
+Hearth Commons|Manage shared fuel extraction while keeping your own forge competitive.|The common fire collapses below a threshold.
+#Squad planning|team composition, linked abilities, scene goals|Simulate full role interactions and compare simple fixed teams with adaptive ones.
+Duo Draft|Choose two specialists whose abilities unlock each other.|One role cannot initiate.
+Bench Rotation|Substitute tired champions while maintaining a required team shape.|Returning champions lose a turn.
+Link Captain|Choose a leader whose orders propagate through adjacent teammates.|A gap interrupts the chain.
+Stagger Line|Arrange allies so one action triggers a useful cascade of assists.|An ally can respond only once.
+Crowd Favorite|Assign spotlight time to satisfy different supporter groups while pursuing the win.|One supporter switches favorites.
+Two Fronts|Split a team between simultaneous contests with different scoring conditions.|An athlete can transfer at halftime.
+Coach's Board|Issue conditional responses to an autonomous team before kickoff.|One command triggers a cooldown.
+Final Reserve|Hold one unrevealed specialist to counter a late formation change.|Bench space reduces the starting squad.
+Shadow Team|Rotate opponents' visible roles into your own plan after each round.|One role remains fixed.
+#Board manipulation|movable terrain, shifting objectives, shared tools|Require at least two ways to contest a changed board.
+Tilted Field|Tip the arena to slide loose pieces toward personal goals.|Each tilt hands control to the opponent.
+Rotating Districts|Turn a district underneath both teams to change the scoring line.|A landmark stays fixed.
+Trapdoor Ball|Open floor panels to move a ball between upper and lower courts.|Players occupy only one court each.
+Build the Race|Alternate placing tiles on the course both runners must use.|Each player has a different finish.
+Rising Floor|Nominate tiles to rise before a hazard sweeps low ground.|The tallest tiles sink afterward.
+Portable Goal|Carry your own scoring gate into a favorable position.|The gate scores for either team.
+Wall Draft|Trade the ability to move for the right to reshape a corridor.|Walls become neutral after two turns.
+Paired Portals|Set entrance and exit positions that both teams may exploit.|A traversal reverses the pair.
+Shrinking Ring|Choose which outer row disappears to preserve your strongest formation.|Removed pieces leave temporary echoes.
+#Reading rivals|visible tells, hidden intentions, information costs|Use fictional opponents with explicit behavioral rules. Require a useful observation.
+Second Guess|Predict which resource a rival will contest and commit elsewhere.|The rival adapts to repeated avoidance.
+Decoy Trail|Place false footprints to conceal the route of a flag carrier.|A tracker can verify one step.
+Hidden Standard|Deduce which moving piece holds the flag from passing restrictions.|The flag can change hands once.
+Tellkeeper|Spend observation tokens to learn the opponent's opening policy.|Their policy changes after a loss.
+Fog Chessboard|Move scouts to reveal just enough ground for a safe escort.|Sight trails expire.
+Pattern Breaker|Teach a predictable opponent to expect one attack then change your plan.|Learning uses only recent rounds.
+Counterbid|Infer a rival's private valuations from rejected trades.|A rival values complementary pairs.
+Last Signal|Conceal your final scoring zone while satisfying visible checkpoint obligations.|A spectator reveals one checkpoint.
+Shadow Race|Infer the position of an unseen runner from shared gate movements.|Some gates can be triggered remotely.
+#Cooperative arenas|role-specific tools, joint constraints, limited communication|Provide a solo stand-in and verify that both roles change the shared outcome.
+Twin Keepers|Defend two gates with a shared shield that travels between them.|Only one keeper sees incoming angles.
+Lantern Pairs|One marks safe paths while the other moves a light through darkness.|Markers vanish when stepped on.
+Split Clock|One player controls time and the other controls movement to cross a shifting arena.|Time advances in uneven steps.
+Catch and Cast|Transfer a charge between partners until both score together.|Each transfer changes its range.
+Rescue Chain|Build an alternating line of teammates to pull a stranded player clear.|Each grip has a direction.
+Team Tangram|Assemble a target silhouette using separate halves of a shared inventory.|Partners can exchange one piece.
+Secret Coach|Send a teammate a limited number of directional hints about hidden scoring zones.|The teammate sees obstacles you cannot.
+Shared Momentum|Push opposite ends of a long object to navigate a narrow arena.|An offset weight changes its rotation.
+Final Concord|Reach separate objectives by choosing compatible rules for the next round.|Each player can protect one rule.

@@ -1,0 +1,100 @@
+#Rhythm engines|pulse lengths, accents, rests|Provide a silent visual grid with identical timing information and an untimed edit mode.
+Bell Orchard|Offset two repeating bells so a flower opens on their shared beat.|One bell skips every other cycle.
+Missing Pulse|Fill the gaps in a damaged rhythmic pattern from its visible repeats.|The repeat begins on a pickup.
+Offbeat Steps|Move only through spaces left empty by a marching pattern.|Swap the strong beats.
+Echo Hand|Repeat a call while transforming its final accent.|Add a silent response beat.
+Pulse Divider|Split a steady pulse into nested groups matching several dancers.|The dancers change partners.
+Beat Baker|Stretch short patterns to fit an exact interval without moving accents.|Pin an interior beat.
+Rolling Rest|Pass one silent beat around a circle to prevent collisions.|A player holds two adjacent beats.
+Rhythm Trader|Exchange blocks of time between competing percussion lines.|An exchange displaces the following notes.
+Meter Shift|Find a new grouping that lets two incompatible loops end together.|One loop trails by a beat.
+#Echo chambers|room geometry, reflection delays, surface properties|Keep the visible arrival trace consistent with every viable room.
+Room in the Dark|Send one pulse and reconstruct a chamber from return times.|A wall absorbs the second return.
+Echo Hunter|Locate a hidden caller from differences between two receivers.|One receiver moves slowly.
+Cave Choir|Place performers so reflected calls reach a common seat together.|A hanging curtain shortens echoes.
+Soft Wall|Add absorbers to silence one reflection while preserving another.|Panel size is limited.
+Echo Vault|Arrange repeating reflections into a required opening rhythm.|A door alters the room after each beat.
+Whisper Arch|Curve walls to carry a quiet message around a busy plaza.|Keep an adjacent room silent.
+Tunnel Count|Distinguish connected passages by comparing how many echoes return.|A passage branches behind a bend.
+Acoustic Portrait|Match an unknown space to a set of candidate interiors by selecting probes.|Rooms differ only near their ceilings.
+Echo Ferry|Place stepping stones at the apparent locations of successive sound returns.|A strong reflection creates two possibilities.
+#Pattern memory|sequence lengths, distractors, cue vocabulary|Make memory demands explicit. Include a transcript and an assisted rehearsal path.
+Lantern Recall|Rebuild the order of a procession after its lights fade.|Different groups use the same lantern.
+Pattern Thief|Spot which short phrase was stolen from a shifting loop.|The loop starts elsewhere.
+Memory Palace|Assign visual motifs to locations so a later walk reproduces a story.|The return route reverses.
+Silent Conductor|Keep an internal beat through a missing section and mark the reentry.|The tempo ramps beforehand.
+Mirror Phrase|Reverse only the order of highlighted events within a larger sequence.|Highlight windows overlap.
+Two Listeners|Combine partial records of one performance into a complete timeline.|One listener arrived late.
+Forget Me Knot|Choose a few events to pin before trying to reproduce a longer pattern.|Pinned events obscure neighboring details.
+Accent Chase|Follow a single changing accent across otherwise identical loops.|The accent jumps between layers.
+Moth Alphabet|Teach a lantern moth recurring signs so it completes an unfinished pattern.|The same sign means different things at dusk.
+#Kinetic sculpture|pendulum lengths, release order, moving obstructions|Check contacts through time with a scrubber and visible before-and-after poses.
+Pendulum Gate|Release swinging weights so a corridor briefly opens.|One weight passes twice per cycle.
+Mobile Maker|Hang ornaments on branching rods to balance a rotating sculpture.|Rods can carry unequal lengths.
+Falling Chimes|Drop beads from staggered heights to strike a target sequence.|The floor rises.
+Breathing Bridge|Cross a walkway as sections expand and contract out of phase.|A section reacts to weight.
+Glass Rain|Set deflectors to sort falling droplets into a repeating rhythm.|Two drops merge on impact.
+Magnet Dance|Turn a field to make suspended needles follow a wave.|Heavy needles lag.
+Dancing Steps|Place hinged tiles so one footfall triggers a distant rising step.|Some tiles invert movement.
+Whirling Petals|Open petals in sequence to guide a rolling pearl to the center.|A petal can only close once.
+Tipping Forest|Angle falling rods so a wave of movement skips protected bells.|A fork must reunite.
+#Sound shapes|waveform silhouettes, adjustable resonators, damping|Validate success by visible shape envelopes rather than pitch recognition.
+String Garden|Set string lengths to match a family of visible vibration shapes.|One length change affects two strings.
+Quiet Point|Move a seat to find where opposing pulses cancel throughout a cycle.|A pulse source travels.
+Vase Finder|Choose taps to distinguish hollow sculptures by their fading traces.|Two vases have identical first peaks.
+Harmonic Ladder|Stack visible vibration modes to reach a target outline.|Remove the strongest mode.
+Drum Skin|Adjust rim tensions until a powder pattern becomes symmetric.|One attachment is fixed.
+Ringing Glass|Damp a vibrating glass enough to transport it while preserving a signal.|Every stop adds a pulse.
+Wind Pipes|Connect air columns to reproduce specified relative wave lengths.|A junction changes effective length.
+Sonic Brush|Vary the tremor of a pen to draw a requested edge texture.|Ink thickness depends on speed.
+Resonance Cart|Choose wheel spacing to avoid exciting a fragile load on uneven ground.|The spacing of bumps changes.
+#Choreography|floor plans, partner rules, cadence|Check all dancers for collision and role parity. Provide still poses.
+Partner Carousel|Plan swaps so each dancer meets every required partner.|A dancer cannot cross the center.
+Ribbon Ensemble|Design formations that keep linked streamers untangled.|Some streamers shorten.
+Statue Garden|Freeze selected dancers to cast stepping stones for the others.|Frozen poses slowly rotate.
+Four Corners|Call group directions to fill marked floor shapes exactly.|Different groups turn at different speeds.
+Dance Canon|Delay copies of one short routine to fill a moving pattern.|One copy mirrors the leader.
+Lift Sequence|Assign partners to carry a performer across gaps without losing support.|One partner needs a rest.
+Curtain Shadows|Route dancers behind screens to create the impression of an impossible jump.|An audience changes sides.
+Weight of Applause|Move performers to keep a tilting stage level through each pose.|A prop rolls independently.
+Solo Spotlight|Pass attention among performers without leaving anyone unlit too long.|A solo locks the beam.
+#Ensemble management|performer stamina, part requirements, rehearsal slots|Validate every performance segment and ensure more than one staffing plan is competitive.
+Orchestra Pit|Seat sections so every player can see a leader and hear a partner.|A tall instrument blocks sight.
+Breath Exchange|Stagger rests to sustain one continuous visible line.|Long passages require longer recovery.
+Last Rehearsal|Allocate practice to the sections whose mistakes would spread furthest.|One rehearsal benefits neighboring groups.
+Tour Bus|Choose a touring cast that covers incompatible roles at each stop.|Costumes require luggage space.
+Substitute Soloist|Reassign parts after a performer leaves without breaking handoffs.|A deputy can lead only once.
+Festival Stages|Schedule overlapping acts so audiences can travel between favorites.|A setup crew is shared.
+Page Turner|Place page breaks where players can turn without missing a cue.|Two players share a stand.
+Encore Vote|Assemble an encore satisfying groups with conflicting requests.|Performers can veto one demanding act.
+Soundcheck|Adjust relative levels until every visual line remains distinguishable.|The crowd absorbs different bands.
+#Pulse communication|signal alphabet, channel delays, interference|Every message must be distinguishable from the receiver's allowed observations.
+Three Flags|Invent a short signal sequence that directs a partner through marked choices.|One flag cannot repeat.
+Firefly Census|Separate interleaved flash patterns into their individual sources.|Two insects synchronize briefly.
+Call and Answer|Select replies that keep a conversation going while revealing a caller's intent.|An answer can have two meanings.
+Semaphore Hill|Coordinate distant flagpoles whose lines of sight open at different times.|A hill blocks return traffic.
+Bell Courier|Forward a warning between towers without repeating a message twice.|Some towers remember only the last call.
+Silent Interval|Use a deliberate pause to distinguish two otherwise identical signals.|The receiver's clock drifts.
+Translator Birds|Teach two flocks a common set of gesture meanings through examples.|One flock cannot distinguish similar motions.
+Noise Garden|Protect a faint repeating signal by relocating noisy garden machines.|A noise source moves every cycle.
+Pulse Postcard|Arrange luminous marks so a moving viewer sees the intended greeting.|The viewer may arrive from either end.
+#Listening landscapes|attention radius, source schedules, echoes|Make every source visible in an equivalent silent view.
+Night Watch|Place listening posts to detect every crossing of a garden wall.|Keep false alarms below a limit.
+Rain Ensemble|Place bowls under a changing roof to capture drops in a desired rhythm.|Water changes each bowl's response.
+Bell Weather|Infer incoming wind direction from the order of distant chimes.|A sheltered bell responds late.
+Footfall Map|Identify the path taken through different floor textures from a trace.|One floor has been replaced.
+Sleeping Grove|Guide a noisy cart through the valley during natural masking sounds.|A wheel starts squeaking.
+Thunder Distance|Locate a moving storm by pairing distant flashes and delayed pulses.|Echoes create extra arrivals.
+Fountain Painter|Shape overlapping water jets to create silent pockets in a plaza.|Visitors request different pocket sizes.
+Bat Ballet|Navigate by spending a limited number of spatial pulses.|Each pulse disturbs resting moths.
+Sound Souvenir|Select locations that capture all requested ambient layers in one recording.|A rare layer can be heard only once.
+#Pattern invention|tile vocabulary, structural briefs, protected motifs|Verify the stated structure and reward novel working arrangements without ranking taste.
+Patchwork Pulse|Compose an original visual rhythm from tiles with matching boundaries.|A required tile is off-center.
+Variation Tree|Transform one motif into several recognizable descendants under operation limits.|Undo a change in one branch.
+Palindrome Stage|Build a routine that reads identically in reverse.|The center must be silent.
+Counterpoint Paths|Draw two independent moving lines that intersect at specified beats.|Their slopes must differ at meetings.
+Calligraphy Loop|Design a seamless repeating gesture with no sudden change in speed.|One segment must stay straight.
+Rhythm Fountain|Map pulse strength to water height to fill a moving envelope.|A basin stores previous splashes.
+Alien Lullaby|Arrange calm and active patterns that settle fictional creatures with visible preferences.|One creature copies another's state.
+Pattern Economy|Cover a long performance with the fewest reusable sections.|Repeating a section changes its accent.
+Festival Finale|Combine satisfying earlier motifs into a finale meeting several structural promises.|A borrowed motif must remain intact.

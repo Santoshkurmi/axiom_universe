@@ -1,0 +1,100 @@
+#Air racing|turn geometry, wind lanes, gate order|Check the route inside the glider's turning envelope and provide a slow practice line.
+Needle Run|Bank through staggered hoops while keeping a speed streak.|A gate tilts after each lap.
+Redline|Manage engine heat to finish a pursuit before the rival.|Cool air sits off the racing line.
+Draft Duel|Ride a rival’s slipstream and choose the breakaway moment.|A crosswind shifts the wake.
+Gate Gambit|Skip low-value checkpoints to bank a higher course score.|Missed gates close shortcuts.
+Wing Relay|Transfer a race pennant at speed between specialist pilots.|The handoff corridor climbs.
+Ridge Ribbon|Hug a twisting ridge at a safe racing distance.|The ridge splits near the summit.
+Sky Slalom|Alternate prescribed passing sides while carrying momentum downhill.|Change gate spacing after each success.
+Last Air|Choose a climb height before gliding an entire lap without thrust.|A headwind rises halfway.
+Pace Pilot|Lead a pack that must cross together within a speed band.|The slowest pilot changes on climbs.
+#Thermals|lift columns, altitude bands, wind cycles|Trace altitude and lateral drift. Require an approach with recoverable energy.
+Cloud Ladder|Circle in rising air until the next cloud is reachable.|Columns drift while you climb.
+Thermal Detective|Infer invisible updrafts from leaf motion and steer into lift.|False cues point to downdrafts.
+Roof of Mist|Skim above a moving fog floor without entering restricted high air.|The corridor pinches.
+Dandelion Race|Blow short gusts to keep floating seeds airborne together.|Some seeds spin faster.
+Sun Chaser|Follow moving sun patches that create delayed lift over dark ground.|Cloud shadows break the pattern.
+Altitude Bank|Charge a reserve during descent and spend it to escape a sink zone.|The reserve leaks.
+Lift Sculptor|Position sunlit roofs to shape updrafts for a visiting glider.|One roof casts a long shadow.
+Crosswind Corkscrew|Spiral around a tower to sample each altitude once.|One level reverses wind.
+Thin Air|Shed ballast in stages to keep a balloon inside a moving band.|A cooling cloud contracts it.
+#Stunt school|maneuver chains, energy costs, landing orientation|Accept only executable chains with a safe exit and a readable recovery cue.
+Inverted Ticket|Roll through differently oriented frames without losing alignment.|One frame spins freely.
+Ribbon Writer|Trace large sky letters with a limited smoke trail.|Wind displaces old strokes.
+Loop Ladder|Chain loops of increasing size under a fixed height ceiling.|Gravity strengthens on descent.
+Snap Turn|Pivot around a marker to reverse direction inside a tight box.|The marker drifts.
+Perfect Stall|Hold a glider almost still above a moving spotlight.|A gust changes lift.
+Combo Tail|Choose tricks that preserve enough energy for the exit maneuver.|Repeated tricks lose value.
+Wingtip Brush|Touch marked flags with alternating wingtips while keeping the nose clear.|Change the wingspan mid-course.
+Rotor Skip|Bounce an airboard off fan currents to chain aerial flips.|Each fan spins down after contact.
+Mirror Show|Fly the missing half of a synchronized aerial routine.|The symmetry axis changes.
+#Precision landings|landing footprints, weight shift, surface response|Allow a visible margin in position and speed. Keep precision training repeatable.
+Rooftop Mail|Release parcels so their separate parachutes land on matching roofs.|Canopies open at different heights.
+Runway Puzzle|Adjust flap settings to stop within a short marked strip.|A tailwind starts after touchdown.
+Nest Landing|Fold wings at the right altitude to slip through a narrow nest opening.|The opening sways.
+Balloon Dock|Catch a hanging anchor with minimal sideways swing.|An anchored balloon pulls back.
+Leaf Hopper|Land on successive floating leaves without tipping them.|Every leaf has a different balance point.
+Ski Ramp|Shape a snowy landing curve that absorbs a glider's descent.|The landing direction changes.
+Sling Delivery|Shorten a dangling cargo line so a package lands before its carrier.|A ring catches loose cable.
+Rolling Platform|Match the speed of a moving deck before lowering the wheels.|Deck sections travel separately.
+Foam Pads|Place one-use cushions to arrest a tumbling sports pod.|Landing compresses adjacent cushions.
+#Kite craft|line tension, sail profile, anchor motion|Model line contact and tension over time. Reject invisible line intersections.
+Kite Surgeon|Trim a torn kite to steady it in gusts.|Preserve the printed emblem.
+Line Dancer|Walk the anchor to make a kite thread a skyline.|Anchor paths cross pedestrian lanes.
+Wind Catch|Orient a kite net to collect drifting tokens of one shape.|Unwanted tokens weigh it down.
+Kite Train|Space sails along one line so each flies in clean air.|A weak link limits pull.
+Slack Trick|Create a brief slack loop to slip a kite behind an arch.|A snag shortens the remaining line.
+Tail Maker|Distribute tassels to stop an asymmetric kite from spinning.|The wind switches sides.
+Kite Duel|Steer a ribbon to tag the rival's tail while protecting your own.|Tails lengthen after misses.
+Anchor Leap|Transfer a flying kite between ground pilots without losing altitude.|A pilot must walk backward.
+Storm Thread|Reel line through a sequence of tension targets to open a sky vault.|A wet line stretches.
+#Sky sports|scoring zones, moving targets, possession rules|Play both sides from swapped starts and check whether every role matters.
+Cloud Polo|Pass an airball between riders before scoring through a high ring.|The scoring ring sinks after a pass.
+Wind Curling|Slide gliding stones toward a floating bullseye using sweeping gusts.|Each stone leaves a wake.
+Sky Volleyball|Tilt a shared sail to volley a ball over a cloud bank.|The ball gains lift each touch.
+Glider Golf|Chain controlled launches to reach a distant air pocket in few strokes.|Air pockets move after landing.
+Wing Tag|Pass a glowing mark before it cools on your wing.|The previous holder gains brief immunity.
+Air Archery|Lead a swinging target from a moving glider using a harmless ribbon dart.|The dart unfurls midway.
+Cloud Climb|Claim altitude flags by holding position against a moving rival.|Flag values follow wind direction.
+Tower Toss|Throw a returning disk through windows and catch it from another balcony.|Curved wind tunnels redirect returns.
+Sky Lacrosse|Scoop loose light orbs into a net and release a scoring cluster.|A heavy cluster slows turning.
+#Aerial navigation|landmarks, routes, compass faults|Every disorientation must have at least one timely observable correction.
+Compass Drift|Calibrate a drifting compass by flying between known landmarks.|Calibration is lost inside storms.
+Island Hopping|Choose refueling terraces that maximize unexplored ground photographed.|Fuel prices rise on repeated landings.
+Beacon Home|Return to base by following changing signal strength in cloud.|A mountain casts a signal shadow.
+Blind Descent|Use altitude contours to descend through a hidden valley.|One instrument reads relative height.
+Sun Bearing|Maintain a heading using a moving sun and wing shadow.|Cloud breaks shorten observation windows.
+Scout Loop|Draw a closed aerial survey covering every search zone once.|Some zones require crosswise passes.
+Weather Bet|Choose between a short uncertain cloud route and a longer clear corridor.|A scout provides one updated forecast.
+Mountain Mail|Visit perches in an order that keeps a fading message legible.|Higher air preserves ink.
+Lost Formation|Identify your place in a flock from the visible neighboring wing patterns.|The flock turns while you rejoin.
+#Wing design|airfoils, center of mass, joint travel|Compare toy flight traces under several conditions and reject globally dominant parts.
+Hangar Trial|Assemble a wing that lifts the heaviest payload from a short strip.|Increase the drag penalty.
+Sweepback|Change wing geometry in flight to alternate speed and tight turns.|A hinge heats with use.
+Glide Ratio|Shape a glider for distance while clearing a mandatory ridge.|Move the ridge farther from launch.
+Wobble Fix|Shift interior weights to eliminate a persistent roll.|A cargo door opens in flight.
+Rotor Garden|Choose blade pitch and rotor spacing for a stable hovering platform.|One rotor must share drive power.
+Rain Skin|Place waterproof patches so a paper glider survives a wet race.|Patches stiffen the wing.
+Folding Hangar|Design wings that fit a narrow launch tube and expand in open air.|The tube curves.
+Wind Tunnel|Place telltales to discover where airflow stops following a wing.|A small dent changes the pattern.
+Hybrid Pilot|Decide when a machine should switch from flapping to gliding.|Flapping stores spring energy.
+#Cloud rescue|sight cones, rescue gear, return range|Check pickup and return separately. Offer an untimed rescue plan.
+Falling Stars|Catch descending lanterns on a stretched sheet before they reach the ground.|One lantern splits.
+Rope Drop|Aim a rescue rope around a ledge to reach a stranded climber.|A wind gust swings the line.
+Stray Chicks|Coax fledglings into a moving formation that reaches the correct nest.|They copy the nearest wing.
+Sky Hospital|Choose the order of pickups based on how each passenger changes flight balance.|One passenger must stay level.
+Storm Escort|Use a wide glider to shelter smaller flyers through a rain band.|Rain angles change at altitude.
+Avalanche Watch|Place warning flags where a search team can see a rolling snow front.|A cloud hides the highest ridge.
+Lost Balloon|Predict a free balloon's landing and prepare a safe catch zone.|It sheds ballast once.
+Signal Painter|Draw visible instructions on the ground so a lost pilot can land.|The pilot sees one strip at a time.
+Last Umbrella|Pass a single emergency canopy among falling performers to slow all descents.|Reopening costs height.
+#Wind instruments|gust shapes, fan cycles, wind shadows|Show force cues before commitments and compare with a no-wind baseline.
+Fan Maze|Reverse courtyard fans to blow a floating key around corners.|Two fans share a switch.
+Wind Sock|Infer the order of wind changes from a forest of trailing flags.|Long flags react slowly.
+Gale Gardener|Place screens to create one calm pocket inside converging gusts.|A screen can rotate once.
+Whirlwind|Steer the center of a vortex to separate light and heavy tokens.|Its radius grows with captured objects.
+Wind Loom|Weave crossing air streams to braid ribbons in a prescribed order.|A ribbon sticks to the first gust.
+Gust Recorder|Sample a wind cycle and replay it backwards to return an airship.|The recorder skips silent intervals.
+Sail Elevator|Angle floor vents to lift objects in a requested delivery order.|A heavy object blocks flow.
+Breeze Thief|Divert part of a rival's airflow to power your glider without stalling either.|Both gliders change altitude.
+Feather Balance|Alternate puff strength left and right to keep a feather balanced upright.|The feather gradually absorbs dew.
