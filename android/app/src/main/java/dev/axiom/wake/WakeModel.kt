@@ -83,6 +83,7 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
             } catch (e: Exception) {
                 val error = when ((e as? ServiceError)?.status) {
                     401 -> "This guest session has ended. Reconnect to start a new one."
+                    409 -> "The featured rescue has changed. Reconnect for the current week."
                     429 -> "The guest limit has been reached. Local play is available."
                     else -> "Connection interrupted. Reconnect to check the last confirmed turn."
                 }
@@ -104,11 +105,22 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         val state = current.value
         if (state.online) {
             val remote = state.remote ?: return
-            if (state.error == null) connected { network.start(remote, level) }
+            if (state.error == null) connected {
+                val week = remote.receipt.week
+                if (fresh && week != null && week == remote.harbor.featured.week) {
+                    network.weekly(remote, week, fresh = true)
+                } else network.open(remote, level, fresh)
+            }
             return
         }
         val book = state.game?.book ?: return
         update { local.open(book, level, fresh) }
+    }
+
+    fun weekly(week: String) {
+        val state = current.value
+        val remote = state.remote ?: return
+        if (state.error == null) connected { network.weekly(remote, week) }
     }
 
     fun commit() {

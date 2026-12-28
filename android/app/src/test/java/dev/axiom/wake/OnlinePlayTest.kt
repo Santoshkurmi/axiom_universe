@@ -19,6 +19,10 @@ class OnlinePlayTest {
         val tokenText = "a".repeat(64)
         private val id = UUID.randomUUID().toString()
         var record = Save(1, 0)
+        private val weeklyId = UUID.randomUUID().toString()
+        val monday = "2026-12-28"
+        var rolled = false
+        private val weekly get() = codec.encodeToString(Receipt(weeklyId, 0, board(Save(1,0)), monday))
 
         override fun request(method: String, path: String, token: String?, body: String?): String {
             if (path == "/v1/guests") {
@@ -33,10 +37,16 @@ class OnlinePlayTest {
                     deleted = true
                     return """{"deleted":true}"""
                 }
-                "/v1/progress" -> return """{"completed":[3]}"""
+                "/v1/harbor" -> return codec.encodeToString(GuestHarbor(
+                    setOf(3), listOf(RouteRef(id, 1, record.moves.size)), Feature(monday, 1), emptyList()))
+                "/v1/attempts/$weeklyId" -> return weekly
                 "/v1/attempts" -> {
                     starts.add(requireNotNull(body))
                     if (loseStart) throw IOException()
+                    if (monday in body) {
+                        if (rolled) throw ServiceError(409)
+                        return weekly
+                    }
                 }
                 "/v1/attempts/$id/moves" -> {
                     submits.add(requireNotNull(body))
@@ -119,5 +129,32 @@ class OnlinePlayTest {
         }
         HttpGuestApi("http://127.0.0.1:8080", true)
         HttpGuestApi("https://example.org", false)
+    }
+
+    @Test fun switchBetweenRegularAndWeeklyWithoutAnotherStart() {
+        val regular = online.connect()
+        val weekly = online.weekly(regular, api.monday)
+        assertNotEquals(regular.receipt.attemptId, weekly.receipt.attemptId)
+        val resumed = online.open(weekly, 1, fresh = false)
+        assertEquals(regular.receipt, resumed.receipt)
+        assertEquals(weekly.receipt, online.weekly(resumed, api.monday).receipt)
+        assertEquals(2, api.starts.size)
+    }
+
+    @Test fun rolloverRejectsANewStartWithoutStickingInRetry() {
+        val regular = online.connect()
+        api.rolled = true
+        assertThrows(ServiceError::class.java) { online.weekly(regular, api.monday) }
+        assertEquals(regular, online.connect())
+        assertEquals(2, api.starts.size)
+    }
+
+    @Test fun clearedWeekSurvivesRestartAndCannotBecomeARegularSlot() {
+        val game = online.connect()
+        val won = Receipt(UUID.randomUUID().toString(), 1, board(Save(1,0,listOf(Direction.East)), Outcome.Rescued), api.monday)
+        val updated = game.harbor.accepted(won).accepted(won.copy(revision = 0, view = board(Save(1,0))))
+        assertEquals(game.harbor.routes, updated.routes)
+        assertTrue(updated.weeks.single().cleared)
+        assertThrows(IllegalArgumentException::class.java) { updated.copy(routes = updated.weeks).validate() }
     }
 }

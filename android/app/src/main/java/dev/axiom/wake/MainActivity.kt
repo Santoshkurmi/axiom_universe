@@ -102,6 +102,9 @@ internal fun Wake(
                         if (showStation) {
                             Station(lit || restored, lit && !reduced && state.justMoved)
                         }
+                        state.remote?.receipt?.week?.let {
+                            Text("Weekly rescue · $it", color = Lamp, style = MaterialTheme.typography.labelMedium)
+                        }
                         Objectives(board, frame)
                         board.notice(turn)?.let { Text(it, color = Lamp, style = MaterialTheme.typography.bodyMedium) }
                         board.recording?.let { orders ->
@@ -139,7 +142,9 @@ internal fun Wake(
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                                 TextButton(enabled = turn > 0 && !state.busy,
                                     onClick = { model.inspect(turn - 1) }) { Text("Review") }
-                                TextButton(enabled = !state.busy, onClick = {
+                                val archived = state.remote?.let { it.receipt.week != null &&
+                                    it.receipt.week != it.harbor.featured.week } == true
+                                if (!archived) TextButton(enabled = !state.busy, onClick = {
                                     if (frame.outcome == Outcome.Active && turn > 0) sheet = Sheet.Restart
                                     else model.launch(board.level, fresh = true)
                                 }) { Text("Restart") }

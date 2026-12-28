@@ -36,6 +36,12 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                             "Stations" -> {
                                 Text(if (state.online) "Connected guest" else "On this device",
                                     Modifier.padding(vertical = 8.dp), color = Copper)
+                                state.remote?.let { remote ->
+                                    GuestWeeks(remote.harbor, !state.busy && state.error == null) {
+                                        close()
+                                        model.weekly(it)
+                                    }
+                                }
                                 if (!state.online) book.recommendation()?.let { next ->
                                     Text(next.reason, color = Mist)
                                     TextButton(enabled = !state.busy, onClick = { close(); model.launch(next.level) }) {
@@ -50,11 +56,14 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                                     val best = if (state.online) null else book.best[level]
                                     TextButton(onClick = {
                                         close()
-                                        if (!state.online || state.board?.level != level) model.launch(level)
+                                        model.launch(level)
                                     }, enabled = !state.busy && state.error == null,
                                         modifier = Modifier.fillMaxWidth()) {
                                         Text("${stationLabel(level)}    $name", Modifier.weight(1f), color = Ivory)
                                         if (level in completed) Text(if (best == null) "✓" else "✓ ${best.moves.size}", color = Mint)
+                                        else if (state.online) state.remote?.harbor?.routes?.find { it.level == level }?.let {
+                                            Text("Turn ${it.revision}", color = Mist)
+                                        }
                                     }
                                 }
                                 if (!state.online) {
@@ -91,7 +100,8 @@ internal fun Routes(state: PlayState, reduced: Boolean, setReduced: (Boolean) ->
                                     Switch(checked = reduced, onCheckedChange = setReduced, modifier = Modifier.testTag("motion"))
                                 }
                                 if (state.online) {
-                                    Text("Changing routes starts a new online attempt. Local progress stays separate.")
+                                    Text("Station and weekly attempts resume separately. Local progress stays on this device.")
+                                    TextButton(onClick = { close(); model.connect() }, enabled = !state.busy) { Text("Refresh harbor") }
                                     Button(onClick = { close(); model.resume() }, enabled = !state.busy) { Text("Play locally") }
                                     TextButton(onClick = delete, enabled = !state.busy) { Text("Delete online guest") }
                                 } else {
@@ -178,4 +188,21 @@ internal fun Pontoon(board: Board, close: () -> Unit, place: (Int?) -> Unit) {
                 }
             }
         }, confirmButton = { TextButton(onClick = close) { Text("Cancel") } })
+}
+
+@Composable
+private fun GuestWeeks(harbor: GuestHarbor, enabled: Boolean, open: (String) -> Unit) {
+    val feature = harbor.featured
+    val current = harbor.weeks.find { it.week == feature.week }
+    Text("Week of ${feature.week}", color = Lamp)
+    Button(onClick = { open(feature.week) }, enabled = enabled) {
+        Text((if (current == null) "Start " else "Resume ") + feature.level.stopName())
+    }
+    if (current?.cleared == true) Text("Weekly rescue complete", color = Mint)
+    for (slot in harbor.weeks.filter { it.week != feature.week }) {
+        TextButton(enabled = enabled, onClick = { open(requireNotNull(slot.week)) }) {
+            Text("${slot.week}  ·  ${slot.level.stopName()}" + if (slot.cleared) " ✓" else "")
+        }
+    }
+    HorizontalDivider(Modifier.padding(vertical = 8.dp))
 }

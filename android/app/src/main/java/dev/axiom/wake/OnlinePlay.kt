@@ -9,6 +9,7 @@ data class Receipt(
     @SerialName("attempt_id") val attemptId: String,
     val revision: Int,
     val view: Board,
+    @SerialName("week_of") val week: String? = null,
 ) {
     fun validate(): Receipt = apply {
         UUID.fromString(attemptId)
@@ -19,9 +20,11 @@ data class Receipt(
 @Serializable
 private data class Guest(val token: String)
 @Serializable
-private data class Progress(val completed: Set<Int>)
-@Serializable
-private data class Begin(@SerialName("request_id") val requestId: String, val level: Int)
+private data class Begin(
+    @SerialName("request_id") val requestId: String,
+    val level: Int,
+    @SerialName("week_of") val week: String? = null,
+)
 @Serializable
 private data class Action(
     @SerialName("action_id") val actionId: String,
@@ -36,8 +39,6 @@ private data class Account(
     val pendingStart: Begin? = null,
     val pendingAction: Action? = null,
 )
-
-data class OnlineGame(val receipt: Receipt, val completed: Set<Int>)
 
 /** All calls are serialized on the same worker as local play. Never opens a local logbook. */
 class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
@@ -72,8 +73,8 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
             else -> account
         }
         val latest = refresh(restored)
-        val progress = codec.decodeFromString<Progress>(request(latest, "GET", "/v1/progress"))
-        return OnlineGame(requireNotNull(latest.receipt), progress.completed)
+        val harbor = codec.decodeFromString<GuestHarbor>(request(latest, "GET", "/v1/harbor")).validate()
+        return OnlineGame(requireNotNull(latest.receipt), harbor)
     }
 
     private fun current(game: OnlineGame): Account {
@@ -82,14 +83,37 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
         return value
     }
 
-    private fun begin(account: Account, level: Int): Account {
+    private fun begin(account: Account, level: Int, week: String? = null): Account {
         require(level in stops)
-        val pending = account.copy(pendingStart = Begin(UUID.randomUUID().toString(), level))
+        val pending = account.copy(pendingStart = Begin(UUID.randomUUID().toString(), level, week))
         return submit(persist(pending))
     }
 
-    fun start(game: OnlineGame, level: Int): OnlineGame =
-        game.copy(receipt = requireNotNull(begin(current(game), level).receipt))
+    private fun resume(game: OnlineGame, slot: RouteRef): OnlineGame {
+        val account = current(game)
+        val raw = request(account, "GET", "/v1/attempts/${slot.id}")
+        val latest = codec.decodeFromString<Receipt>(raw).validate()
+        require(latest.attemptId == slot.id && latest.revision >= slot.revision)
+        require(latest.view.level == slot.level && latest.week == slot.week)
+        persist(account.copy(receipt = latest))
+        return game.accepted(latest)
+    }
+
+    fun open(game: OnlineGame, level: Int, fresh: Boolean): OnlineGame {
+        val slot = game.harbor.routes.find { it.level == level }
+        if (!fresh && slot != null) return resume(game, slot)
+        val created = begin(current(game), level)
+        return game.accepted(requireNotNull(created.receipt))
+    }
+
+    fun weekly(game: OnlineGame, week: String, fresh: Boolean = false): OnlineGame {
+        val slot = game.harbor.weeks.find { it.week == week }
+        if (!fresh && slot != null) return resume(game, slot)
+        val feature = game.harbor.featured
+        require(week == feature.week)
+        val created = begin(current(game), feature.level, week)
+        return game.accepted(requireNotNull(created.receipt))
+    }
 
     fun play(game: OnlineGame, direction: Direction): OnlineGame {
         val account = current(game)
@@ -98,16 +122,14 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
         val action = Action(UUID.randomUUID().toString(), before.revision, direction)
         val accepted = submit(persist(account.copy(pendingAction = action)))
         val receipt = requireNotNull(accepted.receipt)
-        val completed = if (receipt.view.current.outcome == Outcome.Rescued) {
-            game.completed + receipt.view.level
-        } else game.completed
-        return OnlineGame(receipt, completed)
+        return game.accepted(receipt)
     }
 
     private fun refresh(account: Account): Account {
         val previous = requireNotNull(account.receipt)
         val raw = request(account, "GET", "/v1/attempts/${previous.attemptId}")
         val latest = codec.decodeFromString<Receipt>(raw).validate()
+        require(latest.week == previous.week && latest.view.level == previous.view.level)
         require(latest.attemptId == previous.attemptId && latest.revision >= previous.revision)
         return persist(account.copy(receipt = latest, pendingAction = null))
     }
@@ -125,15 +147,15 @@ class OnlinePlay(private val storage: Storage, private val api: GuestApi) {
             }
         } catch (e: ServiceError) {
             if (action != null && (e.status == 409 || e.status == 422)) return refresh(account)
-            if (start != null && e.status == 429) persist(account.copy(pendingStart = null))
+            if (start != null && e.status in listOf(409, 429)) persist(account.copy(pendingStart = null))
             throw e
         }
         val result = codec.decodeFromString<Receipt>(raw).validate()
         if (start != null) {
-            require(result.view.level == start.level && result.revision == 0)
+            require(result.view.level == start.level && result.revision == 0 && result.week == start.week)
         } else {
             require(result.attemptId == previous?.attemptId && result.revision == requireNotNull(action).revision + 1)
-            require(result.view.current.direction == action.direction)
+            require(result.view.current.direction == action.direction && result.week == previous.week)
         }
         return persist(account.copy(receipt = result, pendingAction = null, pendingStart = null))
     }
