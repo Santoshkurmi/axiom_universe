@@ -41,7 +41,9 @@ class UniverseFlowTest {
     }
 
     private fun tap(label: String) {
-        ui.onNodeWithText(label).performScrollTo().performClick()
+        val node = ui.onNodeWithText(label)
+        if (label !in listOf("Launch catcher", "Cross the river", "Dispatch trains")) node.performScrollTo()
+        node.performClick()
         idle()
     }
 

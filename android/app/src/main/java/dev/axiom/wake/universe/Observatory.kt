@@ -149,6 +149,7 @@ private fun WorldLink(world: World, summary: DepartureMap, detailed: Boolean, op
     val description = when {
         world == World.Wake && harbor != null -> "Continue · $harbor"
         progress?.resumed == true -> "Resume puzzle ${progress.cleared + 1}"
+        progress != null && progress.cleared > 0 -> "Replay or continue · ${world.game}"
         else -> world.invitation
     }
     Surface(onClick = open, color = Panel,

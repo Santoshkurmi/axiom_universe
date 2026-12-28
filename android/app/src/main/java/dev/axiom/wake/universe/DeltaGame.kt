@@ -83,6 +83,12 @@ internal fun DeltaGame(play: Play) {
     val position: (Int, Int) -> Unit = { index, left ->
         if (play.editing) play.choose(Pick.Shade(pick.starts.toMutableList().apply { set(index, left) }))
     }
+    val guidance = when {
+        game.stage != 1 -> board.shadeBrief()
+        !game.ready -> "The tree shades C. Tap A + B to shade the other two turtles."
+        gap < 0 -> "The shells now touch both banks. Tap Cross the river."
+        else -> "C already has shade. Move the canopy left to cover A."
+    }
     val hint = board.widths.indices.joinToString(". ") { i ->
         "Place canopy ${i+1} over ${shadeLabel(requireNotNull(sample.starts[i]), board.widths[i])}"
     }
@@ -98,7 +104,7 @@ internal fun DeltaGame(play: Play) {
             inspecting?.let { Caption(board.explain(it), Gold) }
         },
         controls = {
-            Caption(board.shadeBrief(), Cream)
+            Caption(guidance, Cream)
             Caption("$count of ${board.gaps} shells raised" + if (gap == -1) " · Path complete" else
                 " · Gaps " + board.raised.indices.filter { !board.raised[it] }.joinToString(", ") { letter(it) },
                 if (gap == -1) Sea else Fog)

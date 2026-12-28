@@ -17,6 +17,9 @@ class OrbitTest {
 
     @Test fun previewsAndRulesExplainBeforeLaunch() {
         val choice = Pick.Launch(0,1)
+        assertTrue(normal.firstFlight(Pick.Launch(null,0)).contains("Port 4"))
+        assertTrue(normal.firstFlight(Pick.Launch(0,0)).contains("+1"))
+        assertTrue(normal.firstFlight(choice).contains("beat 3"))
         assertTrue(normal.travelNotes().contains("Clockwise"))
         val notes = normal.copy(reverseAfter=2, boostAt=4).travelNotes()
         assertTrue(notes.contains("beat 2") && notes.contains("beat 4"))

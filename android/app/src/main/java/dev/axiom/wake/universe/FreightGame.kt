@@ -63,8 +63,13 @@ internal fun FreightGame(play: Play) {
     val answer = play.view.hint as Pick.Dispatch
     val two = scene.trains.size == 2
     val first = pick.order.firstOrNull()
-    val instruction = if (two) "Choose which train goes first. The other follows."
-        else "Tap tickets in order. The last one is automatic. Tap a chosen ticket to edit."
+    val instruction = when {
+        play.view.stage == 1 && first == null -> "Try Local first. Check whether the express can still finish by beat 2."
+        play.view.stage == 1 && first == 0 -> "The express would arrive late. Tap its ticket to send it first."
+        play.view.stage == 1 -> "Leaving the track empty until beat 1 saves both trains. Tap Dispatch trains."
+        two -> "Choose which train goes first. The other follows."
+        else -> "Tap tickets in order. The last one is automatic. Tap a chosen ticket to edit."
+    }
     Puzzle(
         play, goal = "One track. Get every train across by its deadline.",
         help = "Ready is the earliest start. Travel takes the printed number of beats. A train must leave the track by its due time.\n\nOnly one train fits at once. A train may start the moment another clears. Choosing a later train first leaves the track empty until it is ready.\n\nA striped column means the track is closed for one beat. A train waits if it cannot clear before the closure.",

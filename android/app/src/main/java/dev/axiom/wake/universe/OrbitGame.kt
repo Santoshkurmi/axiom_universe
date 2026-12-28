@@ -46,6 +46,13 @@ internal fun Scene.Orbit.arrivalNote(choice: Pick.Launch): String {
     return "Beat $tick   ·   Catcher at ${rail.port}   ·   Capsule at ${path[tick]}"
 }
 
+internal fun Scene.Orbit.firstFlight(choice: Pick.Launch): String = when {
+    choice.rail == null -> "Try Port 4. The capsule moves one port each beat."
+    choice.rail == 0 && choice.delay == 0 -> "Your catcher arrives a beat early. Tap +1 to wait one beat."
+    choice.rail == 0 && choice.delay == 1 -> "Both reach port 4 on beat 3. Launch to catch the capsule."
+    else -> arrivalNote(choice) + ". Try another delay or port."
+}
+
 internal fun Scene.Orbit.travelNotes(): String = buildList {
     add(if (path[1] == (path.first() + 1) % ports) "Clockwise" else "Counterclockwise")
     reverseAfter?.let { add("Reverses after beat $it") }
@@ -95,7 +102,7 @@ internal fun OrbitGame(play: Play) {
                         play.accent, Modifier.weight(1f)) { play.choose(choice.copy(delay = t)) }
                 }
             }
-            Caption(scene.arrivalNote(choice), Cream)
+            Caption(if (game.stage == 1) scene.firstFlight(choice) else scene.arrivalNote(choice), Cream)
         },
     )
 }
