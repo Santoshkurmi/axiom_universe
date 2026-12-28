@@ -112,3 +112,4 @@ A private cooperative handoff should let a confirmed guest rescue steer a tug on
 | 23 | Compile review and documentation | No runtime tests, no database or external message |
 
 - Phase 20 implemented a bounded cooperative receiving board and first-move pontoon validation. The generator checks a witness and discards it. Rust, Clippy and native builds passed. No tests run.
+- Phase 21 reused the room admission limits for T-prefixed handoff codes and authorized offers from server-owned regular rescues. Migration 0005 and the integration tests remain unexecuted. Rust compilation and Clippy passed.

@@ -1,7 +1,7 @@
-use super::{BUSY, LIMITED, UNAVAILABLE, locked};
-use crate::{Db, Fault, Reply, guest};
-use actix_web::{HttpRequest, web};
-use axiom_core::mirror::Series;
+use super::{BUSY, Game, LIMITED, UNAVAILABLE, locked};
+use crate::{CONFLICT, Db, Fault, Reply, guest};
+use actix_web::{HttpRequest, http::StatusCode, web};
+use axiom_core::{mirror::Series, relay::Relay};
 use serde::Deserialize;
 use sqlx::{PgPool, types::Json};
 use uuid::Uuid;
@@ -10,6 +10,7 @@ use uuid::Uuid;
 #[serde(deny_unknown_fields)]
 pub(super) struct Create {
     request_id: Uuid,
+    source_attempt: Option<Uuid>,
 }
 
 #[derive(Deserialize)]
@@ -35,14 +36,17 @@ pub(super) async fn create(
     body: web::Json<Create>,
 ) -> Reply {
     let (mut db, user) = guest(&pool, &req).await?;
-    let prior: Option<Uuid> = sqlx::query_scalar(
-        "SELECT room_id FROM friendly_creations WHERE host=$1 AND request_id=$2",
+    let prior: Option<(Uuid, Option<Uuid>)> = sqlx::query_as(
+        "SELECT room_id,source_attempt FROM friendly_creations WHERE host=$1 AND request_id=$2",
     )
     .bind(user)
     .bind(body.request_id)
     .fetch_optional(&mut *db)
     .await?;
-    if let Some(id) = prior {
+    if let Some((id, source)) = prior {
+        if body.source_attempt != source {
+            return Err(CONFLICT);
+        }
         let existing = locked(&mut db, user, id).await?.public(user)?;
         db.commit().await?;
         return Ok(web::Json(existing));
@@ -61,9 +65,22 @@ pub(super) async fn create(
         .execute(&mut *db)
         .await?;
     let room = Uuid::new_v4();
-    let series = Series::new(Uuid::new_v4().as_u128() as u32);
+    let series = if let Some(id) = body.source_attempt {
+        let (source, week) = crate::load(&mut db, user, id).await?;
+        if week.is_some() {
+            return Err(UNAVAILABLE);
+        }
+        let relay = Relay::offer(&source)
+            .map_err(|_| Fault(StatusCode::UNPROCESSABLE_ENTITY, "no_handoff"))?;
+        Game::Tug(relay)
+    } else {
+        Game::Mirror(Series::new(Uuid::new_v4().as_u128() as u32))
+    };
     // The invite is independent of both the room ID and hidden game state.
-    let invite = Uuid::new_v4().simple().to_string()[..12].to_ascii_uppercase();
+    let mut invite = Uuid::new_v4().simple().to_string()[..12].to_ascii_uppercase();
+    if body.source_attempt.is_some() {
+        invite.insert(0, 'T');
+    }
     sqlx::query(
         "INSERT INTO friendly_rooms(id,host,invite,series,deadline)
         SELECT $1,id,$3,$4,LEAST(expires_at,now()+interval '30 minutes') FROM guests WHERE id=$2",
@@ -74,10 +91,11 @@ pub(super) async fn create(
     .bind(Json(series))
     .execute(&mut *db)
     .await?;
-    sqlx::query("INSERT INTO friendly_creations(host,request_id,room_id) VALUES($1,$2,$3)")
+    sqlx::query("INSERT INTO friendly_creations(host,request_id,room_id,source_attempt) VALUES($1,$2,$3,$4)")
         .bind(user)
         .bind(body.request_id)
         .bind(room)
+        .bind(body.source_attempt)
         .execute(&mut *db)
         .await?;
     let view = locked(&mut db, user, room).await?.public(user)?;
@@ -110,7 +128,8 @@ pub(super) async fn join(
         db.commit().await?;
         return Err(LIMITED);
     }
-    if invite.len() != 12 || !invite.bytes().all(|b| b.is_ascii_hexdigit()) {
+    let raw = invite.strip_prefix('T').unwrap_or(&invite);
+    if raw.len() != 12 || !raw.bytes().all(|b| b.is_ascii_hexdigit()) {
         db.commit().await?;
         return Err(UNAVAILABLE);
     }
