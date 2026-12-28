@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Build](build.md) · [Deferred verification](verification.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
 
-**Latest status · Phase 23 · 28 December 2026.** The Rust server, engine and native libraries compiled. The Android debug APK was packaged. All 120 test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
+**Latest status · Phase 26 · 28 December 2026.** The Rust server, engine and native libraries compiled. The Android 0.2.0 debug update was packaged. All 131 Rust and Kotlin test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
 
 The Android prototype has two independent histories. Local play is designed to work from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
 
@@ -134,3 +134,6 @@ First-screen feedback on 28 December 2026 showed that the symbols, coordinates a
 
 - Phase 24 replaced coordinate shorthand with matched boat, square, ring and circle icons, plain-language tap descriptions and a rule-aware How to play view. Coordinates remain in the map. Main and test Kotlin sources compiled with one worker. No tests executed.
 - Phase 25 added contextual guidance to the first unfinished local rescue, named targets, Rust-generated previews and a way back from a detour. The rule engine previews temporary copies without committing actions. Online responses, hidden laws and match screens receive no guide previews. The app, native libraries and test sources compiled. No Kotlin or Rust tests ran.
+- Phase 26 packaged the 0.2.0 debug update with version code 2. Its package and signing certificate match the 0.1.0 debug APK. Signature verification and 16 KiB ZIP alignment passed. Both native architectures are present. The update retains the original logbook format. The standalone [four-move guide](two-lights.html) was checked separately at phone size.
+
+The current tree has 57 Rust, 59 JVM and 15 Android device test functions. The sources were compiled or type-checked with a single worker. No Rust or Kotlin tests ran, and the APK has not been installed or launched by the developer. An actual in-place upgrade, native rendering and the learning flow still require device verification.

@@ -6,7 +6,7 @@ Working title · Implementation in progress · [Engineering plan and verificatio
 
 The Android prototype includes twelve rescues, replay branches, a Discovery Atlas, generated practice, a studio tug challenge, three linked Last Train stops and a same-device friendly Mirror Series. Connected guests can resume individual stations, try the weekly rescue and use private codes for two-phone Mirror Series or a [recorded tug handoff](planning/build.md#cooperative-handoff). The server is a private development service. Tests are written and have not been run.
 
-[Compile the project](planning/build.md) · [Server setup](server/README.md) · [Verification still required](planning/verification.md)
+[Try the first four moves](planning/two-lights.html) · [Compile the project](planning/build.md) · [Server setup](server/README.md) · [Verification still required](planning/verification.md)
 
 For the longer-term design, start with [the six opening rescues](design/first-season.md), [the 32-phase roadmap](planning/roadmap.md) or [how the service prevents fake progress](operations/integrity.md). The rest of this page explains how those pieces fit together.
 

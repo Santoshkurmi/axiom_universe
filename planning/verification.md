@@ -9,6 +9,8 @@
 | Suite | Checks written |
 |---|---|
 | [Rules](../crates/axiom-core/tests/rescues.rs) and core module tests | Published solutions, optional passenger, both hidden laws, wall and boundary behavior, collision, swap, terminal moves, invalid edition and replay |
+| [Goal explanations](../android/app/src/test/java/dev/axiom/wake/LearningTest.kt) and [guide logic](../android/app/src/test/java/dev/axiom/wake/FirstCrossingTest.kt) | Landmark descriptions, remaining moves, previews, wrong targets, detour recovery and mode isolation |
+| [Guided crossing on device](../android/app/src/androidTest/java/dev/axiom/wake/FirstCrossingDeviceTest.kt) | Select, cancel, skip, re-enable, undo a detour, confirm the preview and reach the next puzzle |
 | [Second line](../crates/axiom-core/tests/second_line.rs) | Hidden directions, entry into a vacated cell, projected track, delayed order, pass-through and return switch |
 | [Atlas](../crates/axiom-core/src/atlas.rs) | Evidence only on successful runs, pier versus boundary, replay turn indexes |
 | [Last Train](../crates/axiom-core/tests/train.rs) | Ticket choices, surge timing, fitted brace, surface route and terminal priorities |
@@ -54,5 +56,8 @@ cd android
 
 12. Use two synthetic guests on different devices and one extra guest. Have two guests try the same code. Verify exactly one admission, no board before joining and no observer access. Interrupt a terminal move, resume the saved request and compare each player’s action count. Keep the other participant on crossing one while the first submits all three. Confirm no rival score appears. Finish, compare the routes, background one phone and withdraw on the other. Verify resumed access requires a fresh check and no personal progress changed.
 13. Complete a regular guest rescue in four to seven moves, cancel the handoff preview and confirm no room was created. Then create a T code, accept with a second guest and compare the displayed orders. Interrupt the first response. Confirm that retry keeps the placement and spends a single turn. Inspect the replay for both participants. Check that the highlight is a pontoon hit even if a boundary stopped the tug earlier. Verify no solo progress changed.
+
+14. Install the update over a previous debug build with the same signature. Resume a partially completed first rescue and verify existing progress is preserved. Tap the ring, select North and cancel. Check that the boat and ring have not moved. Try East and compare the preview with the observed stop at the wall. Return to the guided route, then finish it. Confirm that the guide does not offer moves on the next board or in a guest match. Check the layout with large text and reduced motion.
+15. Invite a new player without explaining the controls. Before they confirm a move, ask them to identify each piece, its target, and what will happen next. Check whether they can explain why a rightward first move stops the ring. Record confusion before giving help.
 
 Until these checks and the applicable integrity and player-study gates are complete, this remains a private development build. The full product roadmap contains further decisions about accounts, publication, competition and player safety.

@@ -1,0 +1,113 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<title>Two lights · First crossing</title>
+<main id="wake-crossing" aria-label="Two lights walkthrough">
+  <header><b>Two lights</b><span id="wake-step"></span></header>
+  <div class="goals"><span>▲ Boat → Square</span><span>◉ Ring → Circle</span></div>
+  <svg viewBox="0 0 300 300" role="img" aria-label="Five by five harbor" id="wake-inlet">
+    <defs>
+      <pattern id="wake-squares" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M60 0H0V60" fill="none" stroke="#85aec2" stroke-width="1.3" opacity=".55"/>
+        <path d="M9 12h12m4 3h4m11 30h9" stroke="#a2ceed" opacity=".12" stroke-linecap="round"/>
+      </pattern>
+      <linearGradient id="wake-sea" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#20596b"/><stop offset="1" stop-color="#103446"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="300" fill="url(#wake-sea)"/>
+    <rect width="300" height="300" fill="url(#wake-squares)"/>
+    <g fill="#0b1d2a">
+      <rect x="10" y="68" width="40" height="28" rx="2" stroke="#b9cada"/>
+      <path d="M20 69v26m10 0V69m10 0v26" stroke="#8ba2b1" stroke-width="3"/>
+      <path d="M10 68h40" stroke="#ffe09b" stroke-width="3"/>
+    </g>
+    <g fill="none" stroke-width="2.8" id="wake-targets">
+      <rect x="190" y="70" width="40" height="40" rx="2" stroke="var(--boat)"/>
+      <circle cx="150" cy="150" r="21" stroke="var(--ring)"/>
+    </g>
+    <g id="wake-names" text-anchor="middle" font-size="12" font-weight="600" fill="var(--boat)">
+      <text x="30" y="113">Wall</text>
+      <text x="210" y="54">Square</text>
+      <text x="150" y="195" fill="var(--ring)">Circle</text>
+      <text x="90" y="248">Boat</text>
+      <text x="30" y="55" fill="var(--ring)">Ring</text>
+    </g>
+    <g id="wake-guides" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+      <path id="wake-boat-arrow" stroke="var(--boat)"/>
+      <path id="wake-ring-arrow" stroke="var(--ring)"/>
+    </g>
+    <g id="wake-boat" class="piece">
+      <path d="M0 -16L12 13L0 9L-12 13Z" stroke="#0b1d2a" stroke-width="2.5" fill="var(--boat)"/>
+    </g>
+    <g id="wake-ring" class="piece">
+      <circle r="11.5" fill="none" stroke="#0b1d2a" stroke-width="9"/>
+      <path d="M-11 -4A12 12 0 0 1 11 -4M-11 4A12 12 0 0 0 11 4" stroke="var(--ring)" fill="none" stroke-width="5.6" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div id="wake-caption" aria-live="polite"></div>
+  <div class="actions">
+    <button id="wake-back" type="button">Back</button>
+    <button id="wake-next" type="button"></button>
+  </div>
+</main>
+<style>
+#wake-crossing{--boat:#f7f3e8;--ring:#ffac75;--green:#77e9cf;--night:#0b1d2a;box-sizing:border-box;max-width:420px;margin:0 auto;background:var(--night);color:var(--boat);padding:14px;border-radius:18px;font:15px/1.4 system-ui,sans-serif}
+#wake-crossing header,#wake-crossing .goals,#wake-crossing .actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#wake-crossing header b{font-size:19px}
+#wake-step{color:var(--green);font-size:14px}
+#wake-crossing .goals{font-size:13px;font-weight:600;margin:9px 0}
+#wake-crossing .goals span+span{color:var(--ring)}
+#wake-inlet{display:block;width:100%;max-width:330px;margin:auto;border-radius:10px}
+#wake-crossing .piece{transition:transform .32s ease-in-out}
+#wake-crossing #wake-boat{transform:translate(90px,210px)}
+#wake-crossing #wake-ring{transform:translate(30px,30px)}
+#wake-caption{min-height:3em;margin:12px 0 6px;color:#e5eff5}
+#wake-crossing button{font:inherit;font-weight:650;min-height:46px;padding:7px 16px;border:0;border-radius:14px;color:var(--boat);background:#20475b}
+#wake-crossing button:disabled{opacity:.45}
+#wake-next{background:var(--green)!important;color:var(--night)!important;flex:1}
+#wake-targets.lit>*{stroke:var(--green);fill:#77e9cf33}
+@media(prefers-reduced-motion:reduce){#wake-crossing .piece{transition:none}}
+</style>
+<script>
+(()=>{
+  const root=document.getElementById("wake-crossing")
+  const part=name=>root.querySelector("#wake-"+name)
+  const frames=[
+    [90,210,30,30,"↑ Confirm north","Boat goes up ↑. Ring goes right →."],
+    [90,150,90,30,"→ East","Boat goes right →. Ring goes down ↓."],
+    [150,150,90,90,"→ East again","Move the boat off the circle so the ring can use it."],
+    [210,150,90,150,"↑ North","One move lines both up. Boat goes up ↑, ring goes right →."],
+    [210,90,150,150,"Play again","Both lights are on! The boat and ring reached their own targets together."]
+  ]
+  let step=0
+  const marker=(a,b)=> {
+    const x=Math.sign(b[0]-a[0]),y=Math.sign(b[1]-a[1])
+    const p=(d,w=0)=>[a[0]+x*d-y*w,a[1]+y*d+x*w].join(",")
+    return "M"+p(21)+" L"+p(45)+" M"+p(37,6)+" L"+p(45)+" L"+p(37,-6)
+  }
+  const setStep=(n,save=false)=>{
+    step=Number.isInteger(n)&&n>=0&&n<frames.length?n:0
+    const frame=frames[step],next=frames[step+1]
+    for(const [name,i] of [["boat",0],["ring",2]]){
+      part(name).style.transform="translate("+frame[i]+"px,"+frame[i+1]+"px)"
+      part(name+"-arrow").setAttribute("d",next?marker(frame.slice(i),next.slice(i)):"")
+    }
+    part("step").textContent=step===4?"Station lit":"Move "+(step+1)+" of 4"
+    part("names").style.display=step===0?"":"none"
+    part("targets").classList.toggle("lit",step===4)
+    part("back").disabled=step===0
+    part("next").textContent=frame[4]
+    part("caption").textContent=frame[5]
+    const cell=(x,y)=>"ABCDE"[Math.floor(x/60)]+(Math.floor(y/60)+1)
+    part("inlet").setAttribute("aria-label","Boat "+cell(frame[0],frame[1])+", square D2. Ring "+cell(frame[2],frame[3])+", circle C3. Wall A2.")
+    if(save && window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{move:step},privateContent:{step}}).catch(()=>{})
+  }
+  part("back").onclick=()=>setStep(step-1,true)
+  part("next").onclick=()=>setStep((step+1)%frames.length,true)
+  window.addEventListener("openai:set_globals",event=>{
+    const saved=event.detail?.globals?.widgetState
+    if(saved) setStep(saved.privateContent?.step)
+  })
+  setStep(window.openai?.widgetState?.privateContent?.step)
+})()
+</script>
