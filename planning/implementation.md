@@ -157,3 +157,4 @@ The map may read only the title of the active local crossing from logbook.json. 
 
 - Phase 28 added the illustrated Departure map, list alternative, Wake save-title adapter, screen and storage test sources and [scenery](../design/departure-art.md). The selector will enter the launch path with the three games. Kotlin compilation is batched while another build uses the PC. No tests run.
 - Phase 29a added the shared Discovery save/command contract, all three deterministic rules, bounded puzzle generators, retries and six archived solutions per game. Rust workspace compilation, all-target checks, Clippy with warnings denied, native builds and Kotlin binding generation passed. No tests run.
+- Phase 29b added typed Android action and scene validation, atomic slot access, guarded transitions and save isolation test sources. Kotlin compilation will follow the screens. No tests run.
