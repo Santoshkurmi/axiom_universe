@@ -13,6 +13,7 @@ const TUG: [Direction; 6] = [East, East, North, East, South, East];
 pub mod atlas;
 pub mod mirror;
 mod practice;
+pub mod relay;
 pub mod train;
 pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
 
@@ -60,6 +61,7 @@ pub enum Invalid {
     TooLong,
     Pontoon,
     TurnOrder,
+    NoHandoff,
 }
 
 /// Local save or server-private history. Never accept this type as a network command.
@@ -104,7 +106,7 @@ pub struct View {
     pub frames: Vec<Frame>,
     pub legal: Vec<Direction>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub recording: Option<&'static [Direction]>,
+    pub recording: Option<Vec<Direction>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub journey: Option<train::Journey>,
 }
@@ -164,7 +166,7 @@ impl View {
             Collision
         } else if skiff == self.berth
             && sentinel == self.pad
-            && (self.level != STUDIO || self.frames.len() == usize::from(self.limit))
+            && (self.recording.is_none() || self.frames.len() == usize::from(self.limit))
         {
             Rescued
         } else if self.frames.len() >= usize::from(self.limit) {
@@ -297,7 +299,7 @@ impl Record {
             passenger,
             frames: vec![initial],
             legal: vec![],
-            recording: (self.level == STUDIO).then_some(&TUG),
+            recording: (self.level == STUDIO).then(|| TUG.to_vec()),
             journey: train::Journey::start(self.level, self.seed),
         };
         view.update_legal();
