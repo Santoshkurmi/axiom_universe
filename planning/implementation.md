@@ -29,3 +29,4 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 ## Status
 
 - Phase 0 recorded. All software and behavior untested.
+- Phase 1 compiled the Rust engine with one worker. Test sources type-checked. No tests run.

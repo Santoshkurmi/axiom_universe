@@ -1,0 +1,238 @@
+//! Deterministic Wake rules. Cell zero is A1, increasing east then south.
+use Direction::*;
+use Outcome::*;
+use serde::{Deserialize, Serialize};
+
+pub const EDITION: u16 = 1;
+pub const RESCUES: u8 = 6;
+pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Direction {
+    North,
+    East,
+    South,
+    West,
+}
+
+impl Direction {
+    fn rotate(self, clockwise: bool) -> Self {
+        DIRECTIONS[(self as usize + if clockwise { 1 } else { 3 }) % 4]
+    }
+    fn step(self, from: u8, wall: Option<u8>) -> Option<u8> {
+        let to = match self {
+            North if from >= 5 => from - 5,
+            East if from % 5 < 4 => from + 1,
+            South if from < 20 => from + 5,
+            West if !from.is_multiple_of(5) => from - 1,
+            _ => return None,
+        };
+        (wall != Some(to)).then_some(to)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Outcome {
+    Active,
+    Rescued,
+    Collision,
+    Exhausted,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Invalid {
+    Edition,
+    Level,
+    Blocked,
+    Finished,
+    TooLong,
+}
+
+/// Local save or server-private history. Never accept this type as a network command.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Record {
+    pub edition: u16,
+    pub level: u8,
+    pub seed: u32,
+    pub moves: Vec<Direction>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Frame {
+    pub skiff: u8,
+    pub sentinel: u8,
+    pub picked_up: bool,
+    pub outcome: Outcome,
+    pub direction: Option<Direction>,
+    pub response: Option<Direction>,
+    pub blocked: bool,
+}
+
+/// Everything a player may observe. No private law or seed.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct View {
+    pub edition: u16,
+    pub level: u8,
+    pub name: &'static str,
+    pub limit: u8,
+    pub berth: u8,
+    pub pad: u8,
+    pub wall: Option<u8>,
+    pub passenger: Option<u8>,
+    pub frames: Vec<Frame>,
+    pub legal: Vec<Direction>,
+}
+
+impl View {
+    pub fn current(&self) -> &Frame {
+        self.frames
+            .last()
+            .expect("a board always has its initial frame")
+    }
+    fn update_legal(&mut self) {
+        let pos = self.current().skiff;
+        self.legal.clear();
+        if self.current().outcome == Active {
+            self.legal.extend(
+                DIRECTIONS
+                    .into_iter()
+                    .filter(|d| d.step(pos, self.wall).is_some()),
+            );
+        }
+    }
+    fn advance(&mut self, order: Direction, response: Direction) -> Result<(), Invalid> {
+        let prev = self.current();
+        if prev.outcome != Active {
+            return Err(Invalid::Finished);
+        }
+        let skiff = order.step(prev.skiff, self.wall).ok_or(Invalid::Blocked)?;
+        let target = response.step(prev.sentinel, self.wall);
+        let sentinel = target.unwrap_or(prev.sentinel);
+        let outcome = if skiff == sentinel || (skiff == prev.sentinel && sentinel == prev.skiff) {
+            Collision
+        } else if skiff == self.berth && sentinel == self.pad {
+            Rescued
+        } else if self.frames.len() >= usize::from(self.limit) {
+            Exhausted
+        } else {
+            Active
+        };
+        let picked_up = prev.picked_up || (outcome != Collision && self.passenger == Some(skiff));
+        self.frames.push(Frame {
+            skiff,
+            sentinel,
+            picked_up,
+            outcome,
+            direction: Some(order),
+            response: Some(response),
+            blocked: target.is_none(),
+        });
+        self.update_legal();
+        Ok(())
+    }
+}
+
+impl Record {
+    pub fn new(level: u8, seed: u32) -> Result<Self, Invalid> {
+        let game = Self {
+            edition: EDITION,
+            level,
+            seed,
+            moves: vec![],
+        };
+        game.view()?;
+        Ok(game)
+    }
+
+    fn response(&self, order: Direction) -> Direction {
+        order.rotate(self.level != 5 || self.seed & 1 == 0)
+    }
+
+    pub fn view(&self) -> Result<View, Invalid> {
+        if self.edition != EDITION {
+            return Err(Invalid::Edition);
+        }
+        // skiff, sentinel, berth, pad and wall use row-major cell indices.
+        let (name, limit, skiff, sentinel, berth, pad, wall, passenger) = match self.level {
+            1 => ("Two lights", 6, 16, 0, 8, 12, Some(5), None),
+            2 => ("The other berth", 6, 16, 0, 8, 7, Some(5), None),
+            3 => ("The meeting", 4, 15, 11, 7, 23, None, None),
+            4 => ("Breakwater", 4, 22, 6, 24, 17, Some(16), None),
+            5 => ("The silent crossing", 4, 22, 2, 22, 7, None, None),
+            6 => ("The second passenger", 7, 20, 11, 7, 23, Some(13), Some(16)),
+            _ => return Err(Invalid::Level),
+        };
+        if self.moves.len() > usize::from(limit) {
+            return Err(Invalid::TooLong);
+        }
+        let initial = Frame {
+            skiff,
+            sentinel,
+            picked_up: false,
+            outcome: Active,
+            direction: None,
+            response: None,
+            blocked: false,
+        };
+        let mut view = View {
+            edition: EDITION,
+            level: self.level,
+            name,
+            limit,
+            berth,
+            pad,
+            wall,
+            passenger,
+            frames: vec![initial],
+            legal: vec![],
+        };
+        view.update_legal();
+        for &order in &self.moves {
+            view.advance(order, self.response(order))?;
+        }
+        Ok(view)
+    }
+
+    /// Mutate only after validation, even when replaying a damaged save.
+    pub fn play(&mut self, order: Direction) -> Result<View, Invalid> {
+        let mut view = self.view()?;
+        view.advance(order, self.response(order))?;
+        self.moves.push(order);
+        Ok(view)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn swap_fails_and_vacated_cell_is_safe() {
+        let mut board = Record::new(1, 0).unwrap().view().unwrap();
+        board.frames[0].sentinel = 17;
+        let mut other = board.clone();
+        board.advance(East, West).unwrap();
+        assert_eq!(board.current().outcome, Collision);
+        other.advance(East, South).unwrap();
+        assert_eq!(other.current().outcome, Active);
+    }
+
+    #[test]
+    fn edges_and_walls_never_wrap() {
+        for cell in 0..25 {
+            for d in DIRECTIONS {
+                if let Some(next) = d.step(cell, None) {
+                    assert!(next < 25);
+                    assert_eq!(d.rotate(true).rotate(true).step(next, None), Some(cell));
+                    assert_eq!(d.step(cell, Some(next)), None);
+                }
+            }
+        }
+        for (d, c) in [(North, 4), (South, 20), (East, 9), (West, 10)] {
+            assert_eq!(d.step(c, None), None);
+        }
+    }
+}
