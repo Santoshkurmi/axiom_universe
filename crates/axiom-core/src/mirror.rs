@@ -1,9 +1,35 @@
-//! Friendly, same-device play. Public teaching boards only, no official results.
+//! Friendly play on one device or in two independent server-owned seats. Public teaching boards only, no official results.
 use crate::{Direction, EDITION, Invalid, Outcome, Record, View};
 use serde::{Deserialize, Serialize};
 
 const BOARDS: usize = 3;
 const SEATS: usize = 2;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Player {
+    Host,
+    Visitor,
+}
+
+impl Player {
+    pub fn number(self) -> usize {
+        match self {
+            Self::Host => 1,
+            Self::Visitor => 2,
+        }
+    }
+
+    fn start(self) -> usize {
+        (self.number() - 1) * BOARDS
+    }
+
+    fn opponent(self) -> Self {
+        match self {
+            Self::Host => Self::Visitor,
+            Self::Visitor => Self::Host,
+        }
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
@@ -57,28 +83,52 @@ impl Series {
         record.view()
     }
 
-    pub fn sheet(&self) -> Result<Sheet, Invalid> {
+    pub fn revision(&self, player: Player) -> usize {
+        self.orders[player.start()..player.start() + BOARDS]
+            .iter()
+            .map(Vec::len)
+            .sum()
+    }
+
+    fn current_for(&self, player: Player) -> Result<Option<Current>, Invalid> {
         if self.edition != EDITION {
             return Err(Invalid::Edition);
         }
-        let mut finished = Vec::with_capacity(BOARDS * SEATS);
-        for i in 0..self.orders.len() {
+        let start = player.start();
+        for round in 0..BOARDS {
+            let i = start + round;
             let board = self.board(i)?;
             if board.current().outcome == Outcome::Active {
-                if self.orders[i + 1..].iter().any(|later| !later.is_empty()) {
+                if self.orders[i + 1..start + BOARDS]
+                    .iter()
+                    .any(|later| !later.is_empty())
+                {
                     return Err(Invalid::TurnOrder);
                 }
-                return Ok(Sheet {
-                    current: Some(Current {
-                        player: i / BOARDS + 1,
-                        round: i % BOARDS + 1,
-                        board,
-                    }),
-                    results: Vec::new(),
-                });
+                return Ok(Some(Current {
+                    player: player.number(),
+                    round: round + 1,
+                    board,
+                }));
             }
-            finished.push(board);
         }
+        Ok(None)
+    }
+
+    /// Emit only this participant's visible board. An empty sheet means their
+    /// three crossings are finished, but the other participant is still playing.
+    pub fn sheet_for(&self, player: Player) -> Result<Sheet, Invalid> {
+        let current = self.current_for(player)?;
+        let other = self.current_for(player.opponent())?;
+        if current.is_some() || other.is_some() {
+            return Ok(Sheet {
+                current,
+                results: vec![],
+            });
+        }
+        let mut finished = (0..self.orders.len())
+            .map(|i| self.board(i))
+            .collect::<Result<Vec<_>, _>>()?;
         let second = finished.split_off(BOARDS);
         let results = finished
             .into_iter()
@@ -104,14 +154,43 @@ impl Series {
         })
     }
 
-    pub fn play(&mut self, order: Direction) -> Result<Sheet, Invalid> {
-        let current = self.sheet()?.current.ok_or(Invalid::Finished)?;
+    pub fn play_for(&mut self, player: Player, order: Direction) -> Result<Sheet, Invalid> {
+        let current = self.current_for(player)?.ok_or(Invalid::Finished)?;
         if !current.board.legal.contains(&order) {
             return Err(Invalid::Blocked);
         }
-        let i = (current.player - 1) * BOARDS + current.round - 1;
         let mut next = self.clone();
-        next.orders[i].push(order);
+        next.orders[player.start() + current.round - 1].push(order);
+        let view = next.sheet_for(player)?;
+        *self = next;
+        Ok(view)
+    }
+
+    // The same-device game keeps its original ordering and handoff rule.
+    pub fn sheet(&self) -> Result<Sheet, Invalid> {
+        let first = self.sheet_for(Player::Host)?;
+        if first.current.is_some() {
+            if self.revision(Player::Visitor) > 0 {
+                return Err(Invalid::TurnOrder);
+            }
+            return Ok(first);
+        }
+        if first.results.is_empty() {
+            self.sheet_for(Player::Visitor)
+        } else {
+            Ok(first)
+        }
+    }
+
+    pub fn play(&mut self, order: Direction) -> Result<Sheet, Invalid> {
+        let current = self.sheet()?.current.ok_or(Invalid::Finished)?;
+        let player = if current.player == 1 {
+            Player::Host
+        } else {
+            Player::Visitor
+        };
+        let mut next = self.clone();
+        next.play_for(player, order)?;
         let view = next.sheet()?;
         *self = next;
         Ok(view)

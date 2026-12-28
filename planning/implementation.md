@@ -81,3 +81,17 @@ These are engineering phases for private builds. They do not certify the human v
 The current tree contains 41 Rust test functions, 33 Kotlin JVM test functions and 9 Android instrumentation tests. There is no pass or fail result for any test. No database was opened, no migrations ran, no APK was packaged and no app was installed or launched. The two additional migrations belong on a disposable development database first. Check old guest histories, the weekly calendar, native loading and the new layouts there and on dedicated test devices before any pilot.
 
 The three-stop Last Train expedition and same-device friendly series are local features. The server handles twelve teaching rescues and weekly features. Online player pairing, publishing, persistent account recovery, public rank and the remaining campaign stops are outside this private prototype.
+
+## Continuation · Private friendly rooms
+
+The next engineering pass brings the friendly series to two guest devices. A player can share a short-lived code themselves. Nobody is contacted by the app. The two seats progress independently through three common public boards. There is no stake, ranking, automatic pairing, public profile or discovery award.
+
+| Phase | Work | Test focus |
+|---|---|---|
+| 15 | Independent Rust seats and delayed reveal | Opposite play orders, equal challenges and redacted state |
+| 16 | Actix Web room lifecycle and PostgreSQL move receipts | Admission, isolation, expiration, simultaneous turns and retry |
+| 17 | Android room transport and saved pending requests | Reconnect, stale commands, origin and guest isolation |
+| 18 | Android private lobby, play and review | Explicit join, invitation expiry, waiting, withdrawal and comparison |
+| 19 | Review and compile handoff | Serial, low-priority build without test execution or service startup |
+
+- Phase 15 added independent seat progression to the shared engine and kept pass-and-play ordering separate. Rust compilation, all-target checks, Clippy and both Android native builds passed. No tests run.
