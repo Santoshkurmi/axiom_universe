@@ -31,13 +31,18 @@ impl Delta {
         if stage == 3 {
             return Self::layout(vec![0, 3], vec![2], vec![1; 4]);
         }
+        if stage == 4 {
+            return Self::layout(vec![2], vec![2, 2], vec![1; 5]);
+        }
+        if stage == 5 {
+            return Self::layout(vec![4 * stream.below(2)], vec![2, 2], vec![1; 5]);
+        }
+        // Alternate wider and narrower spans. Even if the stream repeats, the
+        // previous bridge cannot appear again as the next puzzle.
         for _ in 0..24 {
-            let widths = if stage < 6 {
-                vec![2, 2]
-            } else {
-                vec![2 + stream.below(2), 2 + stream.below(2)]
-            };
-            let count = widths[0] + widths[1] + usize::from(stage < 6 || stream.below(2) == 0);
+            let widths = vec![2 + stream.below(2), 2 + stream.below(2)];
+            let span = widths[0] + widths[1];
+            let count = span + usize::from(span.is_multiple_of(2) != stage.is_multiple_of(2));
             let first = stream.below(count - widths[0] + 1);
             let second = stream.below(count - widths[1] + 1);
             if first == second {
@@ -55,10 +60,10 @@ impl Delta {
                     *demand = 2;
                 }
             }
-            if trees.len() > 2 || (stage < 6 && trees.len() != 1) {
+            if trees.len() > 2 {
                 continue;
             }
-            if stage >= 6 && !need.contains(&2) {
+            if !need.contains(&2) {
                 let covered: Vec<_> = (0..count).filter(|k| !trees.contains(k)).collect();
                 let extra = covered[stream.below(covered.len())];
                 need[extra] = 2;
@@ -66,7 +71,11 @@ impl Delta {
             }
             return Self::layout(trees, widths, need);
         }
-        Self::layout(vec![2], vec![2, 2], vec![1; 5])
+        if stage.is_multiple_of(2) {
+            Self::layout(vec![0], vec![2, 2], vec![2, 1, 1, 1])
+        } else {
+            Self::layout(vec![0, 2], vec![2, 2], vec![2, 1, 1, 1, 1])
+        }
     }
 
     pub(super) fn resolve(&mut self, starts: &[Option<usize>]) -> Result<Option<bool>, Error> {

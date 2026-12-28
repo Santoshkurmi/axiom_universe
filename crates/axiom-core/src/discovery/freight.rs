@@ -63,15 +63,18 @@ impl Freight {
             let mut puzzle = Self {
                 trains,
                 slots: vec![],
-                closure: (stage == 4 || stage >= 6).then(|| 1 + stream.below(6)),
+                closure: stage.is_multiple_of(2).then(|| 1 + stream.below(6)),
             };
             // Set deadlines from a witness order. Drop the witness after generation.
             let schedule = puzzle.schedule(&order).expect("permutation");
-            if puzzle
-                .closure
-                .is_some_and(|t| schedule.iter().all(|s| s.start != t + 1))
-            {
-                continue;
+            if let Some(closed) = puzzle.closure.take() {
+                // A closure must actually delay the witness. A painted stripe with
+                // no effect on the proposed timetable teaches nothing.
+                let unrestricted = puzzle.schedule(&order).expect("permutation");
+                if unrestricted == schedule {
+                    continue;
+                }
+                puzzle.closure = Some(closed);
             }
             for s in schedule {
                 puzzle.trains[s.train].due = s.end + stream.below(2);
@@ -81,25 +84,34 @@ impl Freight {
                 return puzzle;
             }
         }
+        let hold = usize::from(stage.is_multiple_of(2));
+        let mut trains = vec![
+            Train {
+                ready: 0,
+                duration: 3,
+                due: 6 + hold,
+            },
+            Train {
+                ready: 1,
+                duration: 1,
+                due: 2,
+            },
+            Train {
+                ready: 2,
+                duration: 1,
+                due: 3 + hold,
+            },
+        ];
+        if count == 4 {
+            trains.push(Train {
+                ready: 0,
+                duration: 1,
+                due: 7 + hold,
+            });
+        }
         Self {
-            trains: vec![
-                Train {
-                    ready: 0,
-                    duration: 3,
-                    due: 6,
-                },
-                Train {
-                    ready: 1,
-                    duration: 1,
-                    due: 2,
-                },
-                Train {
-                    ready: 2,
-                    duration: 1,
-                    due: 3,
-                },
-            ],
-            closure: None,
+            trains,
+            closure: (hold == 1).then_some(2),
             slots: vec![],
         }
     }

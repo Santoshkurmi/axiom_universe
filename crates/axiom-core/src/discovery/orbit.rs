@@ -77,7 +77,8 @@ impl Orbit {
                 4
             };
             let start = stream.below(ports);
-            let clockwise = stream.below(2) == 0;
+            // Reverse the opening direction on each new puzzle, including fallback layouts.
+            let clockwise = !stage.is_multiple_of(2);
             let reverse =
                 (stage >= 5 && !stage.is_multiple_of(3)).then(|| 1 + stream.below(max_wait));
             let boost = (stage >= 6 && stage % 3 != 2).then(|| 2 + stream.below(max_wait));
@@ -107,7 +108,7 @@ impl Orbit {
                 return board;
             }
         }
-        Self::intro(stage.is_multiple_of(2))
+        Self::intro(!stage.is_multiple_of(2))
     }
 
     pub(super) fn resolve(

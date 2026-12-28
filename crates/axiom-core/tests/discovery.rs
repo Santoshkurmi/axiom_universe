@@ -112,3 +112,26 @@ fn unknown_editions_and_broken_history_stop_cleanly() {
     let mut invalid: Discovery = serde_json::from_value(raw).unwrap();
     assert_eq!(invalid.apply(Game::Freight, Open), Err(Error::InvalidSave));
 }
+
+#[test]
+fn a_new_puzzle_changes_the_visible_setup_across_every_transition() {
+    for game in [Game::Orbit, Game::Delta, Game::Freight] {
+        for seed in [0, 1, 37, u32::MAX] {
+            let mut slot = Discovery::new(game, seed);
+            let mut previous = slot.apply(game, Open).unwrap();
+            for _ in 0..50 {
+                slot.apply(
+                    game,
+                    Plan {
+                        pick: previous.hint,
+                    },
+                )
+                .unwrap();
+                slot.apply(game, Submit).unwrap();
+                let next = slot.apply(game, Next).unwrap();
+                assert_ne!(previous.scene, next.scene);
+                previous = next;
+            }
+        }
+    }
+}
