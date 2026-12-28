@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AXIOM Wake</string>
+    <style name="Theme.Wake" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B1D2A</item>
+        <item name="android:statusBarColor">#0B1D2A</item>
+        <item name="android:navigationBarColor">#0B1D2A</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

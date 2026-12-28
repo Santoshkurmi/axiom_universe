@@ -1,0 +1,95 @@
+package dev.axiom.wake
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import uniffi.axiom_android.localTurn
+
+internal val codec = Json { encodeDefaults = true }
+
+@Serializable
+enum class Direction(val label: String, val symbol: String, val dx: Int, val dy: Int) {
+    @SerialName("north") North("North", "↑", 0, -1),
+    @SerialName("east") East("East", "→", 1, 0),
+    @SerialName("south") South("South", "↓", 0, 1),
+    @SerialName("west") West("West", "←", -1, 0);
+
+    val wire get() = name.lowercase()
+}
+
+@Serializable
+enum class Outcome {
+    @SerialName("active") Active,
+    @SerialName("rescued") Rescued,
+    @SerialName("collision") Collision,
+    @SerialName("exhausted") Exhausted,
+}
+
+@Serializable
+data class Frame(
+    val skiff: Int,
+    val sentinel: Int,
+    @SerialName("picked_up") val pickedUp: Boolean,
+    val outcome: Outcome,
+    val direction: Direction?,
+    val response: Direction?,
+    val blocked: Boolean,
+)
+
+@Serializable
+data class Board(
+    val edition: Int,
+    val level: Int,
+    val name: String,
+    val limit: Int,
+    val berth: Int,
+    val pad: Int,
+    val wall: Int?,
+    val passenger: Int?,
+    val frames: List<Frame>,
+    val legal: List<Direction>,
+) {
+    val turn get() = frames.lastIndex
+    val current get() = frames.last()
+
+    fun validate(): Board = apply {
+        require(edition == 1 && level in 1..6 && limit in 1..7 && turn in 0..limit)
+        require(listOfNotNull(berth, pad, wall, passenger).all { it in 0..24 })
+        frames.forEachIndexed { i, f ->
+            require(f.skiff in 0..24 && f.sentinel in 0..24)
+            require((f.direction == null) == (i == 0) && (f.response == null) == (i == 0))
+            require(i == turn || f.outcome == Outcome.Active)
+        }
+        require((current.outcome == Outcome.Active) == legal.isNotEmpty())
+    }
+}
+
+@Serializable
+data class Save(
+    val level: Int,
+    val seed: Long,
+    val moves: List<Direction> = emptyList(),
+    val edition: Int = 1,
+)
+
+@Serializable
+internal data class NativeReply(val save: Save? = null, val view: Board? = null, val error: String? = null)
+
+data class LocalTurn(val save: Save, val board: Board)
+
+fun interface Rules {
+    fun resolve(save: Save, direction: Direction?): LocalTurn
+}
+
+object RustRules : Rules {
+    override fun resolve(save: Save, direction: Direction?): LocalTurn {
+        val raw = localTurn(codec.encodeToString(save), direction?.wire)
+        val result = codec.decodeFromString<NativeReply>(raw)
+        require(result.error == null) { result.error.orEmpty() }
+        val next = requireNotNull(result.save)
+        val board = requireNotNull(result.view).validate()
+        require(next == if (direction == null) save else save.copy(moves = save.moves + direction))
+        require(board.level == next.level && board.turn == next.moves.size)
+        return LocalTurn(next, board)
+    }
+}

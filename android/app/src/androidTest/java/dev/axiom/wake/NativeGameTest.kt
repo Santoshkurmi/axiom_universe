@@ -1,0 +1,37 @@
+package dev.axiom.wake
+
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.*
+import org.junit.Test
+import java.io.File
+
+class NativeGameTest {
+    @Test fun nativeRoundTripOnDevice() {
+        val dir = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
+        val file = DeviceFile(File.createTempFile("wake", ".json", dir))
+        file.clear()
+        try {
+            val play = LocalPlay(file)
+            var game = play.resume()
+            for (d in listOf(Direction.North, Direction.East, Direction.East, Direction.North)) {
+                game = play.play(game.book, d)
+                assertEquals(game, LocalPlay(file).resume())
+            }
+            assertEquals(Outcome.Rescued, game.board.current.outcome)
+            assertEquals(8, game.board.current.skiff)
+            assertEquals(12, game.board.current.sentinel)
+            assertEquals(2, play.branch(game.book, 2).board.turn)
+        } finally {
+            file.clear()
+        }
+    }
+
+    @Test fun includesBothLawsAndRejectsOutOfBounds() {
+        val left = Save(5, 1)
+        val right = Save(5, 0)
+        assertEquals(RustRules.resolve(left, null).board, RustRules.resolve(right, null).board)
+        assertEquals(1, RustRules.resolve(left, Direction.North).board.current.sentinel)
+        assertEquals(3, RustRules.resolve(right, Direction.North).board.current.sentinel)
+        assertThrows(IllegalArgumentException::class.java) { RustRules.resolve(right, Direction.South) }
+    }
+}
