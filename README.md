@@ -10,6 +10,12 @@ The Android prototype includes twelve rescues, replay branches, a Discovery Atla
 
 For the longer-term design, start with [the six opening rescues](design/first-season.md), [the 32-phase roadmap](planning/roadmap.md) or [how the service prevents fake progress](operations/integrity.md). The rest of this page explains how those pieces fit together.
 
+## Next direction · A universe of games
+
+[Explore the illustrated map](planning/universe/index.html) · [Read the expansion plan](planning/universe/plan.md) · [Browse the source catalog](planning/universe/catalog/)
+
+Plan twelve new worlds alongside Wake. The catalog contains 1,080 proposed game concepts with replay variations and review checks. First prototype **Catch the Dawn**, **Living Bridge** and **The Empty Platform**. Give returning players direct access to their existing harbor. The examples in the design atlas are separate from the Android app.
+
 ## The moment worth building
 
 A flooded station has two dark lamps. Your skiff has to reach the dock at the same moment a second craft holds a pressure pad. You swipe east. The skiff moves east and the other craft moves south. You learn to steer both. On the next crossing you deliberately send the second craft into a wall. It stays exactly where it needs to be as you dock. The station lights up.
@@ -81,6 +87,6 @@ These are investment gates rather than 32 mandatory releases. The competition tr
 
 ## Current recommendation
 
-Review the six situations on paper, concentrating on the reversal between the first two and the choice between a fast rescue and a second passenger. Then compare the rescue, echo and rivalry premises in the [first concept study](planning/validation.md). If the promised moment only sounds attractive when a high score is attached, revise the underlying game.
+Pause additional Wake content. The [proposed engineering sequence](planning/universe/plan.md#delivery-sequence) starts with save compatibility, a new illustrated home and the eight-port orbital rescue. Verify that newcomers can describe the goal and make a useful first move before expanding any family. Keep the [original research gates](planning/validation.md) for live play.
 
 No public launch is assumed to cost zero. The initial goal is a bounded pilot with an approved cost ceiling and no automatic expansion. The [implementation log](planning/implementation.md) covers current code and outstanding checks.

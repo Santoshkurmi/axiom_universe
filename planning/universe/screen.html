@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d20">
+<title>AXIOM Universe · World atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#faf2de;--soft:#bbc2d9;--night:#090d20;--line:#343a55;--gold:#ffda94;--panel:#151b34;--accent:var(--gold);font:16px/1.55 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 55% 0,#202749 0,transparent 760px),var(--night);color:var(--paper);min-height:100svh}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,summary,select{cursor:pointer}
+button{border:0;background:none;padding:0;min-height:44px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #96edff;outline-offset:3px}
+button,summary{transition:color .18s,background-color .18s,border-color .18s}
+button:hover,summary:hover{color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}
+.mast,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(15px,4vw,52px)}
+.mast,.flex,.between,.brand,.tabs,nav,.tools,.pagination,.choices{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mast,.between{justify-content:space-between}
+.mast{padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;letter-spacing:.21em;font-weight:710;gap:10px;text-transform:uppercase}
+.brand svg{width:38px;flex:none;color:var(--gold)}
+.brand small{display:block;letter-spacing:.36em;font-size:9px;color:var(--gold);font-weight:500}
+nav,.tabs{gap:5px}
+nav button,.tabs button{padding:6px 16px;border-radius:30px;font-weight:550;font-size:14px;color:var(--soft)}
+nav button[aria-current=page],.tabs button[aria-pressed=true]{background:#252c4a;color:var(--paper);box-shadow:inset 0 0 0 1px #434b6b}
+nav button[data-view=pins]{color:var(--gold)}
+main{padding-bottom:42px}
+main:focus{outline:none}
+h1,h2,h3,p{margin:0} h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,66px)} h2{font-size:clamp(26px,3vw,37px)} h3{font-size:23px}
+.kicker,.code,.number,.tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:650;color:var(--accent)}
+.code,.number{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.09em}
+.soft,small,footer{color:var(--soft)}
+.sm,small{font-size:14px}
+.intro{padding:38px 0 24px;display:grid;gap:12px}
+.intro p{max-width:720px;color:var(--soft)}
+.region{margin:20px 0 15px;gap:8px}
+.map{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 64px #02041b75,inset 0 0 0 1px #495478;background:#0a0d22;isolation:isolate}
+.sky{position:relative;width:100%;aspect-ratio:2}
+.sky img{width:100%;height:100%;display:block}
+.sky:after{content:"";inset:0;position:absolute;background:linear-gradient(90deg,#070b21b0,transparent 38%),linear-gradient(0deg,#080d264f,transparent 25%);pointer-events:none}
+.mapcopy{position:absolute;z-index:2;inset:0 auto 0 4%;width:29%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;pointer-events:none}
+.mapcopy h1{font-size:clamp(29px,4.2vw,58px)}
+.mapcopy p{font-size:16px;max-width:210px;color:#e3e5f3}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1;min-width:48px;min-height:48px;padding:5px;color:var(--paper);border-radius:40px}
+.pin span{display:grid;place-items:center;background:#0a102af0;min-width:36px;height:36px;padding:0 10px;box-shadow:0 0 0 4px #0a0e2459,0 3px 16px #0008;color:var(--accent);border:1.5px solid currentColor;border-radius:30px;font:600 13px system-ui}
+.pin:hover span{background:var(--accent);color:var(--night)}
+.homehead{display:none}
+.section{margin:26px 0 16px}
+.destinations,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dest{display:flex;align-items:center;text-align:left;gap:14px;width:100%;padding:17px 16px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 8%,#11152c),#10152d);border:1px solid color-mix(in srgb,var(--accent) 25%,#23283e);border-radius:16px}
+.dest:hover,.tile:hover{border-color:var(--accent)}
+.dest .num{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;height:42px;width:42px;flex:none;font-size:13px;color:var(--accent)}
+.dest b{display:block;font:400 22px/1.15 Georgia,serif;margin-bottom:5px}
+.dest small{font-size:13px}
+.go{margin-left:auto;color:var(--accent);font-size:21px}
+.cta,.ghost,.choices button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;font-size:14px;font-weight:650;padding:9px 16px;border:1px solid var(--line);background:#171d37}
+.cta,.choices button[aria-pressed=true]{background:var(--accent);color:var(--night);border-color:var(--accent)}
+.cta:hover,.choices button[aria-pressed=true]:hover{color:var(--night);filter:brightness(1.08)}
+.link{color:var(--accent);font-weight:600;font-size:14px}
+.bottom{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.world-hero{display:grid;grid-template-columns:40% 1fr;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.art{background-color:var(--night);background-size:cover;background-repeat:no-repeat}
+.world-hero .art{min-height:270px;background-size:260% auto}
+.brief{display:grid;align-content:center;gap:14px;padding:clamp(20px,3vw,42px)}
+.brief h1{font-size:clamp(31px,4vw,53px)}
+.brief p{color:#dce0ef}
+.box,.chapter{border:1px solid var(--line);border-radius:16px;background:#11172f}
+.box{padding:clamp(15px,2.4vw,24px)}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-content:start;overflow-wrap:anywhere;border-radius:15px;border:1px solid var(--line);padding:16px 18px;background:#121731}
+.tile .code{white-space:normal;display:block;margin:0 0 5px}
+.tile p,.tile .twist,.tile details{grid-column:1/-1}
+.tile p{color:#e9ecf5}
+.tile .twist{padding:12px 0 2px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.tile strong,.chapter strong{color:var(--accent);font-weight:600}
+.pin-save{font:25px/1 Georgia,serif;align-self:start;min-width:44px;border-radius:24px;color:var(--soft);border:1px solid var(--line)}
+.pin-save[aria-pressed=true]{background:#382c22;color:var(--gold)}
+.chip{border-radius:8px;background:#1d243f;padding:7px 12px;min-height:36px;text-align:left;color:var(--soft);font-size:13px}
+.chip[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.family-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.family{display:grid;gap:6px;margin-bottom:18px;border-left:3px solid var(--accent);padding:0 0 0 16px}
+.family p{font-size:14px;color:var(--soft)}
+.family strong{color:var(--paper)}
+summary{cursor:pointer;color:var(--accent);padding:9px 0}
+details p{margin:6px 0}
+.tools{gap:8px;margin-bottom:8px}
+input,select{border-radius:11px;border:1px solid #525e87;background:#101631;padding:12px;min-height:48px}
+input{flex:1 0 220px} input::placeholder{color:#a6b0cb}
+select{max-width:100%;flex:0 1 235px}
+#count{color:var(--soft);font-size:14px;margin:14px 0}
+.pagination{justify-content:center;padding-top:24px;gap:20px}
+.chapter{margin:12px 0;overflow:hidden}
+.chapter summary{padding:18px 20px;font:23px/1.3 Georgia,serif;color:var(--paper)}
+.chapter[open] summary{border-bottom:1px solid var(--line);color:var(--gold)}
+.chapter section{padding:18px 22px;color:#dce0ef;overflow-wrap:anywhere}
+.chapter p,.chapter h3,.chapter li{margin-bottom:14px}
+.chapter h3{margin-top:22px}
+.scroll{overflow:auto;max-width:100%;margin:14px 0}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+td,th{vertical-align:top;padding:11px;min-width:140px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);background:#1b2340}
+.demo{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.demo .field{background:#0a1024;border-radius:12px;text-align:center;min-width:0}
+.demo svg{display:block;max-width:100%;max-height:252px;margin:auto}
+.demo .explain{display:grid;gap:11px}
+.demo label{display:flex;align-items:center;gap:8px;font-size:14px}
+.demo input{flex:none;min-height:20px;width:19px;height:19px;accent-color:var(--accent)}
+.demo output{border-left:3px solid var(--accent);padding-left:12px;color:#e3e6ee}
+.choices{gap:7px}
+.choices button{padding:9px 13px}
+.choices span{font-size:14px;color:var(--soft)}
+footer{font-size:13px;padding-block:22px;border-top:1px solid var(--line)}
+@media(max-width:925px){.dest{padding:14px;gap:9px}.dest .num{width:32px;height:32px}.dest b{font-size:20px}.mapcopy p{font-size:14px}.world-hero .art{background-size:cover}.world-hero{grid-template-columns:35% 1fr}}
+@media(max-width:760px){
+.mast{gap:8px;padding-block:12px}.brand{font-size:13px}.brand svg{width:32px}.brand small{font-size:8px}
+nav{width:100%;justify-content:space-between;gap:2px}nav button,.tabs button{padding:6px 10px;min-height:44px;font-size:13px}
+.region{margin:12px 0}.region>.kicker{display:none}.tabs{width:100%;justify-content:space-between;gap:2px}
+.homehead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:20px 0 6px}.homehead h1{font-size:30px}
+.homehead small{font-size:12px}.mapcopy{display:none}.map{border-radius:16px}
+.sky{width:136%;margin-left:-36%}.sky:after{background:none}
+.pin span{min-width:30px;height:30px;font-size:12px;padding:0 7px}
+.destinations,.tiles,.world-hero,.demo{grid-template-columns:1fr}
+.destinations{gap:9px}.dest{padding:11px 14px;gap:14px}.dest b{font-size:21px;margin-bottom:3px}
+.dest .num{width:37px;height:37px}.section{margin:20px 0 10px}.section h2{font-size:24px}
+.world-hero .art{min-height:0;aspect-ratio:2.35;background-size:220% auto}
+.demo{gap:13px}.demo svg{max-height:200px}.brief{padding:18px}.intro{padding:22px 0 18px}
+.tools>*{flex:1 1 140px}.tools input{flex-basis:100%}
+.family-list{display:grid;grid-template-columns:1fr 1fr}.chip{min-height:46px}
+.chapter summary{font-size:20px;padding:14px}.chapter section{padding:14px}.tile{padding:15px}
+.chapter li{margin-bottom:12px}.chapter ul,.chapter ol{padding-left:22px}
+}
+@media(max-width:370px){nav button,.tabs button{font-size:12px;padding:6px 8px}.mast{padding-inline:12px}.dest b{font-size:19px}.dest small{font-size:12px}.homehead h1{font-size:26px}.tag{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast">
+<button class="brand" type="button" data-view="map" aria-label="AXIOM Universe home"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="21" cy="21" r="14"/><ellipse cx="21" cy="21" rx="21" ry="6.8" transform="rotate(-34 21 21)"/></g><path d="M21 8Q22 20 31 21Q22 22 21 34Q20 22 11 21Q20 20 21 8" fill="currentColor"/></svg><span>AXIOM<small>UNIVERSE</small></span></button>
+<nav aria-label="Atlas"><button data-view="map">Worlds</button><button data-view="all">All games</button><button data-view="pins">☆ Saved <span id="total">0</span></button><button data-view="plan">Plan</button></nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="between"><span>AXIOM Universe · Design atlas · December 2026</span><span>Proposals for 12 new worlds. Wake remains playable in the Android prototype.</span></footer>
+<template id="chapters"><!--PLAN--></template>
+<script>const atlas=/*ATLAS_DATA*/;
+/*ATLAS_SCRIPT*/
+</script>
+</body></html>

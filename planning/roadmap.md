@@ -244,6 +244,8 @@ Phases 16–20 can run alongside campaign work. The rating path is deliberately 
 
 ## Horizon VII · Expand the laws of play
 
+**Current expansion proposal.** The [universe plan](universe/plan.md) gives priority to three non-boat prototypes and a world selector. Its [illustrated atlas](universe/index.html) catalogs 1,080 candidates. Engineering phase numbers in that plan are independent of the product gates here. The new priority changes the order of design experiments. Existing standards for live exposure, human review, consent and ratings still apply.
+
 Choose the most promising branch first from 26–29. These are research investments with independent removal options. Do not make the client present a menu of 16 school subjects. A signal, herd or failing bridge should lead players to the idea through action.
 
 ### 26 · Motion, space, energy and time
