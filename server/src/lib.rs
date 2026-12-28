@@ -135,7 +135,7 @@ fn receipt(id: Uuid, view: &View) -> Value {
 
 async fn start(pool: web::Data<PgPool>, req: HttpRequest, body: web::Json<Start>) -> Reply {
     let (mut db, owner) = guest(&pool, &req).await?;
-    if !(1..=RESCUES).contains(&body.level) {
+    if !RESCUES.contains(&body.level) {
         return Err(Fault(StatusCode::BAD_REQUEST, "unknown_level"));
     }
     let prior: Option<Value> = sqlx::query_scalar(

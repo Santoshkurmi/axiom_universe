@@ -1,6 +1,6 @@
 # Connected guest service
 
-The service is a private development build. It issues the six teaching rescues only. There are no ranked boards, account linking or public sharing endpoints.
+The service is a private development build. It issues the twelve teaching rescues only. There are no ranked boards, account linking or public sharing endpoints.
 
 ## Setup
 
@@ -15,7 +15,7 @@ All bodies use JSON. Send `Authorization: Bearer <token>` after creating a guest
 | Method and route | Request | Response |
 |---|---|---|
 | POST /v1/guests | Empty | token |
-| POST /v1/attempts | request_id (fresh UUID), level (1–6) | Initial receipt |
+| POST /v1/attempts | request_id (fresh UUID), level (1–6 or 9–14) | Initial receipt |
 | GET /v1/attempts/{id} | Empty | Latest receipt |
 | POST /v1/attempts/{id}/moves | action_id (fresh UUID), revision (last confirmed turn), direction (north/east/south/west) | Accepted receipt |
 | GET /v1/progress | Empty | completed level numbers |

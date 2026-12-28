@@ -310,3 +310,37 @@ async fn new_guest_limit_preserves_existing_attempts(pool: PgPool) {
         200
     );
 }
+
+#[sqlx::test]
+async fn delayed_rescue_resumes_at_queued_move_and_settles(pool: PgPool) {
+    let token = guest(&pool).await;
+    let url = start(&pool, &token, 12).await;
+    for (i, d) in ["north", "east", "east", "north"].into_iter().enumerate() {
+        let (code, receipt) = request(
+            &pool,
+            &token,
+            Method::POST,
+            &format!("{url}/moves"),
+            order(i as u8, d),
+        )
+        .await;
+        assert_eq!(code, 200);
+        let frame = &receipt["view"]["frames"][i + 1];
+        assert_eq!(frame["queued"], d);
+        if i == 0 {
+            assert!(frame["response"].is_null());
+        }
+        assert_eq!(
+            request(&pool, &token, Method::GET, &url, Value::Null)
+                .await
+                .1,
+            receipt
+        );
+    }
+    assert_eq!(
+        request(&pool, &token, Method::GET, "/v1/progress", Value::Null)
+            .await
+            .1,
+        json!({"completed":[12]})
+    );
+}

@@ -47,3 +47,17 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 There are 19 Rust test functions, 16 Kotlin JVM tests and 5 Android instrumentation tests. All 40 are unexecuted. The [compile-only script](../scripts/compile.sh) keeps test execution separate. No app was installed or launched. APK packaging, actual rendering, performance, native loading, PostgreSQL migrations and live reconnect behavior remain unverified. See [the deferred checklist](verification.md) before any pilot.
 
 The implementation uses an app-private atomic file for bounded local histories and separate guest credentials instead of adding a local database dependency. PostgreSQL owns online progress. The service is loopback-only by default. This covers the private engineering prototype. Human review, public deployment, verified competition, user recordings, account recovery and community features remain future roadmap work.
+
+## Continuation · 28 December 2026
+
+These are engineering phases for private builds. They do not certify the human validation gates in the product roadmap.
+
+| Phase | Work | Test focus |
+|---|---|---|
+| 9 | Six more authored rescues with server support and preserved save IDs | Both steering laws, queue timing, simultaneous movement, optional markers, migration |
+| 10 | Android catalog, rule cues and accessible replay | Stage ordering, delayed moves and state visibility |
+| 11 | Personal discovery Atlas and replayable observations | Award only from evidence, retain examples and reopen the deciding turn |
+| 12 | Guest route recovery and weekly featured rescue | Server-owned rotation, retry safety and independent progress |
+| 13 | The first three stops of Last Train | Consequences, alternate paths, save and return |
+| 14 | Private development review and compile handoff | Serial compilation including tests, no test execution |
+- Phase 9 built twelve authored rescue IDs, including the delayed queue and projected track, and added an additive migration for connected progress. Rust workspace compilation, test source checks and Clippy passed. No SQL or tests executed.

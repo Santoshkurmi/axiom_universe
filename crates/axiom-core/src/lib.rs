@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 pub const EDITION: u16 = 1;
 /// Public catalog available to the guest service.
-pub const RESCUES: u8 = 6;
+pub const RESCUES: [u8; 12] = [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14];
 /// Separate device-only practice catalog. Never count it as a seventh station.
 pub const PRACTICE: u8 = 7;
 pub const STUDIO: u8 = 8;
@@ -79,6 +79,11 @@ pub struct Frame {
     pub direction: Option<Direction>,
     pub response: Option<Direction>,
     pub blocked: bool,
+    /// A separate projected track. It never blocks the skiff or holds the pad.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub projection: Option<u8>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub queued: Option<Direction>,
 }
 
 /// Everything a player may observe. No private law or seed.
@@ -105,10 +110,12 @@ struct Positions {
 }
 
 impl Positions {
-    fn step(self, order: Direction, response: Direction, wall: Option<u8>) -> Option<Self> {
+    fn step(self, order: Direction, response: Option<Direction>, wall: Option<u8>) -> Option<Self> {
         Some(Self {
             skiff: order.step(self.skiff, wall)?,
-            sentinel: response.step(self.sentinel, wall).unwrap_or(self.sentinel),
+            sentinel: response
+                .and_then(|d| d.step(self.sentinel, wall))
+                .unwrap_or(self.sentinel),
         })
     }
 
@@ -134,7 +141,7 @@ impl View {
             );
         }
     }
-    fn advance(&mut self, order: Direction, response: Direction) -> Result<(), Invalid> {
+    fn advance(&mut self, order: Direction, response: Option<Direction>) -> Result<(), Invalid> {
         let prev = self.current();
         if prev.outcome != Active {
             return Err(Invalid::Finished);
@@ -166,8 +173,12 @@ impl View {
             picked_up,
             outcome,
             direction: Some(order),
-            response: Some(response),
-            blocked: before.sentinel == sentinel,
+            response,
+            blocked: response.is_some() && before.sentinel == sentinel,
+            projection: prev
+                .projection
+                .map(|pos| order.rotate(false).step(pos, self.wall).unwrap_or(pos)),
+            queued: (self.level == 12).then_some(order),
         });
         self.update_legal();
         Ok(())
@@ -187,11 +198,14 @@ impl Record {
         Ok(game)
     }
 
-    fn response(&self, turn: usize, order: Direction) -> Result<Direction, Invalid> {
-        if self.level == STUDIO {
-            return TUG.get(turn).copied().ok_or(Invalid::Finished);
+    fn response(&self, turn: usize, order: Direction) -> Result<Option<Direction>, Invalid> {
+        match self.level {
+            STUDIO => TUG.get(turn).copied().map(Some).ok_or(Invalid::Finished),
+            5 | 9 => Ok(Some(order.rotate(self.seed & 1 == 0))),
+            12 => Ok(turn.checked_sub(1).map(|i| self.moves[i].rotate(true))),
+            14 => Ok(Some(order.rotate(turn < 2))),
+            _ => Ok(Some(order.rotate(true))),
         }
-        Ok(order.rotate(self.level != 5 || self.seed & 1 == 0))
     }
 
     pub fn view(&self) -> Result<View, Invalid> {
@@ -220,6 +234,12 @@ impl Record {
                 )
             }
             STUDIO => ("The echo tug", 6, 20, 10, 24, 19, self.pontoon, Some(16)),
+            9 => ("Maintenance bay", 4, 17, 0, 17, 5, Some(1), None),
+            10 => ("The courteous ferry", 4, 15, 16, 7, 23, None, None),
+            11 => ("The wrong witness", 4, 24, 16, 12, 8, None, None),
+            12 => ("Two clocks", 4, 20, 2, 12, 13, None, None),
+            13 => ("Pass through", 4, 24, 5, 14, 12, Some(2), None),
+            14 => ("The return fare", 4, 22, 11, 14, 11, None, None),
             _ => return Err(Invalid::Level),
         };
         if let Some(cell) = self.pontoon
@@ -241,6 +261,8 @@ impl Record {
             direction: None,
             response: None,
             blocked: false,
+            projection: (self.level == 11).then_some(8),
+            queued: None,
         };
         let mut view = View {
             edition: EDITION,
@@ -279,9 +301,9 @@ mod tests {
         let mut board = Record::new(1, 0).unwrap().view().unwrap();
         board.frames[0].sentinel = 17;
         let mut other = board.clone();
-        board.advance(East, West).unwrap();
+        board.advance(East, Some(West)).unwrap();
         assert_eq!(board.current().outcome, Collision);
-        other.advance(East, South).unwrap();
+        other.advance(East, Some(South)).unwrap();
         assert_eq!(other.current().outcome, Active);
     }
 

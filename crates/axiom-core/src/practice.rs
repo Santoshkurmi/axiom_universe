@@ -44,7 +44,7 @@ fn distances(start: Positions, wall: u8, allow_pier_stop: bool) -> [u8; 625] {
             if !allow_pier_stop && response.step(before.sentinel, None) == Some(wall) {
                 continue;
             }
-            let Some(after) = before.step(order, response, Some(wall)) else {
+            let Some(after) = before.step(order, Some(response), Some(wall)) else {
                 continue;
             };
             if before.collided(after) || distance[after.index()] != u8::MAX {
@@ -126,7 +126,7 @@ mod tests {
             let mut branch = board.clone();
             let response = direction.rotate(true);
             let touches = response.step(frame.sentinel, None) == board.wall;
-            branch.advance(direction, response).unwrap();
+            branch.advance(direction, Some(response)).unwrap();
             search(&branch, used_pier || touches, wins);
         }
     }

@@ -96,3 +96,18 @@ A clearly labeled studio recording fills the same role. Never represent it as an
 - The strongest sign is a player recounting an intervention in their own words and using it differently later. Test it on a board with different geometry.
 - The weakest sign is many resets caused by an illegible collision. Check observation and replay quality before calling a board challenging.
 - If the echo excites people more than the paired competition, advance private handoffs. If the pressure pad feels like a chore after two boards, shorten the introduction. Do not keep a board because it took effort to author.
+
+## Second line · edition-one engineering fixtures
+
+These private prototype boards extend the six original stations. IDs 7 and 8 remain reserved for local practice and the echo tug. Each line has a four-move limit. The following are authored examples for later review, with no shortest-path claim. The controls and coordinate system follow [the foundation](foundation.md).
+
+| Station (save ID) | Decision | Route to examine |
+|---|---|---|
+| 07 Maintenance bay (9) | Two walls can explain the same stationary position. Watch a move with a vertical response. The law stays fixed. | East, west for the left-turning machine. East, west, west, east for the right-turning machine |
+| 08 The courteous ferry (10) | Use the space the sentinel leaves, then let the south boundary arrest a movement | East, north, east, north |
+| 09 The wrong witness (11) | The pale diamond follows a second track and can overlap a craft. Only the split ring activates the pad | West, west, north, north |
+| 10 Two clocks (12) | The first move queues an order. The sentinel turns the previous accepted order clockwise. A rejected order leaves the queue intact | North, east, east, north |
+| 11 Pass through (13) | Docking early leaves the pad unpowered. Leave the dock and use the pier before returning | North, north, west, east |
+| 12 The return fare (14) | The first two valid orders rotate right. The last two rotate left | North, east, east, north |
+
+The second line remains exposed teaching material. No player study, release approval or ranking eligibility follows from these examples.
