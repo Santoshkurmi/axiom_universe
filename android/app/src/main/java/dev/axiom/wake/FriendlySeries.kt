@@ -83,7 +83,7 @@ internal fun FriendlySeries(reduced: Boolean, close: () -> Unit, model: MirrorMo
                             Text(board.event(board.turn), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                                 color = Mist)
                             Directions(board, choice, !state.busy, state.busy, false,
-                                { choice = it }, { choice?.let { model.commit(seat, it) } })
+                                { choice = it }) { choice?.let { model.commit(seat, it) } }
                             if (chart) Chart(board, board.current) { chart = false }
                         }
                     }

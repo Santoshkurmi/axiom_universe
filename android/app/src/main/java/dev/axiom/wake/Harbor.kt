@@ -25,6 +25,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -48,8 +53,18 @@ internal fun swipe(dx: Float, dy: Float, threshold: Float): Direction? = when {
 internal fun Harbor(
     board: Board, turn: Int, animate: Boolean, choice: Direction?,
     onSwipe: (Direction) -> Unit, onInspect: (Int) -> Unit, modifier: Modifier = Modifier,
+    lesson: Lesson? = null,
 ) {
     val frame = board.frames[turn]
+    val measurer = rememberTextMeasurer()
+    val marked = lesson != null && board.level == 1 && (turn == 0 || (turn == 1 && animate))
+    val labelStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    val labels = if (marked) listOfNotNull(
+        Triple(frame.skiff, "Boat", Ivory), Triple(frame.sentinel, "Ring", Copper),
+        Triple(board.berth, "Square", Ivory), Triple(board.pad, "Circle", Copper),
+        board.wall?.let { Triple(it, "Wall", Mist) },
+    ).map { (cell, text, color) -> Triple(cell, measurer.measure(text, labelStyle), color) }
+    else emptyList()
     val prior = board.frames.getOrNull(turn - 1) ?: frame
     val progress = remember(board.level, frame, turn, animate) {
         Animatable(if (animate && turn > 0) 0f else 1f)
@@ -76,8 +91,17 @@ internal fun Harbor(
         val unit = size.width / 5
         fun center(index: Int) = Offset((index % 5 + .5f) * unit, (index / 5 + .5f) * unit)
         val t = progress.value
-        val boat = lerp(center(prior.skiff), center(frame.skiff), t)
-        val ring = lerp(center(prior.sentinel), center(frame.sentinel), t)
+        // Only annotate when all five names fit. Larger type retains the full key above the board.
+        val named = marked && labels.all { (_, label, _) ->
+            label.size.width <= unit * .91f && label.size.height <= unit * .31f
+        }
+        // Selecting or cancelling must never displace a piece. Expand the markers
+        // only as the first confirmed move travels to its destination.
+        val labelSpace = if (!named) 0f else if (turn == 0) 1f else 1f - t
+        val iconSize = unit * (1f - .27f * labelSpace)
+        val shift = Offset(0f, -unit * .13f * labelSpace)
+        val boat = lerp(center(prior.skiff), center(frame.skiff), t) + shift
+        val ring = lerp(center(prior.sentinel), center(frame.sentinel), t) + shift
         drawRect(Brush.verticalGradient(listOf(Color(0xFF20596B), Water, Color(0xFF103446))))
         // Sparse reflected light. No continuous redraw while considering a move.
         repeat(90) { i ->
@@ -90,10 +114,10 @@ internal fun Harbor(
             drawLine(grid, Offset(x, 0f), Offset(x, size.height), 1.dp.toPx())
             drawLine(grid, Offset(0f, x), Offset(size.width, x), 1.dp.toPx())
         }
-        board.wall?.let { pier(center(it), unit) }
+        board.wall?.let { pier(center(it) + shift, iconSize) }
         val lit = if (t < 1f) prior else frame
-        target(center(board.berth), unit, false, lit.skiff == board.berth)
-        target(center(board.pad), unit, true, lit.sentinel == board.pad)
+        target(center(board.berth) + shift, iconSize, false, lit.skiff == board.berth)
+        target(center(board.pad) + shift, iconSize, true, lit.sentinel == board.pad)
         frame.projection?.let { cell ->
             val p = lerp(center(prior.projection ?: cell), center(cell), t)
             val r = .27f * unit
@@ -124,10 +148,19 @@ internal fun Harbor(
                 }
             }
         }
-        boatMark(boat, unit)
+        boatMark(boat, iconSize)
         if (lit.pickedUp) drawCircle(Lamp, unit * .055f, boat + Offset(0f, unit * .27f))
-        ringMark(ring, unit, if (frame.blocked) sin(t * Math.PI).toFloat() else 0f)
-        choice?.let {
+        ringMark(ring, iconSize, if (frame.blocked) sin(t * Math.PI).toFloat() else 0f)
+        if (named && turn == 0 && choice == null) labels.forEach { (cell, label, color) ->
+            val anchor = center(cell) + Offset(0f, unit * .296f)
+            drawText(label, color = color,
+                topLeft = anchor - Offset(label.size.width / 2f, label.size.height / 2f))
+        }
+        val hint = lesson?.preview
+        if (hint != null && t >= 1f) {
+            hint.direction?.let { previewArrow(boat, it, unit, Ivory, false) }
+            hint.response?.let { previewArrow(ring, it, unit, Copper, hint.blocked) }
+        } else if (hint == null) choice?.let {
             val p = boat + Offset(it.dx.toFloat(), it.dy.toFloat()) * (unit * .37f)
             drawCircle(Mint, unit * .054f, p, style = Stroke(unit * .03f))
         }
@@ -181,5 +214,19 @@ internal fun DrawScope.ringMark(ring: Offset, unit: Float, bump: Float = 0f) {
             drawArc(color, angle, 144f, false, ring - Offset(r, r), Size(r * 2, r * 2),
                 style = Stroke(width * unit, cap = StrokeCap.Round))
         }
+    }
+}
+
+private fun DrawScope.previewArrow(origin: Offset, direction: Direction, unit: Float, color: Color, blocked: Boolean) {
+    val d = Offset(direction.dx.toFloat(), direction.dy.toFloat())
+    val side = Offset(-d.y, d.x)
+    val start = origin + d * (unit * if (blocked) .21f else .32f)
+    val tip = origin + d * (unit * if (blocked) .31f else .86f)
+    val wing = if (blocked) tip else tip - d * (unit * .15f)
+    val span = side * (unit * .105f)
+    for ((ink, width) in listOf(Ink to .11f, color to .058f)) {
+        drawLine(ink, start, tip, unit * width, StrokeCap.Round)
+        drawLine(ink, wing + span, tip, unit * width, StrokeCap.Round)
+        drawLine(ink, wing - span, tip, unit * width, StrokeCap.Round)
     }
 }

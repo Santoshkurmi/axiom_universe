@@ -94,9 +94,18 @@ data class Save(
 )
 
 @Serializable
-internal data class NativeReply(val save: Save? = null, val view: Board? = null, val error: String? = null, val facts: List<Fact> = emptyList())
+internal data class NativeReply(
+    val save: Save? = null,
+    val view: Board? = null,
+    val error: String? = null,
+    val facts: List<Fact> = emptyList(),
+    val previews: List<Frame> = emptyList(),
+)
 
-data class LocalTurn(val save: Save, val board: Board, val facts: List<Fact> = emptyList())
+data class LocalTurn(
+    val save: Save, val board: Board, val facts: List<Fact> = emptyList(),
+    val previews: List<Frame> = emptyList(),
+)
 
 fun interface Rules {
     fun resolve(save: Save, direction: Direction?): LocalTurn
@@ -111,6 +120,6 @@ object RustRules : Rules {
         val board = requireNotNull(result.view).validate()
         require(next == if (direction == null) save else save.copy(moves = save.moves + direction))
         require(board.level == next.level && board.turn == next.moves.size)
-        return LocalTurn(next, board, result.facts)
+        return LocalTurn(next, board, result.facts, result.previews)
     }
 }

@@ -18,7 +18,7 @@ data class Logbook(
     val train: TrainLog = TrainLog(),
 )
 
-data class LocalGame(val book: Logbook, val board: Board)
+data class LocalGame(val book: Logbook, val board: Board, val previews: List<Frame> = emptyList())
 
 /** A dedicated file contains only personal play. No service token or online receipt is accepted. */
 class LocalPlay(
@@ -121,7 +121,7 @@ class LocalPlay(
             lastPractice = if (won && save.level == 7) save else book.lastPractice,
         )
         if (updated != book) storage.write(codec.encodeToString(updated))
-        return LocalGame(updated, board)
+        return LocalGame(updated, board, result.previews)
     }
 
     fun reset(): LocalGame {

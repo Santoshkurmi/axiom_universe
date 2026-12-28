@@ -73,6 +73,9 @@ internal fun Board.outcomeReason(frame: Frame): String = when {
     else -> "Both pieces still needed to reach their targets."
 }
 
+internal fun Frame.hitWall(wall: Int?): Boolean = blocked && wall != null && response != null &&
+    sentinel % 5 + response.dx == wall % 5 && sentinel / 5 + response.dy == wall / 5
+
 fun Board.event(turn: Int): String {
     val f = frames[turn]
     if (turn == 0) return when (level) {
@@ -96,8 +99,7 @@ fun Board.event(turn: Int): String {
         f.blocked && f.response == null -> "stayed put. Both sides are blocked"
         f.response == null -> "waited for its first move"
         f.blocked -> "tried to go ${f.response.plain}, but hit " +
-            if (f.sentinel + f.response.dx + 5 * f.response.dy == wall &&
-                f.sentinel % 5 + f.response.dx in 0..4) "the wall" else "the edge"
+            if (f.hitWall(wall)) "the wall" else "the edge"
         else -> "moved ${f.response.plain}"
     }
     return "Boat moved ${f.direction?.plain}. ${companionName.replaceFirstChar { it.uppercase() }} $contact." +

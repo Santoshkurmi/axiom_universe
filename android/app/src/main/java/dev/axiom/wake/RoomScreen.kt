@@ -278,8 +278,8 @@ private fun PlayRoom(room: Room, side: Dp, reduced: Boolean, enabled: Boolean, w
     cell?.let { Text(board.explainCell(it, board.current), color = Lamp) }
     Text(if (enabled) board.event(board.turn) else "Waiting for the service. Showing the last accepted turn.",
         Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = Mist)
-    Directions(board, chosen, enabled, !enabled, true, { chosen = it }, {
+    Directions(board, chosen, enabled, !enabled, true, { chosen = it }) {
         chosen?.let { write(RoomWrite.Move(room.id, room.player, room.revision, it)) }
-    })
+    }
     if (chart) Chart(board, board.current) { chart = false }
 }

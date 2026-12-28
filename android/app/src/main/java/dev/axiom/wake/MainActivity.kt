@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,6 +20,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,9 +38,12 @@ class MainActivity : ComponentActivity() {
                 background = Ink, onBackground = Ivory, surface = Ink, onSurface = Ivory,
                 surfaceContainerHigh = Water, onSurfaceVariant = Mist,
             )) {
-                Wake(initialReduced = prefs.getBoolean("reduceMotion", false), onMotionPref = {
-                    prefs.edit().putBoolean("reduceMotion", it).apply()
-                })
+                Wake(
+                    initialReduced = prefs.getBoolean("reduceMotion", false),
+                    onMotionPref = { prefs.edit().putBoolean("reduceMotion", it).apply() },
+                    initialGuide = prefs.getBoolean("openingGuide", true),
+                    onGuidePref = { prefs.edit().putBoolean("openingGuide", it).apply() },
+                )
             }
         }
     }
@@ -51,11 +56,16 @@ internal fun Wake(
     model: WakeModel = viewModel(),
     initialReduced: Boolean = false,
     onMotionPref: (Boolean) -> Unit = {},
+    initialGuide: Boolean = true,
+    onGuidePref: (Boolean) -> Unit = {},
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val board = state.board
     var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
     var reduced by rememberSaveable { mutableStateOf(initialReduced) }
+    var guide by rememberSaveable { mutableStateOf(initialGuide) }
+    var requested by rememberSaveable { mutableStateOf(false) }
+    val lesson = state.lesson(guide, requested)
     var mirror by rememberSaveable { mutableStateOf(false) }
     val rooms by model.roomState.collectAsStateWithLifecycle()
     rooms?.let {
@@ -66,7 +76,7 @@ internal fun Wake(
         FriendlySeries(reduced = reduced, close = { mirror = false })
         return
     }
-    var inspected by remember(board?.level, board?.turn, state.review) { mutableStateOf<Int?>(null) }
+    var inspected by remember(board?.level, board?.turn, state.review, state.selection) { mutableStateOf<Int?>(null) }
     BackHandler(enabled = sheet == null && (state.review != null || state.selection != null)) {
         if (state.review != null) model.inspect(null) else model.select(null)
     }
@@ -91,12 +101,14 @@ internal fun Wake(
             } else {
                 val turn = state.review ?: board.turn
                 val wide = maxWidth >= 660.dp && maxHeight >= 300.dp
-                val showStation = !wide && maxHeight >= 650.dp && board.recording == null
+                val showStation = !wide && maxHeight >= (if (lesson != null) 770.dp else 650.dp) && board.recording == null
+                val allowance = if (lesson != null) 432.dp else 368.dp
                 val side = if (wide) minOf(maxWidth * .48f, maxHeight - 16.dp, 540.dp)
-                    else minOf(maxWidth, (maxHeight - 376.dp).coerceAtLeast(232.dp), 430.dp)
+                    else minOf(maxWidth, (maxHeight - allowance - (if (showStation) 44.dp else 0.dp)).coerceAtLeast(232.dp), 430.dp)
                 val map: @Composable () -> Unit = {
                     Harbor(board, turn, !reduced && state.justMoved && state.review == null, state.selection,
-                        onSwipe = { model.select(it) }, onInspect = { inspected = it }, Modifier.width(side))
+                        onSwipe = { model.select(it) }, onInspect = { inspected = if (inspected == it) null else it },
+                        modifier = Modifier.width(side), lesson = lesson)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
@@ -127,16 +139,25 @@ internal fun Wake(
                             }
                         }
                         if (!wide) map()
-                        inspected?.let { cell ->
-                            Text(board.explainCell(cell, frame), color = Lamp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                        val inspection = inspected?.let { board.explainCell(it, frame) }
+                        if (lesson != null) {
+                            Coach(lesson, state.busy, inspection, skip = {
+                                guide = false
+                                requested = false
+                                inspected = null
+                                onGuidePref(false)
+                            }, restore = model::restoreLesson)
+                        } else {
+                            val event = state.error ?: when {
+                                state.online && state.busy -> "Waiting for the service. Showing the last confirmed turn."
+                                inspection != null -> inspection
+                                else -> board.event(turn)
+                            }
+                            Text(event,
+                                Modifier.fillMaxWidth().heightIn(min = 42.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                                color = if (state.error == null && inspection == null) Mist else Lamp,
+                                style = MaterialTheme.typography.bodyMedium)
                         }
-                        val event = state.error ?: when {
-                            state.online && state.busy -> "Waiting for the service. Showing the last confirmed turn."
-                            else -> board.event(turn)
-                        }
-                        Text(event,
-                            Modifier.fillMaxWidth().heightIn(min = 42.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                            color = if (state.error == null) Mist else Copper, style = MaterialTheme.typography.bodyMedium)
                         if (state.error != null) {
                             if (state.online) Reconnect(model, state.busy)
                             else Button(onClick = model::resume, enabled = !state.busy) { Text("Reload save") }
@@ -145,7 +166,7 @@ internal fun Wake(
                             Review(board, turn, model, state.busy, state.online || state.preview?.board?.journey != null)
                         } else {
                             if (frame.outcome == Outcome.Active) {
-                                Helm(state, model)
+                                Helm(state, model, lesson?.suggested)
                             } else {
                                 if (board.journey != null && frame.outcome == Outcome.Rescued) {
                                     TrainOutcome(board, model, state.busy) { sheet = Sheet.Routes }
@@ -186,7 +207,17 @@ internal fun Wake(
         Sheet.DeleteGuest -> Confirm("Delete online guest?", "This removes guest progress and shared rooms for both participants. Local rescues stay on this phone.", close) {
             model.deleteGuest()
         }
-        Sheet.Chart -> if (board != null) Chart(board, board.frames[state.review ?: board.turn], close = close)
+        Sheet.Chart -> if (board != null) Chart(
+            board, board.frames[state.review ?: board.turn],
+            guide = if (state.canGuide && lesson == null) ({
+                guide = true
+                requested = true
+                inspected = null
+                onGuidePref(true)
+                close()
+            }) else null,
+            close = close,
+        )
         Sheet.Reset -> Confirm("Erase local progress?", "All local rescues and records on this device will be erased.", close) {
             model.reset()
         }
@@ -218,24 +249,29 @@ private fun Heading(board: Board, turn: Int, reviewing: Boolean, online: Boolean
 }
 
 @Composable
-private fun Helm(state: PlayState, model: WakeModel) {
+private fun Helm(state: PlayState, model: WakeModel, suggested: Direction?) {
     val board = state.board ?: return
-    Directions(board, state.selection, state.canChoose, state.busy, state.online, model::select, model::commit)
+    Directions(board, state.selection, state.canChoose, state.busy, state.online, model::select, suggested, model::commit)
 }
 
 @Composable
 internal fun Directions(
     board: Board, chosen: Direction?, canChoose: Boolean, busy: Boolean, online: Boolean,
-    select: (Direction?) -> Unit, confirm: () -> Unit,
+    select: (Direction?) -> Unit, suggested: Direction? = null, confirm: () -> Unit,
 ) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (dir in Direction.entries) {
             val enabled = canChoose && dir in board.legal
             val selected = chosen == dir
+            val coached = suggested == dir && !selected
             Surface(onClick = { select(dir) }, enabled = enabled, shape = MaterialTheme.shapes.medium,
+                border = if (coached) BorderStroke(2.dp, Mint) else null,
                 color = when { selected -> Mint; enabled -> Water; else -> Water.copy(alpha = .3f) },
                 contentColor = when { selected -> Ink; enabled -> Ivory; else -> Mist.copy(alpha = .55f) },
-                modifier = Modifier.weight(1f).heightIn(min = 60.dp)) {
+                modifier = Modifier.weight(1f).heightIn(min = 60.dp).semantics {
+                    if (coached) stateDescription = "Suggested move"
+                    if (selected) stateDescription = "Selected"
+                }) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Text(dir.symbol, fontSize = 22.sp)
                     Text(dir.label, style = MaterialTheme.typography.labelMedium)

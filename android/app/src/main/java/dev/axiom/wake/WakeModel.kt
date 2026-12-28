@@ -227,6 +227,14 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         }
     }
 
+    internal fun restoreLesson() {
+        val state = current.value
+        if (!state.canGuide || state.busy) return
+        val game = state.game ?: return
+        val turn = game.board.guidedTurns()
+        if (turn < game.board.turn) update { local.branch(game.book, turn) }
+    }
+
     fun branch() {
         val state = current.value
         if (state.online) return

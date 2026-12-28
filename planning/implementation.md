@@ -133,3 +133,4 @@ First-screen feedback on 28 December 2026 showed that the symbols, coordinates a
 | 26 | Package a compatible Android update | Compile all Kotlin sources, inspect APK contents and compare signing identity without launching or running tests |
 
 - Phase 24 replaced coordinate shorthand with matched boat, square, ring and circle icons, plain-language tap descriptions and a rule-aware How to play view. Coordinates remain in the map. Main and test Kotlin sources compiled with one worker. No tests executed.
+- Phase 25 added contextual guidance to the first unfinished local rescue, named targets, Rust-generated previews and a way back from a detour. The rule engine previews temporary copies without committing actions. Online responses, hidden laws and match screens receive no guide previews. The app, native libraries and test sources compiled. No Kotlin or Rust tests ran.
