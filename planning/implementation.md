@@ -33,3 +33,4 @@ Compose renders snapshots and animates confirmed events. Keep storage, lifecycle
 - Phase 2 compiled the native library for arm64-v8a and x86_64 and generated Kotlin bindings. Host tests type-checked, no tests run.
 - Phase 3 compiled the Actix Web binary and type-checked SQLx integration tests. No database was opened, no migrations applied and no tests run. See [the service contract](../server/README.md).
 - Phase 4 compiled Android debug, JVM test and instrumented test Kotlin sources using SDK 37.2 and one worker. No tests run. Personal saves use a small atomic file in app-private storage.
+- Phase 5 compiled the Compose play surface, controls, chart, review and UI test sources. No emulator, visual inspection or runtime tests.

@@ -1,0 +1,226 @@
+package dev.axiom.wake
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MaterialTheme(colorScheme = darkColorScheme(
+                primary = Mint, onPrimary = Ink, secondary = Copper, onSecondary = Ink,
+                background = Ink, onBackground = Ivory, surface = Ink, onSurface = Ivory,
+                surfaceContainerHigh = Water, onSurfaceVariant = Mist,
+            )) { Wake() }
+        }
+    }
+}
+
+private enum class Sheet { Routes, Chart, Reset, Restart }
+
+@Composable
+internal fun Wake(model: WakeModel = viewModel()) {
+    val state by model.state.collectAsStateWithLifecycle()
+    val board = state.board
+    var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
+    var reduced by rememberSaveable { mutableStateOf(false) }
+    var inspected by remember(board?.level, board?.turn, state.review) { mutableStateOf<Int?>(null) }
+    BackHandler(enabled = sheet == null && (state.review != null || state.selection != null)) {
+        if (state.review != null) model.inspect(null) else model.select(null)
+    }
+    Surface(Modifier.fillMaxSize()) {
+        BoxWithConstraints(
+            Modifier.background(Brush.verticalGradient(listOf(Water.copy(alpha = .42f), Ink)))
+                .safeDrawingPadding().padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (board == null) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(state.error ?: "Opening the harbor…")
+                    if (state.error != null) {
+                        Button(onClick = model::resume) { Text("Retry") }
+                        TextButton(onClick = { sheet = Sheet.Reset }) { Text("Reset local save") }
+                    }
+                }
+            } else {
+                val turn = state.review ?: board.turn
+                val wide = maxWidth >= 660.dp && maxHeight >= 300.dp
+                val side = if (wide) minOf(maxWidth * .48f, maxHeight - 16.dp, 540.dp)
+                    else minOf(maxWidth, (maxHeight - 336.dp).coerceAtLeast(232.dp), 430.dp)
+                val map: @Composable () -> Unit = {
+                    Harbor(board, turn, !reduced && state.review == null, state.selection,
+                        onSwipe = { model.select(it) }, onInspect = { inspected = it }, Modifier.width(side))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    if (wide) map()
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val frame = board.frames[turn]
+                        Heading(board, turn, state.review != null, { sheet = Sheet.Routes }, { sheet = Sheet.Chart })
+                        Objectives(board, frame)
+                        if (!wide) map()
+                        inspected?.let { cell ->
+                            Text("${cell.cell()} · ${board.contents(cell, frame)}", color = Lamp)
+                        }
+                        Text(state.error ?: board.event(turn),
+                            Modifier.fillMaxWidth().heightIn(min = 42.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                            color = if (state.error == null) Mist else Copper, style = MaterialTheme.typography.bodyMedium)
+                        if (state.error != null) {
+                            Button(onClick = model::resume, enabled = !state.busy) { Text("Reload save") }
+                        } else if (state.review != null) {
+                            Review(board, turn, model, state.busy)
+                        } else {
+                            if (frame.outcome == Outcome.Active) {
+                                Helm(state, model)
+                            } else {
+                                Ending(board, model, state.busy) { sheet = Sheet.Routes }
+                            }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                TextButton(enabled = turn > 0 && !state.busy,
+                                    onClick = { model.inspect(turn - 1) }) { Text("Review") }
+                                TextButton(enabled = !state.busy, onClick = {
+                                    if (frame.outcome == Outcome.Active && turn > 0) sheet = Sheet.Restart
+                                    else model.launch(board.level, fresh = true)
+                                }) { Text("Restart") }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    val close = { sheet = null }
+    when (sheet) {
+        Sheet.Routes -> Routes(state, reduced, { reduced = it }, close, model)
+        Sheet.Chart -> if (board != null) Chart(board, board.frames[state.review ?: board.turn], close)
+        Sheet.Reset -> Confirm("Erase local progress?", "All local rescues and records on this device will be erased.", close) {
+            model.reset()
+        }
+        Sheet.Restart -> if (board != null) Confirm("Restart this crossing?",
+            "The current route will be replaced. Your personal best stays saved.", close) {
+            model.launch(board.level, fresh = true)
+        }
+        null -> Unit
+    }
+}
+
+@Composable
+private fun Heading(board: Board, turn: Int, reviewing: Boolean, routes: () -> Unit, chart: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text("WAKE   /   LOCAL   •   0${board.level}", color = Copper, letterSpacing = 1.2.sp,
+                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+            Text(board.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+        TextButton(onClick = routes) { Text("Routes") }
+        TextButton(onClick = chart) { Text("Map") }
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(if (reviewing) "Reviewing turn $turn of ${board.turn}" else "Dock while the sentinel holds the pad.",
+            Modifier.weight(1f), color = if (reviewing) Lamp else Ivory)
+        Text("$turn / ${board.limit}", color = Mint, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun Objectives(board: Board, frame: Frame) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        val landed = frame.skiff == board.berth
+        val held = frame.sentinel == board.pad
+        Text("▲ ${frame.skiff.cell()}  →  □ ${board.berth.cell()}" + if (landed) " ✓" else "",
+            color = if (landed) Mint else Ivory, fontWeight = FontWeight.Medium)
+        Text("◌ ${frame.sentinel.cell()}  →  ○ ${board.pad.cell()}" + if (held) " ✓" else "",
+            color = if (held) Mint else Copper, fontWeight = FontWeight.Medium)
+    }
+}
+
+@Composable
+private fun Helm(state: PlayState, model: WakeModel) {
+    val board = state.board ?: return
+    val chosen = state.selection
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (dir in Direction.entries) {
+            val enabled = state.canChoose && dir in board.legal
+            val selected = chosen == dir
+            Surface(onClick = { model.select(dir) }, enabled = enabled, shape = MaterialTheme.shapes.medium,
+                color = when { selected -> Mint; enabled -> Water; else -> Water.copy(alpha = .3f) },
+                contentColor = when { selected -> Ink; enabled -> Ivory; else -> Mist.copy(alpha = .55f) },
+                modifier = Modifier.weight(1f).heightIn(min = 60.dp)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Text(dir.symbol, fontSize = 22.sp)
+                    Text(dir.label, style = MaterialTheme.typography.labelMedium)
+                }
+            }
+        }
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = { model.select(null) }, enabled = !state.busy && chosen != null,
+            modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancel") }
+        Button(onClick = model::commit, enabled = state.canChoose && chosen != null,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+            Text(when {
+                state.busy -> "Saving…"
+                chosen == null -> "Choose a direction"
+                else -> "Confirm ${chosen.wire}"
+            })
+        }
+    }
+}
+
+@Composable
+private fun Review(board: Board, turn: Int, model: WakeModel, busy: Boolean) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(enabled = turn > 0 && !busy, onClick = { model.inspect(turn - 1) }) { Text("Previous") }
+        OutlinedButton(enabled = turn < board.turn && !busy, onClick = { model.inspect(turn + 1) }) { Text("Next") }
+    }
+    if (turn < board.turn) {
+        Button(onClick = model::branch, enabled = !busy) { Text("Try from here") }
+    }
+    TextButton(onClick = { model.inspect(null) }, enabled = !busy) { Text("Return to live turn") }
+}
+
+@Composable
+private fun Ending(board: Board, model: WakeModel, busy: Boolean, routes: () -> Unit) {
+    val frame = board.current
+    val won = frame.outcome == Outcome.Rescued
+    Text(when (frame.outcome) {
+        Outcome.Rescued -> if (frame.pickedUp) "Station lit • Passenger safe" else "Station lit • Rescue complete"
+        Outcome.Collision -> "The craft collided"
+        Outcome.Exhausted -> "Out of turns"
+        else -> return
+    }, style = MaterialTheme.typography.titleMedium, color = if (won) Mint else Copper)
+    Button(onClick = {
+        when {
+            !won -> model.inspect(board.turn - 1)
+            board.level < 6 -> model.launch(board.level + 1)
+            else -> routes()
+        }
+    }, enabled = !busy) {
+        Text(when { !won -> "Review last turn"; board.level < 6 -> "Next rescue"; else -> "View routes" })
+    }
+}
