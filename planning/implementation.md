@@ -1,8 +1,8 @@
-# Wake implementation log
+# AXIOM Universe implementation log
 
 [Project](../README.md) · [Build](build.md) · [Deferred verification](verification.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
 
-**Latest status · Phase 26 · 28 December 2026.** The Rust server, engine and native libraries compiled. The Android 0.2.0 debug update was packaged. All 131 Rust and Kotlin test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
+**Latest status · Phase 32 · 28 December 2026.** The Android 0.3.0 debug update includes an illustrated home, Wake and the three offline Departure games. The Rust workspace and both native libraries compiled. All 165 Rust and Kotlin test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
 
 The Android prototype has two independent histories. Local play is designed to work from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
 
@@ -136,7 +136,7 @@ First-screen feedback on 28 December 2026 showed that the symbols, coordinates a
 - Phase 25 added contextual guidance to the first unfinished local rescue, named targets, Rust-generated previews and a way back from a detour. The rule engine previews temporary copies without committing actions. Online responses, hidden laws and match screens receive no guide previews. The app, native libraries and test sources compiled. No Kotlin or Rust tests ran.
 - Phase 26 packaged the 0.2.0 debug update with version code 2. Its package and signing certificate match the 0.1.0 debug APK. Signature verification and 16 KiB ZIP alignment passed. Both native architectures are present. The update retains the original logbook format. The standalone [four-move guide](two-lights.html) was checked separately at phone size.
 
-The current tree has 57 Rust, 59 JVM and 15 Android device test functions. The sources were compiled or type-checked with a single worker. No Rust or Kotlin tests ran, and the APK has not been installed or launched by the developer. An actual in-place upgrade, native rendering and the learning flow still require device verification.
+Phase 26 had 57 Rust, 59 JVM and 15 Android device test functions. The sources were compiled or type-checked with a single worker. No Rust or Kotlin tests ran, and the APK has not been installed or launched by the developer. An actual in-place upgrade, native rendering and the learning flow still require device verification.
 
 ## Continuation · Departure
 
@@ -155,12 +155,17 @@ The previous debug build is version 0.2.0, code 2, at commit 2690c24. Its saved 
 
 The map may read only the title of the active local crossing from logbook.json. The rest of the Wake screen retains its own model. The guest file, pending room operations, friendly.json and display preferences stay with their current owners. A corrupt logbook cannot prevent another world opening. New worlds receive independent, versioned files. No APK contains placeholder destinations for the 1,077 other design candidates.
 
-- Phase 28 added the illustrated Departure map, list alternative, Wake save-title adapter, screen and storage test sources and [scenery](../design/departure-art.md). The selector will enter the launch path with the three games. Kotlin compilation is batched while another build uses the PC. No tests run.
+- Phase 28 added the illustrated Departure map, list alternative, Wake save-title adapter, screen and storage test sources and [scenery](../design/departure-art.md). The selector entered the launch path in phase 31b. Kotlin compilation was batched while another build used the PC. No tests run.
 - Phase 29a added the shared Discovery save/command contract, all three deterministic rules, bounded puzzle generators, retries and six archived solutions per game. Rust workspace compilation, all-target checks, Clippy with warnings denied, native builds and Kotlin binding generation passed. No tests run.
-- Phase 29b added typed Android action and scene validation, atomic slot access, guarded transitions and save isolation test sources. Kotlin compilation will follow the screens. No tests run.
+- Phase 29b added typed Android action and scene validation, atomic slot access, guarded transitions and save isolation test sources. Kotlin compilation followed with the screens. No tests run.
 - Phase 29c added the orbital dial, animated catch, direction changes, optional hints, replay controls and first/second puzzle cross-language test cases. The selector, game model and shared puzzle shell compiled. The final orbital UI and device test compilation is batched with the next scenes. No tests run.
 - Phase 30 added the canopy drag and tap controls, animated glassbacks, shade inspection, staged crossings and safe stops at the first gap. Test sources cover placement, overlapping shade and walker positions. Kotlin compile deferred to the serial build. No tests run.
 - Phase 31a added Night Freight tickets, a clocked bridge animation and an accessible timetable showing readiness, occupancy and deadlines. Test cases cover editing and exact track handoffs. Kotlin compilation is batched with navigation. No tests run.
 - Phase 31b connected the new home, list and last-world options, shared motion setting and Wake return path. The version is 0.3.0 (3) under the original application ID. Corrected a missing resource import and redundant null check. The map, all three games, debug JVM and instrumentation test sources compiled successfully. No tests executed.
 - Phase 31c added first-puzzle prompts and a reachable confirmation button on tall screens. A first packaging pass caught an incorrect stage reference in the new freight prompt. Corrected it and rebuilt successfully. The initial 0.3.0 APK kept the 0.2.0 package name and certificate. No tests run.
 - Phase 31d varied the visible setup between neighboring stages, required a material effect for generated track closures and added regression cases for adjacent puzzles. Rust workspace and native builds, all-target checks and Clippy passed. Test assertions were not run.
+- Phase 32 packaged `build/deliveries/AXIOM-Universe-0.3.0-debug.apk`. Confirmed the same signing identity, application ID and launcher as 0.2.0, a higher version code, both expected architectures, the four packaged images, all three native entry points, ZIP alignment and native 16 KiB load alignment. Rustfmt and Clippy passed. The final Android assembly used one low-priority worker, with separate 384 MiB compile checks and a 640 MiB heap for packaging.
+
+### Verification still required
+
+The 70 Rust, 73 JVM and 22 Android instrumentation test functions are written and compiled or type-checked. None ran. No device or emulator was used to install, display or play this build. The generated challenges use bounded deterministic variation. They may repeat later. Perceived difficulty, replay quality, frame delivery, in-place upgrade behavior and input parity need the [private device checks](verification.md#departure--030) and human review. This record covers implementation and packaging only. The user study and production rollouts in the original roadmap remain open.

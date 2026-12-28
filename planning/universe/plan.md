@@ -1,6 +1,8 @@
 # AXIOM Universe · A thousand ways to play
 
-**Expansion proposal · 28 December 2026 · Planning only**
+**Expansion proposal · 28 December 2026 · Original design brief**
+
+**Implementation update.** Android 0.3.0 now includes the illustrated first map and native offline versions of OS-01, GD-01 and NF-01. The rest of this brief describes the baseline and proposal as originally planned. See [the current build](../build.md) for playable scope and [verification](../verification.md) for outstanding checks.
 
 [Project](../../README.md) · [Illustration notes](art/README.md) · [Current implementation](../implementation.md)
 

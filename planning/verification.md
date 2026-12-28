@@ -4,7 +4,20 @@
 
 **Unexecuted.** Compiling tests establishes that the sources type-check. It gives no pass result for any assertion, native load, migration, display or device. Keep verification separate from the player's saves and from any production data.
 
-## Automated coverage to run later
+## Departure · 0.3.0
+
+The [Rust game modules](../crates/axiom-core/src/discovery/) include the two contrasting teaching cases for each game and checks across 1,000 generated inputs per game. The [shared lifecycle suite](../crates/axiom-core/tests/discovery.rs) covers rejected commands, cross-world isolation, retries, bounded archives, edition mismatch and restoration. The bridge suite includes JSON command and response examples. The [JVM sources](../android/app/src/test/java/dev/axiom/wake/universe/) and [device cases](../android/app/src/androidTest/java/dev/axiom/wake/universe/) cover selection, geometry, clocks, named alternatives, independent slots, corrupted files, in-place Wake access and all three native game flows. These checks have only been compiled or type-checked.
+
+When runtime testing is authorized, begin with a disposable test profile. Install 0.2.0, save a partially played rescue and a separate expedition, then update in place to 0.3.0. Keep a clean-install comparison. Check the following manually.
+
+1. Start in airplane mode. Both map markers and list rows should open the three worlds. Opening or leaving a world should make no network request. Verify that the correct Wake station is named without spending a move.
+2. Compare port 4 with a wait of 1 against port 7 with a wait of 0 on the reversed orbit. Verify the visible tick strip, arrival labels and reduced-motion steps. Inspect clockwise and opposite crossings past port zero.
+3. Try both canopy placements on the first two islands. Compare a finger drag and a named choice. Check the tree shadows, the safe stop, both later canopy lanes and double-shade markings.
+4. Choose each ticket first. Check the deadlines and handoff beat on the first two schedules. Inspect a closure, reordered suffix and a four-train replay.
+5. Rotate mid-selection, leave during an animation, return after process death, reopen a previous win and ensure returning does not replace the current plan. Verify list and motion preferences. Confirm a one-slot reset leaves all other games untouched.
+6. Inspect portrait and landscape, 320 dp width, 200% text and TalkBack with sound off. Ask a new player to explain each first choice before giving help. Record whether they can find the map and choose another game.
+
+## Wake automated coverage to run later
 
 | Suite | Checks written |
 |---|---|

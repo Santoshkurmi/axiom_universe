@@ -1,10 +1,21 @@
 # AXIOM Universe
 
-**A live game about discovering how a world works, making a clever intervention and showing someone the exact move that changed everything.**
+**Explore illustrated worlds, try a decision and replay the moment that changed the outcome.**
 
 Working title · Implementation in progress · [Engineering plan and verification status](planning/implementation.md)
 
-The Android prototype includes twelve rescues, replay branches, a Discovery Atlas, generated practice, a studio tug challenge, three linked Last Train stops and a same-device friendly Mirror Series. Connected guests can resume individual stations, try the weekly rescue and use private codes for two-phone Mirror Series or a [recorded tug handoff](planning/build.md#cooperative-handoff). The server is a private development service. Tests are written and have not been run.
+The Android 0.3.0 prototype starts on an illustrated map. Pick a landmark or use its named list entry. The three new games run offline and require no Wake progress.
+
+| World | Play | First decision |
+|---|---|---|
+| Orbital Salvage | Catch the Dawn | Choose a launch port and wait time to intercept the orbiting capsule |
+| Glassback Delta | Living Bridge | Place shade so the glassbacks raise their shells across the river |
+| Night Freight | The Empty Platform | Decide which train takes the shared track first |
+| Wake | My harbor | Continue the existing boat puzzles, personal expedition and optional guest modes |
+
+[How to play and resume](planning/build.md#playing-the-prototype) · [Game backgrounds and art prompts](design/departure-art.md)
+
+Wake includes twelve rescues, replay branches, a Discovery Atlas, generated practice, a studio tug challenge, three linked Last Train stops and a same-device friendly Mirror Series. Connected guests can resume individual stations, try the weekly rescue and use private codes for two-phone Mirror Series or a [recorded tug handoff](planning/build.md#cooperative-handoff). The server is a private development service. Tests are written and have not been run.
 
 [Try the first four moves](planning/two-lights.html) · [Compile the project](planning/build.md) · [Server setup](server/README.md) · [Verification still required](planning/verification.md)
 
@@ -14,7 +25,7 @@ For the longer-term design, start with [the six opening rescues](design/first-se
 
 [Explore the illustrated map](planning/universe/index.html) · [Read the expansion plan](planning/universe/plan.md) · [Browse the source catalog](planning/universe/catalog/)
 
-Plan twelve new worlds alongside Wake. The catalog contains 1,080 proposed game concepts with replay variations and review checks. First prototype **Catch the Dawn**, **Living Bridge** and **The Empty Platform**. Give returning players direct access to their existing harbor. The examples in the design atlas are separate from the Android app.
+The catalog contains 1,080 game concepts across twelve proposed worlds. The three Departure games have native prototypes. The remaining 1,077 entries are design ideas. The interactive atlas is a separate planning document and creates no gameplay progress.
 
 ## The moment worth building
 
@@ -87,6 +98,6 @@ These are investment gates rather than 32 mandatory releases. The competition tr
 
 ## Current recommendation
 
-Pause additional Wake content. The [proposed engineering sequence](planning/universe/plan.md#delivery-sequence) starts with save compatibility, a new illustrated home and the eight-port orbital rescue. Verify that newcomers can describe the goal and make a useful first move before expanding any family. Keep the [original research gates](planning/validation.md) for live play.
+The first three games in the [expansion plan](planning/universe/plan.md#delivery-sequence) are ready for private device verification. Observe whether newcomers can describe each goal and make a useful first move before expanding another family. Keep the [original research gates](planning/validation.md) for live play.
 
 No public launch is assumed to cost zero. The initial goal is a bounded pilot with an approved cost ceiling and no automatic expansion. The [implementation log](planning/implementation.md) covers current code and outstanding checks.
