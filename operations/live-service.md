@@ -2,9 +2,9 @@
 
 [Home](../README.md) · [Roadmap](../planning/roadmap.md) · [Integrity](integrity.md) · [Incident exercises](integrity-tests.md)
 
-**Product decision.** Every playable session is connected. Solo means no partner is needed. A player with no connection may read a connection explanation or review already permitted noninteractive material. They cannot complete new turns, accrue rewards or upload an offline victory later. During an interruption the player can inspect the last known public state and reconnect to the official attempt. No permanent real-time simulation is required when nobody is acting.
+**Scope.** These obligations apply to connected play. Independent offline rescues use personal storage and never grant online progress. A connected attempt cannot switch to offline validation when interrupted. Show the last public state and reconnect to the same attempt. Playing separately offline must leave that attempt intact.
 
-This plan defines service obligations for future implementation. A boundary below does not imply a separately deployed system. Decide languages, client sharing, hosting, data stores, network transport and providers later. A shared multiplatform component might eventually help presentation or rule consistency. Shared knowledge of rules is not a trust boundary.
+The [engineering plan](../planning/implementation.md) specifies the shared Rust rules, Android client and Actix Web service. Sharing rules does not confer authority.
 
 ## What the service must own
 

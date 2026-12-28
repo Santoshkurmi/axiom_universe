@@ -66,7 +66,7 @@ Represent rescued people through memorable actions and visible goals. A commuter
 
 ## Living with an unreliable connection
 
-All gameplay is connected. Offer a data-light profile before downloading decorative media. Present estimated additional download size and a “later” option for optional material. Prioritize board facts, controls, captions, acknowledgments and the last confirmed state. Replace the detailed station, rain, animated replays and optional voices with functional equivalents. No spectator video or large asset download begins automatically on a metered connection. Record data per completed rescue, including reconnects, separately from first installation and optional media.
+Local play needs no connection or login. For optional online play, offer a data-light profile before downloading decorative media. Present estimated additional download size and a “later” option for optional material. Prioritize board facts, controls, captions, acknowledgments and the last confirmed state. Replace the detailed station, rain, animated replays and optional voices with functional equivalents. No spectator video or large asset download begins automatically on a metered connection. Record data per completed rescue, including reconnects, separately from first installation and optional media.
 
 | Situation | Example player-facing text | Available actions |
 |---|---|---|

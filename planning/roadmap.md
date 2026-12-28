@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Evidence and pilot decisions](validation.md) · [Service operations](../operations/live-service.md) · [Integrity exercises](../operations/integrity-tests.md)
 
-**Where we are.** Phase 00 is a proposal for review. No gameplay, infrastructure, player studies, automated tests, release dates or technology selections are complete. A number is an identifier, not a delivery promise. Treat phases as decisions to invest. A failed gate can lead to refinement, a smaller scope, a different premise or retirement.
+**Product review.** See the separate [engineering log](implementation.md) for implementation status. Coding does not certify a product gate. A number is an identifier, not a delivery promise. Treat phases as decisions to invest. A failed gate can lead to refinement, a smaller scope, a different premise or retirement.
 
 **Investment order.** Start with the player action, then prove connected completion, variety and a reason to return. Test competition privately while adding consequences and small social formats. Public prestige requires separate evidence. Build a creator ecosystem only if the team can protect and support it. New settings must solve observed repetition or open a genuinely new experience.
 
@@ -24,7 +24,7 @@
 
 **Lead:** product and trust. **Requires:** founder review.
 
-- Approve or challenge the [proposed identity](../design/foundation.md), the live-only direction, ordinary guest access and the meaning of verified. Record “skilled at this version of this game” as the maximum current rating claim.
+- Approve or challenge the [proposed identity](../design/foundation.md), separate local and connected play, ordinary guest access and the meaning of verified. Record “skilled at this version of this game” as the maximum current rating claim.
 - Rank the risks of a repetitive puzzle, an easily automated sport, cost without a crowd and a cold first impression. Preserve Wake as a replaceable creative candidate.
 - **Exit:** the team can show a friend the pivotal decision and describe what a public claim would and would not prove. If the entertainment premise needs a personality or IQ promise to sound attractive, rework it first.
 
@@ -42,7 +42,7 @@
 
 - Walk through Two lights, its pad reversal and the independent transfer board. Use named cells, tactile or verbal descriptions as needed. Resolve collisions, swaps, invalid selections, last-beat victories and a disconnect on a contested move.
 - Review the [first six authored situations](../design/first-season.md). Each names a belief the player might revise and at least one legal demonstration. Separate a short movement lesson from a genuinely new inference.
-- **Exit:** independent reviewers reconstruct the same route and outcome. A person can distinguish the rule before irreversible failure. Replace a hidden guess with evidence. End the planning-only stage here until separate implementation authorization.
+- **Exit:** independent reviewers reconstruct the same route and outcome. A person can distinguish the rule before irreversible failure. Replace a hidden guess with evidence. Record unresolved observations before player trials.
 
 ## Horizon II · Make one connected rescue trustworthy
 

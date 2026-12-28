@@ -1,0 +1,31 @@
+# Wake implementation log
+
+[Project](../README.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
+
+The first deliverable is a playable Android rescue with two independent histories. Local play works from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
+
+## Engineering phases
+
+| Phase | Deliverable | Verification to write |
+|---|---|---|
+| 0 | Record the architecture and replace the connected-only assumption | Review references to offline progress |
+| 1 | Deterministic Rust rules, six opening boards and versioned replay | Worked routes, blocked moves, failure priority, hidden observations and replay boundaries |
+| 2 | Rust native library for Android | Public interface, invalid saves and round trips |
+| 3 | Actix Web service, SQLx and PostgreSQL | Guest isolation, stale requests, duplicate replies, terminal turns and competing writers |
+| 4 | Gradle project, Kotlin bindings and durable local play | State restoration, resets, replay and native parity |
+| 5 | Compose harbor, board, input, animation and accessible review | UI behavior, narrow displays, reduced motion and completion |
+| 6 | Opt-in online play from Android | Lost replies, resume and separation from local state |
+| 7 | Replay branches, additional practice and personal records | Deterministic generation, solvability and saved routes |
+| 8 | Build and review handoff | Compile production and test sources where available. Document outstanding checks |
+
+Use one commit per phase. Build serially with debug information reduced. No Rust or Kotlin test execution during this implementation pass. Compiling test sources does not verify their assertions. No device sessions, live database changes, publication or paid services. Record any unverified behavior. Human trials, social publication and competitive rankings remain separate product decisions.
+
+## Boundaries
+
+A versioned Rust rules crate takes an initial board and ordered moves. The Android native library and server depend on this same crate. The service alone issues online attempts, retains hidden choices, checks ownership and commits accepted moves. The phone gets a public snapshot and observed events. No online endpoint accepts a local save, a completed score or an unlock.
+
+Compose renders snapshots and animates confirmed events. Keep storage, lifecycle, TalkBack and network transport in Android. Keep the Rust boundary at one call per action, independent of rendering frames. Online play must never require local simulation to guess unobserved events.
+
+## Status
+
+- Phase 0 recorded. All software and behavior untested.

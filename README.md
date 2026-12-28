@@ -2,7 +2,7 @@
 
 **A live game about discovering how a world works, making a clever intervention and showing someone the exact move that changed everything.**
 
-Design proposal · 28 December 2026 · Working title · Planning only
+Working title · Implementation in progress · [Engineering plan and verification status](planning/implementation.md)
 
 Start with [the six opening rescues](design/first-season.md), [the 32-phase roadmap](planning/roadmap.md) or [how the service prevents fake progress](operations/integrity.md). The rest of this page explains how those pieces fit together.
 
@@ -22,22 +22,23 @@ That is the proposed signature of AXIOM. **One recorded decision can become a pe
 | “I want somebody to use what I made.” | **Handoffs and creation.** Leave a tug, combine incomplete maps or build a variant for a friend. | A shared story, consented attribution and a useful contribution |
 | “I want a result I can be proud of.” | **Mirror Series.** Two competitors independently tackle three sealed situations under identical conditions. After retirement they can see the move that separated them. | A verified match record and, only after validation, an optional dated competitive standing |
 
-A person can finish a solo rescue even if nobody else is online. The service must be reachable for play. A live game need not require a full matchmaking queue.
+Play locally without an account or connection, or choose a connected guest rescue. Local saves and replays stay personal. Only service-confirmed turns can earn online progress. Neither mode needs a matchmaking queue.
 
 ## Decisions and boundaries
 
 | Status | Scope |
 |---|---|
-| Requested direction | Connected live game, broad audience, meaningful skill and prestige through action, long-term variety, anti-cheating and spam controls, no quiz format |
+| Requested direction | Local play plus a connected live game, broad audience, meaningful skill and prestige through action, long-term variety, anti-cheating and spam controls, no quiz format |
 | Recommended starting point | Wake, a flooded transit district. Begin with adult volunteers, a one-handed Android experience and equivalent controls across future surfaces. One coherent game can expand into many disciplines |
 | Decision to test | Whether the wall trick, recorded-route handoff or paired competition earns a voluntary second attempt. Keep the strongest premise even if Wake changes |
 | Earned later | Public rank, global comparisons, public creation, live events and high-stakes honors each have separate evidence and operating requirements |
-| Explicitly open | Final name and rights clearance, visual identity, technology stack, shared library, backend implementation, target platforms beyond the starting hypothesis, launch territories, release calendar and funding |
-| Outside this delivery | Game code, demo, technical implementation, paid commitments, deployment, recruiting and actual human trials |
+| Explicitly open | Final name and rights clearance, visual identity, target platforms beyond the starting hypothesis, launch territories, release calendar and funding |
+| Engineering direction | Shared Rust rules, Kotlin and Jetpack Compose for Android, Rust with Actix Web and PostgreSQL for connected play |
+| Outside this delivery | Paid commitments, deployment, recruiting and actual human trials |
 
 ### The score people can trust
 
-The service owns assignment, turns, objectives and settlement. A person cannot legitimately declare a win by sending a result, modifying a save or replaying a completion receipt. A legal sequence still might have been supplied by another person or a solver. The plan separates rule verification from evidence of independent play. If assistance compromises the format, keep it an exhibition or explicitly open-assistance. A rating describes performance within a specific competitive population and edition. It is never an IQ score.
+For connected games the service owns assignment, turns, objectives and settlement. A person cannot legitimately declare a win by sending a result, modifying a save or replaying a completion receipt. A legal sequence still might have been supplied by another person or a solver. The plan separates rule verification from evidence of independent play. If assistance compromises the format, keep it an exhibition or explicitly open-assistance. A rating describes performance within a specific competitive population and edition. It is never an IQ score.
 
 No ranking for hours played, paid boosts, invite count or completion of previously exposed boards. A personal expedition can be generous with retries and hints because its rewards never buy an official result.
 
@@ -78,4 +79,4 @@ These are investment gates rather than 32 mandatory releases. The competition tr
 
 Review the six situations on paper, concentrating on the reversal between the first two and the choice between a fast rescue and a second passenger. Then compare the rescue, echo and rivalry premises in the [first concept study](planning/validation.md). If the promised moment only sounds attractive when a high score is attached, revise the underlying game.
 
-No public launch is assumed to cost zero. The initial goal is a bounded pilot with an approved cost ceiling and no automatic expansion. No technology decision is required to evaluate this proposal.
+No public launch is assumed to cost zero. The initial goal is a bounded pilot with an approved cost ceiling and no automatic expansion. The [implementation log](planning/implementation.md) covers current code and outstanding checks.
