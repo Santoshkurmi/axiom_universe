@@ -183,6 +183,8 @@ async fn results_wait_for_both_and_never_award_progress(pool: PgPool) {
                 assert_eq!(turn["sheet"]["results"], json!([]));
             } else if token == &host {
                 assert_eq!(turn["status"], "submitted");
+                assert_eq!(turn["previous"]["level"], 6);
+                assert_eq!(turn["previous"]["frames"][5]["outcome"], "rescued");
                 assert!(turn.get("sheet").is_none());
                 assert_eq!(
                     request(&pool, &visitor, Method::GET, &path, Value::Null)

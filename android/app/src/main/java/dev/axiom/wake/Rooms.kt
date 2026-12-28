@@ -45,12 +45,22 @@ internal data class Room(
     val revision: Int,
     val invite: String? = null,
     val sheet: MatchSheet? = null,
+    val previous: Board? = null,
 ) {
     fun validate() = apply {
         id.canonicalId()
         Instant.parse(deadline)
         require(player in 1..2 && revision in 0..21)
         require((invite != null) == (status == RoomStatus.Inviting))
+        previous?.let { prior ->
+            require(status == RoomStatus.Playing || status == RoomStatus.Submitted)
+            require(prior.validate().current.outcome != Outcome.Active && prior.level in stops)
+            require(prior.turn <= revision)
+            if (status == RoomStatus.Playing) {
+                val now = requireNotNull(sheet?.current)
+                require(now.round > 1 && now.board.turn == 0 && now.board.level != prior.level)
+            }
+        }
         when (status) {
             RoomStatus.Inviting -> {
                 require(player == 1 && revision == 0 && sheet == null)

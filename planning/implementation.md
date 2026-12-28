@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Build](build.md) · [Deferred verification](verification.md) · [Product roadmap](roadmap.md) · [Integrity checks](../operations/integrity-tests.md)
 
-**Latest status · Phase 14 · 28 December 2026.** The Rust server, engine, native libraries and Android debug sources compiled. All 83 test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
+**Latest status · Phase 19 · 28 December 2026.** The Rust server, engine, native libraries and Android debug sources compiled. All 107 test functions remain unexecuted. See [the continuation phases](#continuation--28-december-2026) and [the verification checklist](verification.md).
 
 The Android prototype has two independent histories. Local play is designed to work from a fresh install in airplane mode. Online play is opt-in and always uses the server's last accepted move. Neither save can turn into the other. The product roadmap still governs play studies and release decisions.
 
@@ -78,9 +78,9 @@ These are engineering phases for private builds. They do not certify the human v
 
 ## Verification boundary
 
-The current tree contains 41 Rust test functions, 33 Kotlin JVM test functions and 9 Android instrumentation tests. There is no pass or fail result for any test. No database was opened, no migrations ran, no APK was packaged and no app was installed or launched. The two additional migrations belong on a disposable development database first. Check old guest histories, the weekly calendar, native loading and the new layouts there and on dedicated test devices before any pilot.
+At phase 14 the tree contained 41 Rust test functions, 33 Kotlin JVM test functions and 9 Android instrumentation tests. There is no pass or fail result for any test. No database was opened, no migrations ran, no APK was packaged and no app was installed or launched. The two additional migrations belong on a disposable development database first. Check old guest histories, the weekly calendar, native loading and the new layouts there and on dedicated test devices before any pilot.
 
-The three-stop Last Train expedition and same-device friendly series are local features. The server handles twelve teaching rescues and weekly features. Online player pairing, publishing, persistent account recovery, public rank and the remaining campaign stops are outside this private prototype.
+The three-stop Last Train expedition and same-device friendly series are local features. The server handles twelve teaching rescues and weekly features. Automatic pairing, publishing, persistent account recovery, public rank and the remaining campaign stops are outside this private prototype.
 
 ## Continuation · Private friendly rooms
 
@@ -98,3 +98,15 @@ The next engineering pass brings the friendly series to two guest devices. A pla
 - Phase 16 added private guest rooms, code admission, expiry, withdrawal, one active room per participant and independent transactional receipts. Server and test sources compiled and Clippy passed. Migration 0004 and the database tests were not run.
 - Phase 17 added typed Android room responses, independent write recovery and transport tests for lost replies, rejected state and guest isolation. The Kotlin app, JVM test and instrumentation test sources compiled with a single worker. No tests run.
 - Phase 18 added private room navigation, invitation entry, independent play, recovery, withdrawal and released scorecards. Android app, JVM test sources and device test sources compiled without warnings. No tests run.
+- Phase 19 added personal outcome recaps after a round, cleared sensitive views on backgrounding and guarded against replies arriving after the screen was hidden. Rust, Clippy, native libraries and debug Kotlin sources compiled. All 50 Rust, 45 JVM and 12 instrumentation test functions remain unexecuted. No service, emulator or migration was started.
+
+## Continuation · Recorded route handoff
+
+A private cooperative handoff should let a confirmed guest rescue steer a tug on a partner’s board. It must show the exact shared orders before offering a code. A generated receiving board needs a bounded solvability check, an important pontoon choice and no effect on individual awards.
+
+| Phase | Work | Test focus |
+|---|---|---|
+| 20 | Rust receiving board derived from a successful teaching rescue | Authoritative history, bounded route construction, required pontoon and deterministic replay |
+| 21 | Private code handoff through the guest service | Ownership, consent scope, first-turn placement, retries, withdrawal and no individual grants |
+| 22 | Android preview, acceptance, receiving board and joint review | Distinct code type, durable commands and accurate replay |
+| 23 | Compile review and documentation | No runtime tests, no database or external message |

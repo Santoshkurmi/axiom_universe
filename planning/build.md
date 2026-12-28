@@ -54,6 +54,14 @@ The compile-only script uses one worker, one active JVM processor and a 384 MiB 
 - **Routes → Options → Connect as guest** starts or resumes a separate guest history. The [development connection guide](../server/README.md#android-guest-connection) describes the debug loopback and an optional HTTPS origin. Connecting is never required for local play. A missing or interrupted connection leaves the last confirmed online turn unchanged on screen until recovery.
 - In guest mode, **Stations** shows the current featured week and recent weekly attempts. Regular routes have their own resume slots. The server selects the Monday in UTC, the level and any hidden law. Only public observations reach the phone. An existing attempt keeps its rules after rollover. **Options → Refresh harbor** refreshes the list, including a newly featured week. Previously issued weeks can still be resumed under the same guest session.
 
+## Two-phone friendly play
+
+Both devices must reach the same private development service. Each needs its own connected guest. From **Routes → Stations → Private rooms**, one participant selects **Create invitation**. They can manually give the displayed code to a partner. The second guest enters it and explicitly joins. No contact lookup, external messages or global pairing occurs. Treat the code as private. The first other guest to claim it receives the seat.
+
+Play three crossings independently. The current board and the previous crossing’s outcome are visible only to their player until both finish. Return to the harbor and resume later, or use Refresh. While waiting for a partner, the foreground screen checks every eight seconds for two minutes. After backgrounding, reopen rooms to confirm access. A lost command has its own recovery control. The guest file stores pending requests separately from solo actions.
+
+Results are unranked and do not light individual stations. Both players can step through the two routes after completion. Either may remove the room for both, including its replays. Removal cannot erase something a participant has already seen. See the [room lifecycle and API](../server/README.md#private-friendly-rooms) for limits, expiration and disclosure.
+
 ## Storage and scope
 
 Personal rescues use a small JSON logbook in the app's private no-backup directory, written with Android AtomicFile. The logbook stores starting seeds and short move lists so replay can reconstruct frames. Friendly matches use a separate save. The reduced-motion preference survives relaunch. The connected guest file stores an origin-bound credential, last receipt and any unconfirmed command. Deleting a guest asks the server to delete its records. Uninstalling clears device saves and guest access. There is no account recovery, cloud sync, rating, public sharing or purchase system.

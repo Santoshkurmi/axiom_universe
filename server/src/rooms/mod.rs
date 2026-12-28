@@ -68,6 +68,16 @@ impl Room {
         } else {
             "submitted"
         });
+        // Provide the player's own terminal feedback, never the other seat's position.
+        if !self.complete
+            && visible
+                .current
+                .as_ref()
+                .is_none_or(|c| c.board.frames.len() == 1)
+            && let Some(last) = self.series.previous_for(player).map_err(|_| CORRUPT)?
+        {
+            out["previous"] = json!(last);
+        }
         if self.complete || visible.current.is_some() {
             out["sheet"] = json!(visible);
         }

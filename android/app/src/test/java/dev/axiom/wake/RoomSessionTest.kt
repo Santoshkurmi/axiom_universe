@@ -50,4 +50,28 @@ class RoomSessionTest {
         assertTrue(deadlineLabel(expiry, ZoneOffset.UTC).isNotBlank())
         assertNotEquals(roomError(404), roomError(429))
     }
+
+    @Test fun coveringAnInFlightRequestDiscardsSubsequentPrivateData() {
+        val hidden = session.copy(busy = true).cover()
+        assertNull(hidden.page)
+        assertFalse(hidden.accepts(RoomRead.Index))
+        val received = hidden.received(requireNotNull(session.page))
+        assertNull(received.page)
+        assertNull(received.current)
+        assertFalse(received.accepts(move))
+        assertFalse(received.accepts(RoomRead.Latest(id)))
+        assertTrue(received.accepts(RoomRead.Index))
+    }
+
+    @Test fun onlyTerminalPersonalFeedbackBetweenCrossings() {
+        val result = board(Save(1,0,listOf(Direction.East)),Outcome.Collision)
+        val player = requireNotNull(session.current).copy(previous = result)
+        player.validate()
+        assertThrows(IllegalArgumentException::class.java) {
+            player.copy(previous = board(Save(1,0))).validate()
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            player.copy(sheet = MatchSheet(seat.copy(round = 1),emptyList())).validate()
+        }
+    }
 }

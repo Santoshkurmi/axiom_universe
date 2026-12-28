@@ -154,6 +154,15 @@ impl Series {
         })
     }
 
+    /// Only the caller's last completed board. Never inspect the neighboring lane.
+    pub fn previous_for(&self, player: Player) -> Result<Option<View>, Invalid> {
+        let count = self.current_for(player)?.map_or(BOARDS, |c| c.round - 1);
+        count
+            .checked_sub(1)
+            .map(|offset| self.board(player.start() + offset))
+            .transpose()
+    }
+
     pub fn play_for(&mut self, player: Player, order: Direction) -> Result<Sheet, Invalid> {
         let current = self.current_for(player)?.ok_or(Invalid::Finished)?;
         if !current.board.legal.contains(&order) {

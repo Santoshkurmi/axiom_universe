@@ -70,8 +70,8 @@ These two-guest matches use public teaching material. Only the service can accep
 Every room has an ID, seat number, status, UTC deadline and the caller's revision. That revision counts the seat's accepted moves across all three boards. Each board also has its own zero-based turn index. Use the room revision for submissions. Neither seat can submit the other's moves. GET the room after any stale response or uncertain retry. The other seat's actions never increment your revision.
 
 - **inviting** reveals the invite to the host for up to 30 minutes. Neither side receives a board before admission.
-- **playing** includes the caller's current board. Players can advance independently for up to 24 hours from joining. Both receive the same challenges in the same order.
-- **submitted** contains no board, score or rival progress. Refresh after the other player finishes.
+- **playing** includes the caller's current board. Before the first move of crossings two and three, `previous` holds the caller’s last finished board for feedback. Players can advance independently for up to 24 hours from joining. Both receive the same challenges in the same order.
+- **submitted** includes your own last completed rescue in `previous`. It contains no active board, score or rival progress. Refresh after the other player finishes.
 - **complete** includes a shared three-round scorecard and both replays for up to seven days. Points are integer half-points. No wall-clock tiebreak applies.
 
 Guest expiry can shorten all windows. After expiry a room cannot be opened. New admissions prune expired rooms. Guest deletion cascades to shared rooms. Expired or withdrawn room creation IDs remain unavailable until their host expires. Configure cleanup for inactive deployments before any public rollout. A guest may be in one unfinished room, create up to twelve rooms per 24 hours and make ten join requests per minute. Do not log invitation bodies, bearer tokens or private game records. Guest-only limits do not replace edge admission controls.

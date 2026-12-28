@@ -74,3 +74,20 @@ fn opponent_board_and_hidden_state_are_absent() {
     assert_eq!(raw["results"], serde_json::json!([]));
     assert_eq!(s.sheet(), Err(Invalid::TurnOrder));
 }
+
+#[test]
+fn personal_feedback_never_crosses_the_player_boundary() {
+    let mut series = Series::new(0);
+    for d in &LINE[..4] {
+        series.play_for(Host, *d).unwrap();
+    }
+    let feedback = series.previous_for(Host).unwrap().unwrap();
+    assert_eq!(feedback.level, 1);
+    assert_eq!(feedback.current().outcome, axiom_core::Outcome::Rescued);
+    assert_eq!(series.previous_for(Visitor).unwrap(), None);
+    for d in LINE {
+        series.play_for(Visitor, d).unwrap();
+    }
+    assert_eq!(series.previous_for(Host).unwrap(), Some(feedback));
+    assert_eq!(series.previous_for(Visitor).unwrap().unwrap().level, 6);
+}

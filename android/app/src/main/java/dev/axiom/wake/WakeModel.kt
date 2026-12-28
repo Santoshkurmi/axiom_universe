@@ -55,6 +55,10 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
 
     init { resume() }
 
+    internal fun coverRooms() {
+        rooms.value = rooms.value?.cover()
+    }
+
     internal fun closeRooms() {
         if (rooms.value?.busy != true) rooms.value = null
     }
@@ -76,11 +80,11 @@ class WakeModel(application: Application, private val local: LocalPlay) : Androi
         if (!guest.online || guest.remote == null || guest.busy || guest.error != null) return
         val before = rooms.value ?: RoomSession()
         if (before.busy) return
-        rooms.value = before.copy(busy = true, error = null)
+        rooms.value = before.copy(busy = true, error = null, covered = false)
         viewModelScope.launch {
             try {
                 val page = withContext(Dispatchers.IO) { operation() }
-                rooms.value = RoomSession(page = page)
+                rooms.value = rooms.value?.received(page)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

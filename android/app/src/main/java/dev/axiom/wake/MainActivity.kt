@@ -59,7 +59,7 @@ internal fun Wake(
     var mirror by rememberSaveable { mutableStateOf(false) }
     val rooms by model.roomState.collectAsStateWithLifecycle()
     rooms?.let {
-        RoomScreen(it, reduced, model::readRoom, model::writeRoom, model::closeRooms)
+        RoomScreen(it, reduced, model::readRoom, model::writeRoom, model::closeRooms, model::coverRooms)
         return
     }
     if (mirror) {

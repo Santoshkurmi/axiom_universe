@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 
@@ -30,7 +31,11 @@ internal fun RoomScreen(
     read: (RoomRead) -> Unit,
     write: (RoomWrite) -> Unit,
     exit: () -> Unit,
+    cover: () -> Unit = {},
 ) {
+    // A partner may withdraw consent while the app is away. Discard the room
+    // and request a fresh member-scoped list before showing details again.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { cover() }
     val room = session.current
     val enabled = !session.busy
     var removing by remember(room?.id) { mutableStateOf(false) }
@@ -61,7 +66,11 @@ internal fun RoomScreen(
                             Text(if (room == null) "Harbor" else "All rooms")
                         }
                     }
-                    if (session.error != null) {
+                    if (session.covered) {
+                        Text("Room paused", style = MaterialTheme.typography.titleLarge)
+                        Text("Refresh to check which rooms are still available.")
+                        Button(onClick = { read(RoomRead.Index) }, enabled = enabled) { Text("Reopen rooms") }
+                    } else if (session.error != null) {
                         Text(session.error, color = Lamp)
                         Button(onClick = { read(RoomRead.Index) }, enabled = enabled) { Text("Reopen rooms") }
                     } else when (val page = session.page) {
@@ -175,6 +184,25 @@ private fun RoomDetail(
     room: Room, side: Dp, reduced: Boolean, enabled: Boolean,
     read: (RoomRead) -> Unit, write: (RoomWrite) -> Unit,
 ) {
+    room.previous?.let { prior ->
+        val outcome = when (prior.current.outcome) {
+            Outcome.Rescued -> "Docked in ${prior.turn}"
+            Outcome.Exhausted -> "Out of moves"
+            Outcome.Collision -> "Collision"
+            Outcome.Active -> error("Expected a finished crossing")
+        }
+        var show by remember(prior.level) { mutableStateOf(false) }
+        Text("${prior.name}   ·   $outcome", color = Lamp)
+        TextButton(onClick = { show = !show }) { Text(if (show) "Hide last turn" else "See last turn") }
+        if (show) {
+            var chart by remember { mutableStateOf(false) }
+            Harbor(prior, prior.turn, false, null, {}, { chart = true }, Modifier.width(side))
+            Text(prior.event(prior.turn))
+            TextButton(onClick = { chart = true }) { Text("Read last position") }
+            if (chart) Chart(prior, prior.current) { chart = false }
+        }
+        HorizontalDivider()
+    }
     when (room.status) {
         RoomStatus.Inviting -> {
             Station(lit = false, depart = false)

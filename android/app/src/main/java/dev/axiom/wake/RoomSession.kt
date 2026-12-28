@@ -9,12 +9,17 @@ internal data class RoomSession(
     val page: RoomPage? = null,
     val busy: Boolean = false,
     val error: String? = null,
+    val covered: Boolean = false,
 ) {
+    fun cover() = RoomSession(busy = busy, covered = true)
+    fun received(page: RoomPage): RoomSession =
+        if (covered) RoomSession(covered = true) else RoomSession(page = page)
+
     val current get() = (page as? RoomPage.Detail)?.room
     val active get() = (page as? RoomPage.Lobby)?.list?.rooms?.firstOrNull { !it.complete }
 
     fun accepts(write: RoomWrite): Boolean {
-        if (busy || error != null) return false
+        if (busy || error != null || covered) return false
         val room = current
         return when (write) {
             is RoomWrite.Create, is RoomWrite.Join -> page is RoomPage.Lobby && active == null
@@ -26,7 +31,7 @@ internal data class RoomSession(
     }
 
     fun accepts(query: RoomRead): Boolean {
-        if (busy) return false
+        if (busy || (covered && query != RoomRead.Index)) return false
         return when (query) {
             RoomRead.Index -> true
             RoomRead.Retry -> page is RoomPage.Pending
