@@ -11,6 +11,7 @@ pub const PRACTICE: u8 = 7;
 pub const STUDIO: u8 = 8;
 const TUG: [Direction; 6] = [East, East, North, East, South, East];
 pub mod atlas;
+pub mod mirror;
 mod practice;
 pub mod train;
 pub const DIRECTIONS: [Direction; 4] = [North, East, South, West];
@@ -58,6 +59,7 @@ pub enum Invalid {
     Finished,
     TooLong,
     Pontoon,
+    TurnOrder,
 }
 
 /// Local save or server-private history. Never accept this type as a network command.
